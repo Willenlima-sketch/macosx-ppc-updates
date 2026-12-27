@@ -38,3 +38,6 @@ desktop.ini
 
 # Assistente compilado no Mac antigo (nunca vai para o git)
 Assistente de Updates.app/
+
+# Relatórios dos scripts de auditoria (scan_local, crosscheck, audit_bom)
+inventory/
