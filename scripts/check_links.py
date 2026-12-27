@@ -1,8 +1,8 @@
-"""Valida os links `fonte_url` dos catálogos e grava `link_status`.
+"""Valida os links `fonte_url` dos catálogos e atualiza `status_link`.
 
   OK_200               resposta 200 de um host que não é espelho de preservação
   ARQUIVO_PRESERVACAO  resposta 200 de espelho de preservação (archive.org, ...)
-  PENDENTE_BUSCA       sem URL, erro de rede ou status ≠ 200
+  PENDENTE_BUSCA       status ≠ 200 (erro de rede não muda o status; sem URL também não)
 
 Uso: python -I scripts/check_links.py [--versao 10.3] [--write]
 Sem --write apenas mostra o resultado.
@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -45,7 +44,6 @@ def main() -> int:
     ap.add_argument("--versao")
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
-    today = date.today().isoformat()
     for ver, data in load_all_catalogs().items():
         if args.versao and ver != args.versao:
             continue
@@ -53,13 +51,13 @@ def main() -> int:
         for p in data["pacotes"]:
             url = p.get("fonte_url")
             if not url:
-                status, info = "PENDENTE_BUSCA", "sem URL"
-            else:
-                status, info = probe(url)
-                print(f"{p['id']:<32} {status:<20} {info}  {url}")
-            if p.get("link_status") != status or (url and p.get("link_verificado_em") != today):
-                p["link_status"] = status
-                p["link_verificado_em"] = today if url else None
+                continue  # sem link: o status fica como está (PENDENTE_BUSCA ou preservação)
+            status, info = probe(url)
+            print(f"{p['id']:<32} {status:<20} {info}  {url}")
+            if status == "PENDENTE_BUSCA" and info.startswith("erro"):
+                continue  # falha de rede daqui não prova que o link morreu: não rebaixa
+            if p.get("status_link") != status:
+                p["status_link"] = status
                 changed = True
         if changed and args.write:
             save_yaml(data["_path"], data)

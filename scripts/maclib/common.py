@@ -1,6 +1,7 @@
 """Constantes, caminhos, leitura/escrita e validação dos catálogos YAML."""
 from __future__ import annotations
 
+import copy
 import json
 import re
 from pathlib import Path
@@ -26,7 +27,7 @@ DECISOES = [
     "HISTÓRICO",
     "EXCLUIR — SERVER",
 ]
-CATEGORIAS = ["Sistema", "Security Update", "Runtime", "Aplicativo", "Driver"]
+CATEGORIAS = ["Sistema", "Security Update", "Runtime", "Aplicativo", "Driver", "Firmware"]
 STATUS_AUDITORIA = ["CONFIRMADO_ARQUIVO", "CONFIRMADO_DOC", "PENDENTE"]
 LINK_STATUS = ["OK_200", "ARQUIVO_PRESERVACAO", "PENDENTE_BUSCA"]
 
@@ -39,9 +40,7 @@ VERSOES = [
     ("10.5", "Leopard"),
 ]
 
-# Campos do esquema, na ordem em que aparecem no YAML e na planilha.
-# link_status / link_verificado_em são extensões do esquema para registrar
-# a validação exigida pela regra "Links verificados".
+# Campos do esquema, na ordem em que aparecem em catalog/10.x_*.yaml e na planilha.
 CAMPOS = [
     "id",
     "os_version",
@@ -50,18 +49,18 @@ CAMPOS = [
     "arquivo_esperado",
     "arquivo_local",
     "sha256",
+    "tamanho_bytes",
     "build_ou_versao",
     "pre_requisitos",
     "substituido_por",
     "decisao",
     "ordem_rota_limpa",
     "fonte_url",
-    "link_status",
-    "link_verificado_em",
+    "status_link",
     "status_auditoria",
     "notas",
 ]
-CAMPOS_OBRIGATORIOS = [c for c in CAMPOS if c not in ("link_status", "link_verificado_em")]
+CAMPOS_OBRIGATORIOS = [c for c in CAMPOS if c != "status_link"]
 
 # Heurística de pacote Server: "Srvr", "Server", "ServerVersion" ou builds
 # Server conhecidos. Serve para *sinalizar*; a decisão final é humana.
@@ -87,27 +86,95 @@ def catalog_path(ver: str, codename: str) -> Path:
     return CATALOG / f"{ver}_{codename.lower()}.yaml"
 
 
+def _blocos_originais(texto: str) -> dict[str, tuple[str, dict]]:
+    """{id: (texto do pacote, pacote lido)} de um YAML em formato de lista, para regravar
+    sem mexer no que não mudou (o PyYAML quebra as linhas longas de outro jeito)."""
+    blocos, atual = [], []
+    for linha in texto.splitlines(keepends=True):
+        if linha.startswith("- ") and atual:
+            blocos.append("".join(atual))
+            atual = []
+        atual.append(linha)
+    if atual:
+        blocos.append("".join(atual))
+    achados = {}
+    for bloco in blocos:
+        lido = yaml.safe_load(bloco)
+        if isinstance(lido, list) and len(lido) == 1 and isinstance(lido[0], dict) \
+                and lido[0].get("id"):
+            achados[lido[0]["id"]] = (bloco, copy.deepcopy(lido[0]))
+    return achados
+
+
 def load_yaml(path: Path) -> dict:
-    with path.open("r", encoding="utf-8") as fh:
-        data = yaml.safe_load(fh) or {}
+    """Lê um catálogo. Os YAMLs atuais são uma lista de pacotes; o formato antigo
+    {meta, pacotes} continua aceito. Devolve sempre {"meta", "pacotes", ...}."""
+    texto = path.read_text(encoding="utf-8")
+    data = yaml.safe_load(texto)
+    if isinstance(data, list) or data is None:
+        pacotes = data or []
+        versao = next((p.get("os_version") for p in pacotes if p.get("os_version")), None)
+        return {"meta": {"os_version": versao} if versao else {}, "pacotes": pacotes,
+                "_lista": True, "_originais": _blocos_originais(texto)}
     data.setdefault("meta", {})
-    data.setdefault("pacotes", [])
-    if data["pacotes"] is None:
+    if data.get("pacotes") is None:
         data["pacotes"] = []
+    data["_lista"] = False
     return data
 
 
+def _remendar(bloco: str, antes: dict, depois: dict) -> str | None:
+    """Troca só as linhas dos campos simples que mudaram (ex.: status_link), sem reescrever o
+    resto do pacote. Devolve None quando não dá (campo novo, lista, texto de várias linhas)."""
+    if list(antes) != list(depois):
+        return None
+    linhas = bloco.splitlines(keepends=True)
+    for chave in depois:
+        if antes[chave] == depois[chave]:
+            continue
+        valor = depois[chave]
+        if isinstance(valor, (list, dict)):
+            return None
+        prefixo = ("- " if chave == next(iter(depois)) else "  ") + f"{chave}:"
+        idx = [i for i, l in enumerate(linhas) if l.startswith(prefixo + " ") or l.rstrip("\n") == prefixo]
+        if len(idx) != 1:
+            return None
+        i = idx[0]
+        if i + 1 < len(linhas) and linhas[i + 1].startswith("    "):
+            return None  # valor antigo ocupa várias linhas
+        novo = yaml.safe_dump({chave: valor}, allow_unicode=True, sort_keys=False, width=10**6)
+        if novo.count("\n") != 1:
+            return None
+        linhas[i] = prefixo[:-len(chave) - 1] + novo
+    texto = "".join(linhas)
+    if not texto.endswith("\n"):
+        texto += "\n"
+    relido = yaml.safe_load(texto)
+    return texto if relido == [depois] else None
+
+
 def save_yaml(path: Path, data: dict) -> None:
-    # normaliza a ordem dos campos de cada pacote
-    pacotes = []
-    for p in data.get("pacotes", []):
-        ordered = {k: p.get(k) for k in CAMPOS}
-        extra = {k: v for k, v in p.items() if k not in ordered}
-        ordered.update(extra)
-        pacotes.append(ordered)
-    out = {"meta": data.get("meta", {}), "pacotes": pacotes}
-    text = yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=100)
-    path.write_text(text, encoding="utf-8")
+    """Grava no mesmo formato em que o catálogo foi lido. Num YAML em lista, o pacote que não
+    mudou é copiado como estava; só o que mudou é reescrito. Nenhum campo é acrescentado."""
+    pacotes = data.get("pacotes", [])
+    if not data.get("_lista", True):
+        texto = yaml.safe_dump({"meta": data.get("meta", {}), "pacotes": pacotes},
+                               allow_unicode=True, sort_keys=False, width=100)
+    else:
+        originais = data.get("_originais", {})
+        partes = []
+        for p in pacotes:
+            bloco, lido = originais.get(p.get("id"), (None, None))
+            if bloco is not None and lido == p:
+                partes.append(bloco if bloco.endswith("\n") else bloco + "\n")
+            elif bloco is not None and (remendado := _remendar(bloco, lido, p)) is not None:
+                partes.append(remendado)
+            else:
+                partes.append(yaml.safe_dump([p], allow_unicode=True, sort_keys=False,
+                                             width=100))
+        texto = "".join(partes)
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(texto)
 
 
 def load_all_catalogs() -> dict[str, dict]:
@@ -218,13 +285,13 @@ def validate_all(catalogs: dict[str, dict]) -> list[dict]:
             if p.get("arquivo_local") and not p.get("sha256"):
                 add("AVISO", ver, pid, "arquivo_local sem sha256 (rode crosscheck.py --write)")
             # Links
-            url, ls = p.get("fonte_url"), p.get("link_status")
+            url, ls = p.get("fonte_url"), p.get("status_link")
             if url and ls not in LINK_STATUS:
-                add("ERRO", ver, pid, "fonte_url sem link_status validado (rode check_links.py)")
+                add("ERRO", ver, pid, "fonte_url sem status_link validado (rode check_links.py)")
             if ls in ("OK_200", "ARQUIVO_PRESERVACAO") and not url:
-                add("ERRO", ver, pid, f"link_status {ls} sem fonte_url")
+                add("ERRO", ver, pid, f"status_link {ls} sem fonte_url")
             if ls is not None and ls not in LINK_STATUS:
-                add("ERRO", ver, pid, f"link_status inválido: {ls!r}")
+                add("ERRO", ver, pid, f"status_link inválido: {ls!r}")
             pre = p.get("pre_requisitos")
             if pre is not None and not isinstance(pre, list):
                 add("ERRO", ver, pid, "pre_requisitos deve ser uma lista")
