@@ -1052,3 +1052,38 @@ class TestRelatorioECompartilhamento(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestListasProntasEmDia(unittest.TestCase):
+    """As LISTA_10.x.sh que vão dentro do Assistente batem com o catálogo: mesmo arquivo, mesmo
+    tamanho, mesmo caminho, e o link oficial da Apple quando o catálogo tem um."""
+
+    def test_cada_passo_bate_com_o_catalogo(self):
+        import json
+        import shlex
+        raiz = Path(__file__).resolve().parent.parent
+        itens = {i["id"]: i for i in json.loads((raiz / "output" / "catalogo_unificado.json")
+                                                .read_text(encoding="utf-8"))["itens"]}
+
+        def sem_esquema(url):  # o Assistente usa http:// no archive.org, para o Mac antigo
+            return url.split("://", 1)[-1]
+
+        for lista in sorted((raiz / "mac_antigo" / "AssistenteUpdates").glob("LISTA_10.*.sh")):
+            for linha in lista.read_text(encoding="utf-8").splitlines():
+                if not linha.startswith("  passo "):
+                    continue
+                campos = shlex.split(linha)
+                pid, arquivo, url, tamanho, sha1 = campos[3], campos[5], campos[6], campos[7], campos[8]
+                with self.subTest(lista=lista.name, id=pid):
+                    self.assertIn(pid, itens)
+                    it = itens[pid]
+                    self.assertEqual(arquivo, it["caminho_relativo"])
+                    self.assertEqual(int(tamanho), it["tamanho_bytes"])
+                    # O Mac antigo só fala com estes servidores (ver test_lista_do_panther); quando
+                    # o catálogo aponta para outro, a lista fica com o mirror, de propósito.
+                    if url and re.match(r"https?://(([a-z]+\.)?(apple|archive|sdfox7)\.(com|org)/"
+                                        r"|download\.info\.apple\.com/)", it["url_download"]) \
+                            and not it["url_download"].startswith("https://secure-"):
+                        self.assertEqual(sem_esquema(url), sem_esquema(it["url_download"]))
+                    if sha1 and it.get("sha1"):
+                        self.assertEqual(sha1.lower(), it["sha1"].lower())
