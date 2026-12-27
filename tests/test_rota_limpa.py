@@ -763,12 +763,20 @@ class TestReconhecerDescompactados(unittest.TestCase):
         self.assertEqual(inv["X11User.pkg"]["id_catalogo"], "10.3-app-x11-base")
 
 
+class TestEscopoArquitetura(unittest.TestCase):
+    def test_pacotes_leopard_intel_nao_aparecem_no_catalogo_ppc(self):
+        itens = app.carregar_catalogo(app.localizar_catalogo())[1]
+        self.assertNotIn("10.5-sec-2012-003", {item["id"] for item in itens})
+        self.assertNotIn("10.5-sec-flashback-1.0", {item["id"] for item in itens})
+        self.assertTrue(all(nome not in str(item.get("url_download")) for item in itens
+                            for nome in ("SecUpd2012-003.pkg", "FlashbackRemovalUpdate.pkg")))
+
+
 @unittest.skipUnless(REDE, "defina TESTES_REDE=1")
 class TestPacotesReais(unittest.TestCase):
-    """Baixa 4 pacotes pequenos da Apple (~3,5 MB) e analisa de verdade."""
+    """Baixa 3 pacotes pequenos da Apple (~3,5 MB) e analisa de verdade."""
 
-    IDS = ["10.3-sec-2006-005", "10.3-sec-2007-002", "10.3-drv-desktop-video-1.2.1",
-           "10.5-sec-2012-003"]
+    IDS = ["10.3-sec-2006-005", "10.3-sec-2007-002", "10.3-drv-desktop-video-1.2.1"]
 
     def test_abre_e_le_pacotes_reais(self):
         if not MAC and not rl.achar_7z():

@@ -106,9 +106,11 @@
   fonte_url: http://swcdn.apple.com/content/downloads/35/23/zz061-7099/WBngStTWccChjnKtWH75V3NLHMx7XSB5cx/SecUpd2009-005PPC.tar
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 'Último Security Update oficial do Tiger (10/09/2009); cumulativo. Ref: Apple
-    Support KB DL931. Link oficial Apple HTTP 200 direto (swcdn.apple.com, .tar com
-    .pkg interno, 83.650.560 bytes).'
+  notas: 'Último Security Update oficial do Tiger (10/09/2009); cumulativo. Ref: Apple Support KB DL931.
+    Link oficial Apple HTTP 200 direto (swcdn.apple.com, .tar com .pkg interno, 83.650.560 bytes). Formato
+    DMG avulso oficial alternativo: https://download.info.apple.com/Mac_OS_X/061-7100.20090910.Scdfr/SecUpd2009-005PPC.dmg
+    (81.735.292 bytes; SHA-256 69fe7c20d12611965e2c6b96e37b8275e6c53839dd68732c0609d710aed448bd). O endereço
+    e o caminho TAR continuam sendo os da rota limpa.'
 - id: 10.4-app-qt-7.6.4
   os_version: 10.4 Tiger
   categoria: Aplicativo
@@ -2338,3 +2340,746 @@
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
   notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 16b26b5a1611c779923c8eb8fc4a32e18ee547f6.
+- id: 10.4-app-airport-config-4.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: AirPort 4.2 Configuration Apps para Tiger
+  arquivo_esperado: AirPortConfigApps.dmg
+  arquivo_local: null
+  sha256: c525dfbd56ef273c27c14c758f2eee69dd323296ac2ea2e97c8c95809001a953
+  tamanho_bytes: 11949520
+  build_ou_versao: 4.2 (8A47)
+  pre_requisitos:
+  - Mac OS X 10.4.2 ou posterior
+  - Volume de inicialização
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1947.20050713.Ptr42f/AirPortConfigApps.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple https://support.apple.com/pt-br/104190. HFS+ com AirPortConfigApps.pkg; Admin Utility e Setup Assistant PPC.
+- id: 10.4-app-airport-utility-5.2.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: AirPort Base Station Update 2007-002 para Mac (Utility 5.2.1)
+  arquivo_esperado: AirPortUtility521.dmg
+  arquivo_local: null
+  sha256: 7b00b32d862a3c1dec42abeabda42d70bc6e2c9124fed43879b7ad5199fff691
+  tamanho_bytes: 8070182
+  build_ou_versao: 5.2.1 (1A92)
+  pre_requisitos:
+  - Mac OS X 10.4 ou posterior
+  - AirPort Utility entre 5.0 e 5.2.1 já instalado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3643.20070813.60P1c/AirPortUtility521.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple, HFS+, quatro executáveis FAT PPC/i386. Dist verifica versão anterior; não é firmware.
+- id: 10.4-app-dvd-cd-sharing-setup-1.0
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: DVD or CD Sharing Setup Update for Mac 1.0
+  arquivo_esperado: DVD_or_CD_Sharing_Setup.dmg
+  arquivo_local: null
+  sha256: 734e87d6e163257669687c6de039e6253a6d64f6ea2c766fd7a53bf01c949596
+  tamanho_bytes: 64329633
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4.10 ou posterior pelo metapacote
+  - 10.4.11 para o subpacote Tiger iniciado diretamente; 10.5 ou posterior para o subpacote Leopard
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4309.20080304.Fj492/DVD_or_CD_Sharing_Setup.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple https://support.apple.com/en-us/106729. Hospedeiro PPC/i386; um único DMG para Tiger e Leopard, bloqueia ODSAgent superior a 1.0.1.
+- id: 10.4-app-font-tool-suite-3.1.0
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Font Tool Suite 3.1.0
+  arquivo_esperado: AppleFontToolSuite3.1.0.dmg_.zip
+  arquivo_local: null
+  sha256: b502f54875f69ce1ddcf7e115ab3416dad3bae1efcfa96bf451bc11697ccf915
+  tamanho_bytes: 8598372
+  build_ou_versao: 3.1.0
+  pre_requisitos:
+  - Mac OS X 10.4 ou posterior
+  - 10.4.6 recomendado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://macosx.retro-os.live/jdownloads/OSX%20Files/Development%20Tools/AppleFontToolSuite3.1.0.dmg_.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho Retro-OS, não Apple ao vivo; CRC íntegro e PPC no payload. DMG interno 9179326 B SHA-256 11d99a1ba066ddc5fb13a980a0111241802499cc79588068ff915b6b52f5f5a6. Sem checksum Apple para provar cópia idêntica.
+- id: 10.4-rt-proapps-3.1
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Pro Application Support 3.1 (Tiger)
+  arquivo_esperado: ProAppRuntime.dmg
+  arquivo_local: null
+  sha256: f392e29ff4821aac7e86c2aeb41fc1c1057fd8a18ae26670003f71163f92e4d6
+  tamanho_bytes: 6358306
+  build_ou_versao: 3.1 (3C35)
+  pre_requisitos:
+  - Mac OS X 10.4 Client
+  - PowerPC
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1881.20051020.PrArT3/ProAppRuntime.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: ProAppRuntime.pkg. Variante de Tiger, diferente do DMG de Panther. Download completo da Apple e inspeção estática; não instalado.
+- id: 10.4-rt-proapps-4.0.1
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Pro Application Support 4.0.1 (Tiger)
+  arquivo_esperado: ProAppRuntime.dmg
+  arquivo_local: null
+  sha256: c6810a3c25bd834ada168c147d243df10fd3f92479b77063e87d1506545e2b53
+  tamanho_bytes: 7933867
+  build_ou_versao: 4.0.1 (4B10)
+  pre_requisitos:
+  - Mac OS X 10.4 Client
+  - PowerPC ou Intel
+  - Aplicativo profissional compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3397.20070730.Pm8U7/ProAppRuntime.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Binário Universal PPC/i386; a distribuição exclui o Mac OS X 10.5. Download completo da Apple e inspeção estática; não instalado.
+- id: 10.4-rt-proapps-4.0.2
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Pro Application Support 4.0.2 (Tiger)
+  arquivo_esperado: ProAppRuntime4.0.2.dmg
+  arquivo_local: null
+  sha256: bead9bbf2c747d661faea8f0cdf65f467af89c1207119ffd5e17ca652c1ad2d4
+  tamanho_bytes: 7995327
+  build_ou_versao: 4.0.2 (4C4)
+  pre_requisitos:
+  - Mac OS X 10.4 Client
+  - PowerPC ou Intel
+  - Aplicativo profissional compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3815.20070906.p0O9i/ProAppRuntime4.0.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: ProAppRuntime.pkg Universal PPC/i386; a distribuição exclui o Mac OS X 10.5. Download completo da Apple e inspeção estática; não instalado.
+- id: 10.4-rt-prokit-4.5
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: ProKit Update 4.5
+  arquivo_esperado: ProKitUpdate4.5.dmg
+  arquivo_local: null
+  sha256: f88d4d66a44e6441df8b702e264b281ce71a86544b569a8ab93ade0f4eb4be10
+  tamanho_bytes: 23530824
+  build_ou_versao: '4.5'
+  pre_requisitos:
+  - Mac OS X 10.4.8 ou posterior (para Tiger)
+  - PowerPC ou Intel
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4098.20080204.bpYt5/ProKitUpdate4.5.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: ProKitUpdate4.5.mpkg. Requisito mínimo 10.4.8 e PPC/i386 no arquivo de distribuição; subpacote ProAppRuntime só para Tiger. SHA-1 50deeb959a58e5a9ec7b41d8bd8075c89cf258a3.
+- id: 10.4-app-ard-client-3.4
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Remote Desktop Client 3.4
+  arquivo_esperado: RemoteDesktopClient.dmg
+  arquivo_local: null
+  sha256: b7aa5260d4f0c859515749ceef154e1acf2bb88bc9e6db83622cff662e442488
+  tamanho_bytes: 4453713
+  build_ou_versao: 3.4.0.0 (340A62)
+  pre_requisitos:
+  - Mac OS X 10.4.11 ou Mac OS X 10.5.7–10.5.8
+  - PowerPC ou Intel
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/041-0011.20110106.Ply65/RemoteDesktopClient.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Apple íntegro; contém com.apple.pkg.RemoteDesktopClient. SHA-1 46df7a3b31cd2b51213e1a6fd193d5073c004771.
+- id: 10.4-app-fibre-channel-2.0
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Fibre Channel Utility 2.0
+  arquivo_esperado: FibreChannelUtility.dmg
+  arquivo_local: null
+  sha256: 1e1e3fdd951d562625dbf5343b2337e51d824ebf29f8dabdd5c3478d214bd79e
+  tamanho_bytes: 308744
+  build_ou_versao: 2.0.0
+  pre_requisitos:
+  - Mac OS X 10.4 a 10.4.7 (PowerPC)
+  - Placa Apple Fibre Channel PCI compatível de 2 Gb
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1782.20050502.Fbchn/FibreChannelUtility.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Aplicativo PowerPC no DMG, sem instalador PKG. Versão indicada pela Apple para 10.4 a 10.4.7; não suporta as placas Dual/Quad de 4 Gb.'
+- id: 10.4-app-font-tools-3.0
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Font Tools Release 3.0.0
+  arquivo_esperado: FontTools3.0.pkg.zip
+  arquivo_local: null
+  sha256: 7b57f78b587d110419ac840d5c145fc6793419eb03832d28f6da0b140efcbce3
+  tamanho_bytes: 5000879
+  build_ou_versao: 3.0.0 (1C4)
+  pre_requisitos:
+  - Mac OS X 10.3 ou posterior pelo ReadMe e VolumeCheck
+  - 10.4.1 recomendado; Apple anuncia para Tiger
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20140622172537id_/https://developer.apple.com/fonts/FontTools3.0.pkg.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Original Apple preservado; ZIP íntegro, ftxanalyzer PPC. Bundle do pacote mantém versão 2.0; release comercial é 3.0.0. Digest coincide com CDX.
+- id: 10.4-rt-j2se50-r1
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: J2SE 5.0 Release 1 for Tiger
+  arquivo_esperado: Java15Release1.dmg
+  arquivo_local: null
+  sha256: e54bf8c058d76b1a292411720acd2dd226d9b061971631e3e131810385ee2cd1
+  tamanho_bytes: 35413107
+  build_ou_versao: 1.0 (8M218)
+  pre_requisitos:
+  - Mac OS X 10.4.x
+  - JavaVM.framework existente
+  substituido_por: 10.4-rt-j2se50-r3
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1300.20060301.JV5RL/Java15Release1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple https://support.apple.com/en-us/102710. Package 8M218 PPC verificado; instalação não altera Java padrão 1.4.2.
+- id: 10.4-drv-mighty-mouse-1.0-cd
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: Mighty Mouse Software 1.0 (CD original)
+  arquivo_esperado: mighty mouse software.iso
+  arquivo_local: null
+  sha256: 388ae5fa0dcc705967b633ad1fc3c90886baabfd21a6761565b44483b19ff212
+  tamanho_bytes: 116793344
+  build_ou_versao: 1.0 (8E15; CD 2Z691-5529-A)
+  pre_requisitos:
+  - Mac OS X 10.4.2 ou posterior
+  - Mighty Mouse com fio
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/MightyMouseSoftware/mighty%20mouse%20software.iso
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Imagem de preservação do CD Apple, não download avulso. Volume HFS+ e AppleMouseSoftware.pkg PowerPC completos; faltam 5120 bytes só da partição final Apple_Free.
+- id: 10.4-drv-mighty-mouse-1.3-cd
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: Mighty Mouse Software Install Version 1.3 (CD original)
+  arquivo_esperado: mighty mouse.iso
+  arquivo_local: null
+  sha256: 500287265989779878a4f2e3f7cece849f59efeddd3c5ea353bf1cb2deb0fd89
+  tamanho_bytes: 191569920
+  build_ou_versao: CD 1.3 (2Z691-5886-A); metapacote 1.0
+  pre_requisitos:
+  - Mac OS X 10.4.6–10.4.11
+  - Mighty Mouse com fio ou sem fio
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/mighty-mouse-software-install-version-1.3/mighty%20mouse.iso
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Imagem de preservação do CD Apple; rótulo físico 1.3, metapacote interno 1.0. Quatro payloads mouse USB/Bluetooth para PPC/i386 com CRC íntegro. Faltam 1024 bytes só da partição final Apple_Free.
+- id: 10.4-app-broadband-tuner-1.0
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Apple Broadband Tuner 1.0
+  arquivo_esperado: BroadbandTuner.dmg
+  arquivo_local: null
+  sha256: 10bc43e292c7dd8ad58f1117bb66257b6525df169c7d9af7d733c2442e207b74
+  tamanho_bytes: 196112
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2190.20051129.BrbTnr/BroadbandTuner.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple DL420. Mesmo arquivo da captura Apple no Wayback. A imagem contém instalador e desinstalador; scripts Perl ajustam sysctl.
+- id: 10.4-sec-2008-008
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2008-008 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2008-008PPC.dmg
+  arquivo_local: null
+  sha256: f7e90ad9bb08ef282f93e25777229d36a57b54a387e68abbad6565665e7fc568
+  tamanho_bytes: 75026427
+  build_ou_versao: 2008-008
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5839.20081212.Lgty6/SecUpd2008-008PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-rt-pro-application-support-3.0
+  os_version: 10.4 Tiger
+  categoria: Runtime
+  nome_oficial: Pro Application Support 3.0 (Tiger)
+  arquivo_esperado: ProAppRuntime.dmg
+  arquivo_local: null
+  sha256: 171d863ff0be04874683879609249db1756b95a2f8cb3885ca548c1012e285a9
+  tamanho_bytes: 3311204
+  build_ou_versao: '3.0'
+  pre_requisitos:
+  - Mac OS X 10.4 ou posterior (edição Tiger)
+  - Aplicativo profissional Apple compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1296.20050511.PRAp4/ProAppRuntime.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Variante oficial Tiger do ProKit 3.0. Recurso compartilhado dos aplicativos profissionais da Apple; não instala os aplicativos.
+- id: 10.4-sec-2009-002
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2009-002 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2009-002PPC.dmg
+  arquivo_local: null
+  sha256: 3251526b4840763f362baf5c44d7dc7f2354aaf763092fed570feac25fc3739b
+  tamanho_bytes: 79243556
+  build_ou_versao: 2009-002
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5999.20090507.Lhoy7/SecUpd2009-002PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2008-001
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2008-001 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2008-001PPC.dmg
+  arquivo_local: null
+  sha256: db814ba9fa4d1bf839fdfab1837997b5fc2aa30a789370c265419574f4a4e6b2
+  tamanho_bytes: 17472416
+  build_ou_versao: 2008-001
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4229.20080211.sCy08/SecUpd2008-001PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2008-002
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2008-002 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2008-002PPC.dmg
+  arquivo_local: null
+  sha256: f12b065c40ecdac35486747e6750414cd429d6df4e8e3a23567fda787773678f
+  tamanho_bytes: 71389575
+  build_ou_versao: 2008-002
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4365.20080318.A2N5j/SecUpd2008-002PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2008-003
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2008-003 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2008-003PPC.dmg
+  arquivo_local: null
+  sha256: be6bf6a94e014171ad2231e7dd9baaffd85674821b6a3404f299d1d7c7678445
+  tamanho_bytes: 75614985
+  build_ou_versao: 2008-003
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4574.20080522.V5pP9/SecUpd2008-003PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2008-004
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2008-004 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2008-004PPC.dmg
+  arquivo_local: null
+  sha256: a9ec06ee7c9370a910da33cb6bee79b09ac7d2f14fed946d2030f331f10d6ec3
+  tamanho_bytes: 83917149
+  build_ou_versao: 2008-004
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4792.20080626.bhy0o/SecUpd2008-004PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2008-006
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2008-006 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2008-006PPC.dmg
+  arquivo_local: null
+  sha256: 40ed1ccd5400f0c0d53769c084f433d050bfa4e9cbd7c17873633199d7c88c12
+  tamanho_bytes: 71076719
+  build_ou_versao: 2008-006
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5457.20080915.Zasw3/SecUpd2008-006PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2008-007
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2008-007 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2008-007PPC.dmg
+  arquivo_local: null
+  sha256: 74f310af08f587ee3b5f81078464950107955d14df1f416e3f997e9cb33e915d
+  tamanho_bytes: 74274599
+  build_ou_versao: 2008-007
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5568.20081002.aqw0P/SecUpd2008-007PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2008-005
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2008-005 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2008-005PPC.dmg
+  arquivo_local: null
+  sha256: d996c57ae95b2245c148cfe2455ce766af80022180cc61c1b38c8ede5cb35e4d
+  tamanho_bytes: 93138266
+  build_ou_versao: 2008-005
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5219.20080731.Tipcp/SecUpd2008-005PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2007-009
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2007-009 v1.1 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2007-009Ti.dmg
+  arquivo_local: null
+  sha256: 0783690cfa49f302faaaca0bb47566bc8eba0e42667149288e3746c5db8c2df9
+  tamanho_bytes: 16691005
+  build_ou_versao: 2007-009 v1.1
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4208.20071221.bGbn6/SecUpd2007-009Ti.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-drv-powerbook-g4-graphics-1.0
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: PowerBook G4 Graphics Update 1.0
+  arquivo_esperado: PBG4GraphicsUpdate.dmg
+  arquivo_local: null
+  sha256: 5a35dd70208c22c260b86fa090d4c28336a8c0d872ed5450cdbdeca4edb8103c
+  tamanho_bytes: 2283947
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.4.2
+  - PowerBook G4 de 15 ou 17 polegadas, 1,67 GHz, compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2000.20050810.G4PBGu/PBG4GraphicsUpdate.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'O DMG oficial é byte a byte igual ao que estava no ZIP de preservação. Não é atualização genérica de todos os PowerBook G4.'
+- id: 10.4-sec-2009-001
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2009-001 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2009-001PPC.dmg
+  arquivo_local: null
+  sha256: 1d4728c593479292cdfd507f3d5554f6ac0a33718a40babe0e4c35369f40818a
+  tamanho_bytes: 78082475
+  build_ou_versao: 2009-001
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5887.20090209.frgty/SecUpd2009-001PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2009-003
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2009-003 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2009-003PPC.dmg
+  arquivo_local: null
+  sha256: ee5476d733f7121dff960295964feb940b035b2320f6f9ba352f00cdd0bf2f1e
+  tamanho_bytes: 79866896
+  build_ou_versao: 2009-003
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-6687.20090730.vGbhy/SecUpd2009-003PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-sec-2009-004
+  os_version: 10.4 Tiger
+  categoria: Security Update
+  nome_oficial: Security Update 2009-004 (10.4.11 Client PPC)
+  arquivo_esperado: SecUpd2009-004PPC.dmg
+  arquivo_local: null
+  sha256: acf077f4843536aae3f93e112ced93b45643240fea4d4342832f95168dda1ee0
+  tamanho_bytes: 79876122
+  build_ou_versao: 2009-004
+  pre_requisitos:
+  - Mac OS X 10.4.11 Client PowerPC
+  substituido_por: 10.4-sec-2009-005
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-7009.20090812.Vsed4/SecUpd2009-004PPC.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Versão avulsa histórica, distinta das variantes Intel e Server. Use o Security Update 2009-005 na rota limpa.
+- id: 10.4-app-airport-admin-4.2.5
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: AirPort Admin Utility for Graphite and Snow 4.2.5
+  arquivo_esperado: APAdminUtility425.dmg
+  arquivo_local: null
+  sha256: 2af4e8b66c58f5a1b579ba559a4b48ca54d5397af444d7cfd654f0476931419a
+  tamanho_bytes: 6357393
+  build_ou_versao: 4.2.5 (8A106)
+  pre_requisitos:
+  - Mac OS X 10.4 ou posterior (PowerPC ou Intel)
+  - Estação AirPort Graphite ou Snow (Dual Ethernet)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4196.20080402.Rftg3/APAdminUtility425.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Utilitário de administração, não firmware. A versão 4.2.5 acrescenta compatibilidade com Leopard.'
+- id: 10.4-app-fibre-channel-2.1.4
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Fibre Channel Utility 2.1.4
+  arquivo_esperado: AppleFCUtility214.dmg
+  arquivo_local: null
+  sha256: e98e4374ac4db99fcf3b663f892b658dcdc6b3f9d8bbf5622504fc24bb07c0a5
+  tamanho_bytes: 502250
+  build_ou_versao: 2.1.4 (8N1438)
+  pre_requisitos:
+  - Mac OS X 10.4.8 ou posterior (PowerPC ou Intel)
+  - Placa Apple Fibre Channel PCI compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-2928.20070213.QfcU4/AppleFCUtility214.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Utilitário de configuração de placas Apple Fibre Channel; o manifesto aceita Mac OS X Client e Server. Não é firmware.'
+- id: 10.4-app-common-criteria-tools-1.0-8b2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Common Criteria Tools 1.0 (Tiger, 8B2)
+  arquivo_esperado: CommonCriteriaTools.dmg
+  arquivo_local: null
+  sha256: e4709ee8a2346930a92507abf9aab03f9938904616d2dfb0361781de6df5ca76
+  tamanho_bytes: 321347
+  build_ou_versao: 1.0 / 8B2
+  pre_requisitos:
+  - Mac OS X 10.4, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1564.20050502.CCtLS/CommonCriteriaTools.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Binários Mach-O PPC32; SHA-1 Apple: 0adccd7f955e46679125049c1004ea5db1bbdc26. Distinto dos dois Panther.'
+- id: 10.4-dev-xcode-tools-2.0-cd
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Xcode Tools 2.0 (CD 691-5145-A)
+  arquivo_esperado: 691-5145-A,Xcode v2.0 Development Tools_2005 (CD).toast
+  arquivo_local: null
+  sha256: 75aaa2455334be609ab1c4aa26b9c3a8d1b551db843d52fc03ccf5ca8feb1a99
+  tamanho_bytes: 637206528
+  build_ou_versao: 2.0 / 8A428
+  pre_requisitos:
+  - Mac OS X 10.4 Tiger, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/691-5145-AXcode_v2.0_Development_Tools_2005_CD/691-5145-A%2CXcode%20v2.0%20Development%20Tools_2005%20%28CD%29.toast
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Imagem de CD Apple preservada no Internet Archive. Faixas contíguas lidas integralmente; SHA-1 cb915a5bae8a2f78524abf9e9910bd8e42edd2ce. IDE 2.0 build 514.
+- id: 10.4-dev-xcode-tools-2.2.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Xcode Tools 2.2.1 (8G1165)
+  arquivo_esperado: xcode_2.2.1_8g1165_018213632.dmg
+  arquivo_local: null
+  sha256: 27fccc1427a23e2a0e027d58f991f47773ce3eb39a8217054ec92e8a4d0d3275
+  tamanho_bytes: 863467316
+  build_ou_versao: 2.2.1 / 8G1165
+  pre_requisitos:
+  - Mac OS X 10.4 Tiger.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/apple-xcode-tools-2.2.1-8g1165-for-macos/xcode_2.2.1_8g1165_018213632.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Imagem Apple preservada no Internet Archive, não download Apple ao vivo. VolumeCheck requer Tiger; Jaguar e Panther somente alvos. SHA-1 09b6520f017f6b49777de1b14b9ef53b46fd4427.
+- id: 10.4-dev-xcode-tools-2.4.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Xcode Tools 2.4.1 (8M1910)
+  arquivo_esperado: xcode_2.4.1_8m1910_6936315.dmg
+  arquivo_local: null
+  sha256: 8da997323a698941529ada7ccef2bdbee29efb19181ce6a437a13e9d52b19ca9
+  tamanho_bytes: 968079156
+  build_ou_versao: 2.4.1 / 8M1910
+  pre_requisitos:
+  - Mac OS X 10.4 Tiger, PowerPC ou Intel.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/apple-xcode-2.4.1-8m1910-for-macos/xcode_2.4.1_8m1910_6936315.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Imagem Apple preservada no Internet Archive. SHA-1 15204bc175c68c62045521c2b8df00760d1c4efc coincide com a auditoria do GitHub. Inclui CHUD 4.4.3.
+- id: 10.4-drv-airport-5.4.1
+  os_version: 10.4 Tiger
+  categoria: Driver
+  nome_oficial: AirPort Utility 5.4.1
+  arquivo_esperado: AirPortUtility.dmg
+  arquivo_local: null
+  sha256: f8e43565092529ffa32a053f5dcbc350ba359afd2dd4193fe42b66191ffdd36d
+  tamanho_bytes: 18243918
+  build_ou_versao: 5.4.1 / 541.9
+  pre_requisitos:
+  - Mac OS X Tiger ou Leopard, PowerPC ou Intel.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5931.20090302.Nmi7Y/AirPortUtility.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Pacote 54B21; não faz downgrade e exclui marcador Tier3.
+- id: 10.4-app-airport-utility-5.3.1
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: AirPort Utility 5.3.1 para Tiger
+  arquivo_esperado: AirPortUtility.dmg
+  arquivo_local: null
+  sha256: d805389c82f2e25980697afb100394a833f66754792732705a778f7563e3fece
+  tamanho_bytes: 9784741
+  build_ou_versao: 5.3.1 (8A91)
+  pre_requisitos:
+  - Mac OS X 10.4.x
+  - PowerPC ou Intel
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4499.20080311.APt4fk/AirPortUtility.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download direto da Apple, HFS+, executável FAT PPC/i386. O VolumeCheck bloqueia uma versão posterior já instalada.
+- id: 10.4-dev-xcode-2.3
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: Xcode Tools 2.3 (8M1780)
+  arquivo_esperado: xcode_2.3_8m1780_oz693620813.dmg
+  arquivo_local: null
+  sha256: 58a6ad87700705f79b46c5b16e131166701d096cfa06a5cfdf3aa4d283a4d9e1
+  tamanho_bytes: 959543092
+  build_ou_versao: 2.3 (8M1780, IDE 744)
+  pre_requisitos:
+  - Mac OS X 10.4 Tiger
+  - PowerPC ou Intel
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/apple-xcode-2.3-8m1780-for-macos/xcode_2.3_8m1780_oz693620813.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Preservação, não CDN Apple. Pacote 8M1780; Xcode.app 2.3 FAT PPC32/i386. SHA-1 confere índice do Archive.
+- id: 10.4-app-qt-broadcaster-1.5.2
+  os_version: 10.4 Tiger
+  categoria: Aplicativo
+  nome_oficial: QuickTime Broadcaster 1.5.2
+  arquivo_esperado: QuickTimeBroadcaster.dmg
+  arquivo_local: null
+  sha256: 0d8fd5d26d249154b7298babb55addff1727c2ca261c18e64c3e529ddc42bfd4
+  tamanho_bytes: 1074954
+  build_ou_versao: 1.5.2.280000.794
+  pre_requisitos:
+  - Mac OS X 10.4.10 ou posterior
+  - QuickTime 7.3 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/QuickTime/061-4104.20071213.ruv1o/QuickTimeBroadcaster.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple, FAT PPC/i386. Distribution exige 10.4.10, apesar de o ReadMe mencionar 10.4.9; bloqueia downgrade. SHA-1 confere CDX.

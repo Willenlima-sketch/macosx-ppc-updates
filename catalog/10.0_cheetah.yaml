@@ -234,7 +234,7 @@
   nome_oficial: Mac OS X 10.0.3 Update
   arquivo_esperado: Mac_OS_X_Update_10.0.3.dmg.bin
   arquivo_local: null
-  sha256: null
+  sha256: f0acf1efe24bcff2d4af459ebddaa12d9daa135c83ec9de617b125ef86aef842
   tamanho_bytes: 15687168
   build_ou_versao: 4P13
   pre_requisitos:
@@ -242,10 +242,10 @@
   substituido_por: 10.0-sys-combo-10.0.4
   decisao: PULAR — COMBO
   ordem_rota_limpa: null
-  fonte_url: http://download.info.apple.com/Mac_OS_X/062-8077.20010509/1z/Mac_OS_X_Update_10.0.3.dmg.bin
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-8077.20010509/1z/Mac_OS_X_Update_10.0.3.dmg.bin
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Update oficial Apple (KB075134, 09/05/2001, MacBinary .dmg.bin, 15.687.168 bytes). Consolidado pelo 10.0.4 Combined Update na rota limpa; preservado por link oficial HTTP 200 ainda ativo. A ficha Apple arquivada (https://savagetaylor.com/TIL/TA20457.html) distingue o pacote avulso de 15 MB da versão de 1,6 MB, exclusiva do Software Update.
+  notas: Update oficial Apple (KB075134, 09/05/2001, MacBinary .dmg.bin, 15.687.168 bytes). Consolidado pelo 10.0.4 Combined Update na rota limpa; preservado por link oficial HTTPS 200 ainda ativo. A ficha Apple arquivada (https://savagetaylor.com/TIL/TA20457.html) distingue o pacote avulso de 15 MB da versão de 1,6 MB, exclusiva do Software Update.
 - id: 10.0-fw-scsi-card-updater
   os_version: 10.0 Cheetah
   categoria: Firmware
@@ -453,3 +453,59 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'Rodar no Mac OS 9, iniciado do disco interno, ANTES de instalar o Mac OS X. Imagem da época do Mac OS 9 (.smi), que não abre no Windows: baixada por inteiro em 25/12/2026, com a conferência só do arquivo. Modelo e requisito: docs/etapa2_links_prioridade_media.md.'
+- id: 10.0-sys-update-10.0.1
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0.1 Update
+  arquivo_esperado: MacOSXUpdate10.0.1.dmg.bin
+  arquivo_local: null
+  sha256: dc06bbd45c0b6ec0d4f92945a994686eb97e54e4cf3d0dd9c61f14454274f4f8
+  tamanho_bytes: 3971456
+  build_ou_versao: 4L13
+  pre_requisitos:
+  - Mac OS X 10.0 Client
+  - Software Update 1.3.1
+  substituido_por: 10.0-sys-combo-10.0.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho histórico iiNet preservado no Wayback. MacBinary íntegro no download; DMG interno contém 10.0.1Update.pkg, build final 4L13. SHA-1 59a934ddbe62a3071e693db95611e0598e68b7c6.
+- id: 10.0-sys-update-10.0.2
+  os_version: 10.0 Cheetah
+  categoria: Sistema
+  nome_oficial: Mac OS X 10.0.2 Update
+  arquivo_esperado: MacOSXUpdate10.0.2.dmg.bin.zip
+  arquivo_local: null
+  sha256: 6834356ed00193436cd8bfd3965b7ebb4d3af6bab1cdedcf08ebab8d422a9358
+  tamanho_bytes: 15516757
+  build_ou_versao: 4P12
+  pre_requisitos:
+  - Mac OS X 10.0.1 Client (recibo 10.0.1Update.pkg)
+  - Essentials.pkg 4.1233 (base 4K78)
+  substituido_por: 10.0-sys-combo-10.0.4
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/ftp.iinet.net.au_2018-11/ftp.iinet.net.au.zip/ftp.iinet.net.au%2Fpub%2Fapple%2FMac_OS_X%2FMacOSXUpdate10.0.2.dmg.bin.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Preservação histórica iiNet. O link entrega apenas o ZIP verificado, não o acervo inteiro. Extraia MacOSXUpdate10.0.2.dmg.bin e mantenha o invólucro MacBinary; ele contém o DMG. Build 4P12 confirmado dentro do payload. Não é Combo.
+- id: 10.0-drv-epson-1.0-preservacao
+  os_version: 10.0 Cheetah
+  categoria: Driver
+  nome_oficial: Epson Printer Driver Update 1.0
+  arquivo_esperado: EpsonPrintDrivers.dmg.bin
+  arquivo_local: null
+  sha256: 1f88416319fcec89e8d1c873973004e14698512126f73dfd02bcc475aeef0fad
+  tamanho_bytes: 2224768
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.0.1 conforme ficha Apple 12166
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20010502144827id_/http://a1024.g.akamai.net:80/7/1024/1388/20010417/akamai.info.apple.com/Mac_OS_X/System/062-7964/EpsonPrintDrivers.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado em duas capturas com bytes iguais. DMG interno 2224595 B SHA-256 7a688221571296d4d4b3f15827608f094c4f6c3fa853ddc9ba432ef937f96678, idêntico a iiNet. A entrada 10.0-drv-epson agrupa 1.0 e 1.1; apenas 1.0 foi recuperado.

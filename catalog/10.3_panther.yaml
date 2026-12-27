@@ -732,21 +732,22 @@
   os_version: 10.3 Panther
   categoria: Aplicativo
   nome_oficial: Apple Remote Desktop 3.2.2 (Client)
-  arquivo_esperado: Apple_Remote_Desktop-3.2.2.zip
+  arquivo_esperado: RemoteDesktopClient.dmg
   arquivo_local: null
-  sha256: null
-  tamanho_bytes: null
-  build_ou_versao: 3.2.2
+  sha256: a38ae9cde3e80191db4719c4d541b185fe33e5e39f0491d7e2dd2a876af38c8a
+  tamanho_bytes: 2951881
+  build_ou_versao: 3.2.2 (8D216)
   pre_requisitos:
   - Mac OS X 10.3.9
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 33
-  fonte_url: https://www.macintoshrepository.org/15278-apple-remote-desktop-3
-  status_link: ARQUIVO_PRESERVACAO
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5172.20080915.vhn39/RemoteDesktopClient.dmg
+  status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: 16/09/2008 (36.02 MB, SHA-1 70d6e6e0714eccb40aec7b5ad6b181a6c4254721). Última
-    versão oficial do ARD Client compatível com 10.3.9.
+  notas: DMG oficial do cliente, distinto do ZIP de preservação de 36 MB. Baixado por inteiro; pacote
+    com.apple.pkg.RemoteDesktopClient, arquitetura PPC/i386, build 8D216, exige OS X 10.3.9 ou posterior.
+    SHA-1 b1a81f17724d9b2f7b6dbffed56bc9a0463d1d7e. Não inclui o aplicativo Admin.
 - id: 10.3-app-isync-1.5
   os_version: 10.3 Panther
   categoria: Aplicativo
@@ -1026,9 +1027,9 @@
   os_version: 10.3 Panther
   categoria: Aplicativo
   nome_oficial: Xcode Tools 1.0 (CD do Panther, 7B85)
-  arquivo_esperado: 7B85_Xcode_1.0_CD.dmg
+  arquivo_esperado: 7B85_Xcode_CD.dmg
   arquivo_local: null
-  sha256: null
+  sha256: 10434818375f89dc04d976b176d274169de91e7854bb96445ff56ce9ec752710
   tamanho_bytes: 612428171
   build_ou_versao: '1.0'
   pre_requisitos:
@@ -1036,12 +1037,13 @@
   substituido_por: 10.3-dev-xcode-1.5
   decisao: HISTÓRICO
   ordem_rota_limpa: null
-  fonte_url: null
-  status_link: PENDENTE_BUSCA
+  fonte_url: https://archive.org/download/apple-xcode-tools-1.0-7b85-for-macos/7B85_Xcode_CD.dmg
+  status_link: ARQUIVO_PRESERVACAO
   status_auditoria: CONFIRMADO_DOC
   notas: Ferramentas de desenvolvimento do CD do Panther. O mesmo SHA-1 consta em docs/etapa2_links_prioridade_historica.md
     (Macintosh Repository). SHA-1 819faddc921e8e396fce003100c67d8b4e675ab0 (cópia do acervo particular,
-    inventário de 24/12/2026).
+    inventário de 24/12/2026). Espelho Internet Archive baixado por inteiro, com o mesmo SHA-1; imagem
+    UDIF com partição HFS.
 - id: 10.3-dev-xcode-1.5
   os_version: 10.3 Panther
   categoria: Aplicativo
@@ -2557,3 +2559,519 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. Atualiza só o ProKit.framework, a base das janelas dos programas profissionais (jul/2004). Nenhum Pro Applications Update de 2005 o traz.'
+- id: 10.3-rt-java-1.4.2-base-preservacao
+  os_version: 10.3 Panther
+  categoria: Runtime
+  nome_oficial: Java 1.4.2 base para Panther (DMG preservado)
+  arquivo_esperado: Java142.dmg
+  arquivo_local: null
+  sha256: 1fa8d088357b89829f6ba918f59be7712d748bcbf117715d2e97c253085a658b
+  tamanho_bytes: 29259718
+  build_ou_versao: 1.4.2_03-117.1
+  pre_requisitos:
+  - Mac OS X 10.3.1–10.3.9
+  - JavaVM.framework
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20070106055339id_/http://ftp.iinet.net.au:80/pub/apple/Java/Java142.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Registro documental 10.3-kb-rt-java-1.4.2 sem URL. Espelho iiNet via Wayback, DMG avulso íntegro, confirmado byte a byte contra membro do ZIP. Apple TN2110 tabela 2; PPC.
+- id: 10.3-drv-airport-3.4.1
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort 3.4.1
+  arquivo_esperado: AirPortSW341.dmg
+  arquivo_local: null
+  sha256: d5cbbb5bbe175b574a1627434316d620958634ec4842383385d4233401be5505
+  tamanho_bytes: 8770765
+  build_ou_versao: 3.4.1
+  pre_requisitos:
+  - Mac OS X 10.3.x Client
+  - Hardware AirPort ou AirPort Extreme compatível
+  - Apple80211.framework anterior ao 3.4.2
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1226.20040426.rt34A/2Z/AirPortSW341.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: AirPortSW.pkg 3.4.1. A checagem interna aceita 10.3 até antes de 10.4, exclui idiomas Tier 3 e requer reinício. SHA-1 b19c0dbc60289402fe4fc367db9a275588389b11.
+- id: 10.3-drv-airport-extreme-3.4.2
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort Extreme Update 3.4.2
+  arquivo_esperado: AirPortExtreme3.4.2.dmg
+  arquivo_local: null
+  sha256: e48afe93c8cfe699880ca5035409fe0d3cfe449aabe3b270902b7e2770a62a5d
+  tamanho_bytes: 435238
+  build_ou_versao: 3.4.2
+  pre_requisitos:
+  - Mac OS X 10.3.x Client
+  - Placa AirPort Extreme
+  - AirPort 3.4 ou 3.4.1 (a Apple também permite reinstalação sobre o 3.4.2 pelo instalador)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1285.20040603.Prt432/2Z/AirPortExtreme3.4.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple sd4275. AirPortExtreme3.4.2.pkg; checa AppleAirPort2 de 3.4 a 3.4.2 inclusive. SHA-1 34aa801bb0b56226c07cff8b25cfb5f58b73b4cf.
+- id: 10.3-drv-airport-4.1
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort 4.1
+  arquivo_esperado: AirPort 4.1 Update.dmg
+  arquivo_local: null
+  sha256: 782b684c9b9edc34a3bd7ed9480425686416a02b81095da61a7ba95eeffc2e6e
+  tamanho_bytes: 12997133
+  build_ou_versao: '4.1'
+  pre_requisitos:
+  - Mac OS X 10.3.x Client
+  - Apple80211.framework anterior ao 4.1.1
+  - Hardware AirPort, AirPort Extreme ou AirPort Express compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1459.20041115.m41sw/AirPort%204.1%20Update.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple sd4981. AirPortSW.pkg 4.1, pacote Panther. SHA-1 cae6591132ccb069ea0b781c48c6cc642f75ca6b.
+- id: 10.3-app-airport-management-tools-1.0
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: AirPort Management Tools 1.0
+  arquivo_esperado: AirPortManagementTools.dmg
+  arquivo_local: null
+  sha256: 186f9a55f19cba405aa5df8e7a58bb91a7eb507f95941480d76df95abb23e0ae
+  tamanho_bytes: 1114864
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.3.x Client
+  - PowerPC
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1087.20040419.AptmG/2Z/AirPortManagementTools.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG contém AirPort Management Utility 1.0 e AirPort Client Monitor 1.0, ambos Mach-O PPC, mínimo 10.3.0. O nome do volume AirPort 3.4 não indica versão do software AirPort. SHA-1 4bb6a399f29a03f9cf3665e5645f9e4b8af16cf8.
+- id: 10.3-rt-proapps-3.1
+  os_version: 10.3 Panther
+  categoria: Runtime
+  nome_oficial: Pro Application Support 3.1 (Panther)
+  arquivo_esperado: ProRuntime.dmg
+  arquivo_local: null
+  sha256: 6aaad68fe84a9efb261f3210e713e41e9a29f06a11176f583be03ce4bc3b28c4
+  tamanho_bytes: 6298824
+  build_ou_versao: 3.1 (3C35)
+  pre_requisitos:
+  - Mac OS X 10.3.9 Client
+  - PowerPC
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1884.20051020.RtPR3/ProRuntime.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: ProRuntime.pkg. Variante de Panther, diferente do DMG de Tiger. Download completo da Apple e inspeção estática; não instalado.
+- id: 10.3-sec-quicktime-7.1.6
+  os_version: 10.3 Panther
+  categoria: Segurança
+  nome_oficial: Security Update (QuickTime 7.1.6)
+  arquivo_esperado: SecUpdQuickTime716.dmg
+  arquivo_local: null
+  sha256: af31a04695f5388745f257c4b89234c41c5ac7b58a22c9a5b629546d140b6973
+  tamanho_bytes: 1425280
+  build_ou_versao: 1.0 (716S6)
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  - QuickTime 7.1.6
+  substituido_por: 10.3-app-qt-7.5
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-3447.20070529.mU8y6/SecUpdQuickTime716.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG manual do produto Apple 14012. Atualiza somente QTJava.zip; não é o QuickTime completo nem o TAR do Tiger. SHA-1 960b3d043366f214c62e94fc176e5e367eb75992.
+- id: 10.3-drv-airport-3.3
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort 3.3
+  arquivo_esperado: AirPortSW3.3.dmg
+  arquivo_local: null
+  sha256: 1daeab57c4df406e12f33e2fce2e45609153872b63e8f07b8dc02ca2849cd5e1
+  tamanho_bytes: 8342258
+  build_ou_versao: '3.3'
+  pre_requisitos:
+  - Mac OS X 10.3.x Client
+  - Hardware AirPort ou AirPort Extreme compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0981.20040126.prta3/2Z/AirPortSW3.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple sd3623. AirPortSW.pkg versão 3.3; instalador aceita 10.3 até antes do 10.4. SHA-1 6aec10088bdaade84ba5a85f7e35d32a9c9e01ba.
+- id: 10.3-drv-airport-3.3.1
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort Update 3.3.1
+  arquivo_esperado: AirPortUpdate3.3.1.dmg
+  arquivo_local: null
+  sha256: c1a162e7f646f1b4a4ccd8905e7d8448efe54637d05efcc4b1b239f92c4df30f
+  tamanho_bytes: 438811
+  build_ou_versao: 3.3.1
+  pre_requisitos:
+  - Mac OS X 10.3.x Client
+  - Apple80211.framework exatamente 3.3
+  - Hardware AirPort ou AirPort Extreme compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1083.20040301.Prt33/2Z/AirPortUpdate3.3.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple sd3797. AirPortUpdate3.3.1.pkg; aceita 10.3.x e exige Apple80211.framework 3.3. SHA-1 910beb065c9c94cd66f0794f79cafba099aa3cd8.
+- id: 10.3-drv-airport-card-3.4.3
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort Card Update 2004-08-31
+  arquivo_esperado: AirPortDrivers.dmg
+  arquivo_local: null
+  sha256: c7499fbd5a10cb1155e8261c8107c7da3c00d54922903078ff261131fa34b284
+  tamanho_bytes: 591696
+  build_ou_versao: 3.4.3
+  pre_requisitos:
+  - Mac OS X 10.3 Panther
+  - AirPort Software 3.4 ou posterior
+  - Placa AirPort ou AirPort Extreme
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1383.20040831.ap343/AirPortDrivers.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Apple íntegro; contém AirPortDrivers.pkg. SHA-1 54865c9ae0d95dc0664c0f25afc9f8eb5a9a8486.
+- id: 10.3-app-fibre-channel-1.0.3
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Fibre Channel Utility 1.0.3
+  arquivo_esperado: FibreChannelUtility1.0.3.dmg
+  arquivo_local: null
+  sha256: 63eb44c78bfa39e847002149eb42d7c57f5d0d0b21f080630590c76642cbee38
+  tamanho_bytes: 308149
+  build_ou_versao: 1.0.3 (7)
+  pre_requisitos:
+  - Mac OS X 10.3 Panther (PowerPC)
+  - Placa Apple Fibre Channel PCI compatível de 2 Gb
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1501.20041110.ChNfB/FibreChannelUtility1.0.3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Aplicativo PowerPC no DMG, sem instalador PKG. A Apple indica a 1.0.3 para Panther; não serve para placas Dual/Quad de 4 Gb.'
+- id: 10.3-hw-airport-express-fw-6.1.1
+  os_version: 10.3 Panther
+  categoria: Firmware
+  nome_oficial: AirPort Express Firmware 6.1.1
+  arquivo_esperado: AirPortExpressFW6.1.1.dmg
+  arquivo_local: null
+  sha256: 1fd78e552288bdc3e9c66c3dacd9ea1cad14785e7c05a0cea980eccbf17b57b2
+  tamanho_bytes: 1582836
+  build_ou_versao: 6.1.1
+  pre_requisitos:
+  - Mac OS X 10.3 ou posterior
+  - Estação-base AirPort Express compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1583.20041220.APEx6/AirPortExpressFW6.1.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download direto Apple; app interna versão 6.1.1, Mach-O PPC.
+- id: 10.3-app-font-tools-2.0
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Apple Font Tools Release 2.0.0
+  arquivo_esperado: FontToolsv2.0.dmg
+  arquivo_local: null
+  sha256: 1cf028f7d99e97415a36f9f4a36fb1702a812218ec5f27930477d029c461f06f
+  tamanho_bytes: 6119708
+  build_ou_versao: 2.0.0
+  pre_requisitos:
+  - Mac OS X 10.3 ou posterior
+  - 10.3.3 recomendado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20041018064231id_/http://developer.apple.com/fonts/FontToolsv2.0.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Original Apple preservado; HFS+, FontTools.pkg, ftxanalyzer PPC. Digest coincide com o CDX.
+- id: 10.3-app-dotmac-backup-3.1
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Apple .Mac Backup 3.1
+  arquivo_esperado: Backup_3.1.dmg
+  arquivo_local: null
+  sha256: 26ed74cec1c8837d2d07ecfadeee316f84429e8dc3a3b28ca482453acd040473
+  tamanho_bytes: 5748782
+  build_ou_versao: 3.1 (356)
+  pre_requisitos:
+  - Mac OS X 10.3.9 ou 10.4.2 ou posterior
+  - G3, G4, G5 ou Intel Core
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20060704224015id_/http://www.mac.com:80/download/ISWO1001001SOSIrKYaFHnCJcghfBG.11151944392/Backup_3.1.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Original Apple preservado; HFS+ Backup.pkg, PPC/i386. ReadMe descrevia backup local até 100 MB sem conta; o serviço original foi encerrado.
+- id: 10.3-hw-airport-extreme-fw-5.5.1
+  os_version: 10.3 Panther
+  categoria: Firmware
+  nome_oficial: AirPort Extreme Base Station Firmware 5.5.1
+  arquivo_esperado: AirPortExtremeFW5.5.1.dmg
+  arquivo_local: null
+  sha256: a01c985ba892a4ed10bf6535f1440d94196d9d3f5e9d76ff4cd5eb5d91424acc
+  tamanho_bytes: 1304689
+  build_ou_versao: 5.5.1
+  pre_requisitos:
+  - Mac OS X 10.3 ou posterior
+  - Estação-base AirPort Extreme compatível; não AirPort Express
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1579.20041220.FW55m/AirPortExtremeFW5.5.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN original Apple, dois downloads completos idênticos. Ferramenta Mach-O PPC e AirPortFirmware.dat no DMG.
+- id: 10.3-drv-airport-3.4-cd
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort 3.4 (mídia original de instalação)
+  arquivo_esperado: 691-4880-A,2Z,AirPort Extreme. Software Installation. Disc v3.4_2004 (CD).toast
+  arquivo_local: null
+  sha256: 45270d979ef08d0118c8e6116e003329f32326099c16f8e86a0689cd84bc8054
+  tamanho_bytes: 70418432
+  build_ou_versao: '3.4'
+  pre_requisitos:
+  - Mac OS X 10.3.x
+  - Apple80211.framework anterior a 3.4.1
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/691-4880-A2ZAirPort_Extreme._Software_Installation._Disc_v3.4_2004_CD/691-4880-A%2C2Z%2CAirPort%20Extreme.%20Software%20Installation.%20Disc%20v3.4_2004%20%28CD%29.toast
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Imagem do CD original Apple no Internet Archive, não DMG avulso. AirPort/AirPort_MacOSX_10.3/AirPortSW.pkg é 3.4; a versão Jaguar no mesmo CD é 3.1.1.
+- id: 10.3-rt-pro-application-support-3.0
+  os_version: 10.3 Panther
+  categoria: Runtime
+  nome_oficial: Pro Application Support 3.0 (Panther)
+  arquivo_esperado: ProRuntime.dmg
+  arquivo_local: null
+  sha256: 2c69515304f350c52cefc734877a807927b329091334be4cd37a6d59602fac25
+  tamanho_bytes: 3193053
+  build_ou_versao: '3.0'
+  pre_requisitos:
+  - Mac OS X 10.3.9
+  - Aplicativo profissional Apple compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1274.20050511.PrA39/ProRuntime.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Variante oficial Panther do ProKit 3.0. Recurso compartilhado dos aplicativos profissionais da Apple; não instala os aplicativos.
+- id: 10.3-drv-firewire-audio-1.0.8
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: FireWire Audio Driver Update 1.0.8
+  arquivo_esperado: AudioSoftware1.0.dmg
+  arquivo_local: null
+  sha256: af03f269743a1045c92f27d610556b45694f5c0060ff864c02e4d9cfd748883e
+  tamanho_bytes: 11014760
+  build_ou_versao: 1.0.8 (AppleFWAudio 1.0.8b1)
+  pre_requisitos:
+  - Mac OS X 10.3.3 (exatamente)
+  - Interface de áudio FireWire compatível, como Roland/Edirol FA-101
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1194.20040421.56gfd/AudioSoftware1.0.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Publicado como 1.0.8; AppleFWAudio.kext declara 1.0.8b1 internamente. O VolumeCheck de AudioSW.pkg rejeita versões do sistema diferentes de 10.3.3.'
+- id: 10.3-fw-isight-1.0.3
+  os_version: 10.3 Panther
+  categoria: Firmware
+  nome_oficial: iSight Firmware Updater 1.0.3
+  arquivo_esperado: iSightUpdater103.dmg
+  arquivo_local: null
+  sha256: f31b3bdb2990676647858032a88200db964c6b303b6ae0444c9393c8c1d3adec
+  tamanho_bytes: 597524
+  build_ou_versao: 1.0.3 (1C13)
+  pre_requisitos:
+  - Mac OS X 10.3.7 a 10.3.9 no volume de inicialização
+  - QuickTime 7.0 ou posterior
+  - Câmera iSight externa FireWire
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1618.20050414.CvftR/iSightUpdater103.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Melhora o áudio da iSight externa. A verificação do pacote rejeita o Tiger e sistemas posteriores.'
+- id: 10.3-app-common-criteria-tools-1.0
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Common Criteria Tools 1.0 (Panther, 7R30)
+  arquivo_esperado: CommonCriteriaTools.dmg
+  arquivo_local: null
+  sha256: c47ac08ad551f700e3bc6a797b43e47326638faa748fbcadaa3b267da8f6f905
+  tamanho_bytes: 155946
+  build_ou_versao: 1.0 / 7R30
+  pre_requisitos:
+  - Mac OS X 10.3.6 a 10.3.9.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1539.20050216.CCcTsS/CommonCriteriaTools.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Fonte Apple original; DMG idêntica à cópia no ZIP iiNet do patch 01h48. SHA-1 Apple: 57079965c291f71c19f972461c8c7bfe5a079948. A configuração avaliada pela Apple é 10.3.6.'
+- id: 10.3-app-common-criteria-tools-1.0-7w110
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Common Criteria Tools 1.0 (Panther, 7W110)
+  arquivo_esperado: CommonCriteriaTools.dmg
+  arquivo_local: null
+  sha256: d1bb8e20d76dc4d50b27fdf1f45a1b86eb9c4600654762101da4c8023f556c27
+  tamanho_bytes: 151933
+  build_ou_versao: 1.0 / 7W110
+  pre_requisitos:
+  - Mac OS X 10.3.6 a 10.3.9.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1809.20080120.Cmntr/CommonCriteriaTools.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Revisão distinta (28/04/2005); não substituir o 7R30. SHA-1 Apple: 8717a9c935ba0920cb182cffe3a516b4eb5cf7b9.'
+- id: 10.3-drv-airport-3.2
+  os_version: 10.3 Panther
+  categoria: Driver
+  nome_oficial: AirPort 3.2
+  arquivo_esperado: AirPortSW.dmg
+  arquivo_local: null
+  sha256: 55fbea13535b70f49bec6a3d5c8b0dbee9c76237583a40b77284815406052097
+  tamanho_bytes: 8535240
+  build_ou_versao: '3.2'
+  pre_requisitos:
+  - Mac OS X 10.3, PowerPC e hardware AirPort compatível.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0755.20031030.wpps4/2Z/AirPortSW.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple direta; com.apple.pkg.AirPortSW 3.2, SourceVersion 430000. Inclui o mesmo firmware 5.2 da edição avulsa. Reinício requerido.
+- id: 10.3-fw-bluetooth-module-1.1
+  os_version: 10.3 Panther
+  categoria: Firmware
+  nome_oficial: Bluetooth Module Firmware Update 1.1
+  arquivo_esperado: BluetoothFWUpdate1.1.dmg
+  arquivo_local: null
+  sha256: 13debb30511b9ecaaf563a8caf1fc9aadd9b630bd8d85d84afbf34fb04ba92f3
+  tamanho_bytes: 1491390
+  build_ou_versao: 1.1 / 1.1.0f2
+  pre_requisitos:
+  - Mac OS X 10.2.8 exatamente ou Panther 10.3.3 ou posterior; Bluetooth Software 1.3.3 ou posterior; módulo compatível.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1142.20040419.ThbE2/2Z/BluetoothFWUpdate1.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple direta, mesma imagem do ZIP iiNet anterior. Classificado uma vez; também serve para Jaguar 10.2.8. PPC32.
+- id: 10.3-app-qt-broadcaster-1.5
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: QuickTime Broadcaster Update 1.5
+  arquivo_esperado: QuickTimeBroadcaster.tar
+  arquivo_local: null
+  sha256: 766a67848343dd19d7c35f75f3a2051f6fec83f077ee28258a6468038518c85e
+  tamanho_bytes: 1003520
+  build_ou_versao: 1.5 (113)
+  pre_requisitos:
+  - Mac OS X 10.3.9 ou posterior
+  - QuickTime 7 ou posterior
+  - QuickTime Broadcaster 1.0 a 1.4 já instalado; Software Update 1.5 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://swcdn.apple.com/content/downloads/53/49/061-1808/hQ4QFBqVLtLNt7LZkgybbgvhRd22jbWQ2Z/QuickTimeBroadcaster.tar
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple Software Update 061-1808. TAR de distribuição com pacote 8A428 e aplicativo PPC32; .dist exige versão anterior.
+- id: 10.3-dev-xcode-1.1
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Xcode Tools 1.1 (CD 691-4888-A)
+  arquivo_esperado: 691-4888-A,Mac OS X Xcode Tools v1.1. Install Disc (CD).iso
+  arquivo_local: null
+  sha256: f764f0e22bf133af375336ac57ccfae61654a40f35504c5ec34563ce29f40468
+  tamanho_bytes: 677928960
+  build_ou_versao: 1.1 (300)
+  pre_requisitos:
+  - Mac OS X 10.3.x Panther
+  - PowerPC
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/691-4888-AMac_OS_X_Xcode_Tools_v1.1._Install_Disc_CD/691-4888-A%2CMac%20OS%20X%20Xcode%20Tools%20v1.1.%20Install%20Disc%20%28CD%29.iso
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Mídia Apple preservada no Internet Archive. SHA-1 confere índice; documento interno e Xcode.app confirmam versão e PPC.
+- id: 10.3-dev-xcode-1.2
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Xcode Tools 1.2 (CD 691-5062-A)
+  arquivo_esperado: 691-5062-A,Mac OS X Xcode Tools. Install Disc (CD).iso
+  arquivo_local: null
+  sha256: 5465ff805ab47c662a81daf1009295b8fb267aa73d569de430c3cd5323cd67dc
+  tamanho_bytes: 678461440
+  build_ou_versao: 1.2 (309)
+  pre_requisitos:
+  - Mac OS X 10.3.x Panther
+  - PowerPC
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/691-5062-AMac_OS_X_Xcode_Tools._Install_Disc_CD/691-5062-A%2CMac%20OS%20X%20Xcode%20Tools.%20Install%20Disc%20%28CD%29.iso
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Mídia Apple preservada; SHA-1 confere índice. O nome do ISO não diz 1.2, mas o PDF e bundle internos confirmam a versão.
+- id: 10.3-dev-xcode-legacy-tools-1.0
+  os_version: 10.3 Panther
+  categoria: Aplicativo
+  nome_oficial: Xcode Legacy Tools 1.0
+  arquivo_esperado: xcode_legacy_7k594_0611959.dmg
+  arquivo_local: null
+  sha256: a5e40c45a0daf11495216720cf0161c8c55ffeecb983e308e8cd7d619bd2f563
+  tamanho_bytes: 21244094
+  build_ou_versao: 1.0 (7K594)
+  pre_requisitos:
+  - Mac OS X 10.3 ou posterior pelo VolumeCheck
+  - Volume de inicialização
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/Macintosh_Garden_Apps_X-Y-Z_2019/xcode_legacy_7k594_0611959.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho Macintosh Garden/Internet Archive. PEFViewer PPC32, GCC 2.95.2/3.1 e SDK 10.1. 10.1 é alvo de compilação, não host.

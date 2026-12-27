@@ -240,4 +240,4 @@ Todos os arquivos em `catalog\*.yaml` e na Planilha Master usam exclusivamente e
 Quando os instaladores chegarem em `raw_downloads\`, validar diretamente nos metadados internos:
 - **10.3 Panther:** se o `Java for Mac OS X 10.3 Update 5` precisa do `Java 1.4.2 Update 2` antes, e qual é o SHA-1 correto do `QuickTime 7.5` (o arquivo do mirror não bate com o do catálogo).
 - **10.2 Jaguar:** confirmação da sobreposição entre `Security Update 2003-12-05` e `Safari 1.0.3`.
-- **10.5 Leopard:** validação da compatibilidade/bloqueio do `Leopard Security Update 2012-003` em hardware PowerPC.
+- **10.5 Leopard:** `Leopard Security Update 2012-003` e `Flashback Removal` são exclusivos de Intel, conforme os manifestos Apple; não fazem parte do catálogo PowerPC.
