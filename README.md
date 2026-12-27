@@ -176,6 +176,25 @@ Nenhum arquivo é baixado por inteiro nessa verificação. Na rodada de 25/12/20
 
 O app oferece 649 desses 664 downloads: os outros 15 são repetidos (os mesmos arquivos em outra embalagem, campo `repetido_de`).
 
+### Links ainda não conferidos (`catalog/links_nao_verificados.json`)
+
+Links achados na pesquisa que ainda não foram baixados e conferidos ficam guardados em `catalog/links_nao_verificados.json`, com o nome, a versão provável, o tamanho e o hash anunciados e de onde vieram. **O app não lê esse arquivo**: nada dele aparece na lista nem é baixado.
+
+Para conferir, num Mac (ou outro computador que alcance a Apple e o Archive.org), na pasta do projeto:
+
+```bash
+python3 scripts/conferir_links_nao_verificados.py --gravar
+```
+
+O script baixa cada arquivo inteiro e confere:
+- que a resposta não é uma página HTML;
+- o formato do arquivo (DMG, MacBinary, tar, zip, StuffIt e outros), e, no MacBinary, o nome guardado no cabeçalho;
+- o tamanho e o SHA-1/SHA-256 anunciados, quando havia.
+
+Quem passa vira `VERIFICADO`, com o tamanho e os hashes reais; quem falha vira `FALHOU`, com o motivo. No fim, ele grava `RELATORIO_LINKS_<data>.md` em `~/Downloads/conferencia_links` (troque com `--pasta`). Os arquivos baixados são apagados depois de conferidos (`--manter` guarda). Arquivos anunciados com mais de 1 GB são pulados (`--limite-mb 0` tira o limite), e `--refazer` testa de novo os já testados.
+
+Um link `VERIFICADO` ainda não entra sozinho no catálogo: falta conferir no pacote o nome e a versão e criar a entrada no `catalog/10.x_*.yaml`, com o SHA-256 e o tamanho do relatório.
+
 ---
 
 ## Estrutura do Projeto
