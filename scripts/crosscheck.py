@@ -80,7 +80,7 @@ def main() -> int:
                         "versao": ver, "id": p["id"], "decisao": p["decisao"],
                         "nome_oficial": p["nome_oficial"],
                         "arquivo_esperado": p.get("arquivo_esperado"),
-                        "fonte_url": p.get("fonte_url"), "link_status": p.get("link_status")})
+                        "fonte_url": p.get("fonte_url"), "status_link": p.get("status_link")})
                 continue
             matched_sha[item["sha256"]] = p["id"]
             report["casados"].append({"id": p["id"], "arquivo_local": item["arquivo_local"],
@@ -119,7 +119,7 @@ def main() -> int:
                         "arquivo_local": item["arquivo_local"], "sha256": item["sha256"],
                         "build_ou_versao": None, "pre_requisitos": [], "substituido_por": None,
                         "decisao": "EXCLUIR — SERVER", "ordem_rota_limpa": None,
-                        "fonte_url": None, "link_status": None, "link_verificado_em": None,
+                        "fonte_url": None, "status_link": "PENDENTE_BUSCA",
                         "status_auditoria": "CONFIRMADO_ARQUIVO",
                         "notas": "Adicionado por crosscheck.py: " + "; ".join(item["server_indicios"][:3]),
                     })
@@ -141,7 +141,7 @@ def main() -> int:
             continue
         lines.append(f"## {ver} {codename} — {len(rows)} faltante(s)")
         for f in rows:
-            url = f["fonte_url"] if f.get("link_status") in ("OK_200", "ARQUIVO_PRESERVACAO") \
+            url = f["fonte_url"] if f.get("status_link") in ("OK_200", "ARQUIVO_PRESERVACAO") \
                 else "PENDENTE_BUSCA"
             lines.append(f"- [{f['decisao']}] {f['id']}: {f['nome_oficial']}"
                          f" | arquivo: {f['arquivo_esperado'] or '(nome a confirmar)'} | link: {url}")

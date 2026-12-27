@@ -1,4 +1,4 @@
-"""Fase 4 — Gera output/Planilha_Master_Mac_OS_X_10.0_a_10.5.xlsx a partir de catalog/.
+"""Fase 4 — Gera output/Planilha_Auditoria_YAML_10.0_a_10.5.xlsx (só dos YAMLs) a partir de catalog/.
 
 Abas:
   Resumo             contagens por versão/decisão/status + legenda + rota limpa
@@ -7,7 +7,7 @@ Abas:
   Inventario_Local   arquivos de raw_downloads/ (se scan_local.py já rodou)
   Validacao          problemas encontrados pelas regras inegociáveis
 
-Links só viram hiperlink quando link_status ∈ {OK_200, ARQUIVO_PRESERVACAO};
+Links só viram hiperlink quando status_link ∈ {OK_200, ARQUIVO_PRESERVACAO};
 caso contrário a célula mostra a URL como texto e o status fica PENDENTE_BUSCA.
 
 Uso: python -I scripts/build_excel.py [--strict]
@@ -32,7 +32,9 @@ from maclib.common import (CAMPOS, DECISOES, INVENTORY_JSON, LINK_STATUS, OUTPUT
                            ROOT, STATUS_AUDITORIA, VERSOES, load_all_catalogs, load_json,
                            validate_all)
 
-OUT_FILE = OUTPUT / "Planilha_Master_Mac_OS_X_10.0_a_10.5.xlsx"
+# Planilha só dos YAMLs, para auditoria. A Planilha Master oficial vem de
+# build_master_excel_unificado.py e não pode ser sobrescrita por esta.
+OUT_FILE = OUTPUT / "Planilha_Auditoria_YAML_10.0_a_10.5.xlsx"
 
 HEADER_FILL = PatternFill("solid", fgColor="1F3A5F")
 HEADER_FONT = Font(bold=True, color="FFFFFF")
@@ -61,7 +63,7 @@ WIDTHS = {
     "id": 26, "os_version": 13, "categoria": 15, "nome_oficial": 38, "arquivo_esperado": 32,
     "arquivo_local": 32, "sha256": 20, "build_ou_versao": 14, "pre_requisitos": 28,
     "substituido_por": 24, "decisao": 21, "ordem_rota_limpa": 9, "fonte_url": 36,
-    "link_status": 20, "link_verificado_em": 12, "status_auditoria": 20, "notas": 60,
+    "tamanho_bytes": 14, "status_link": 20, "status_auditoria": 20, "notas": 60,
 }
 LINK_OK = ("OK_200", "ARQUIVO_PRESERVACAO")
 
@@ -94,7 +96,7 @@ def cell_value(p: dict, campo: str):
     v = p.get(campo)
     if isinstance(v, list):
         return "; ".join(str(x) for x in v)
-    if campo == "link_status" and v is None:
+    if campo == "status_link" and v is None:
         return "PENDENTE_BUSCA"
     return v
 
@@ -113,7 +115,7 @@ def write_version_sheet(wb, ver: str, codename: str, data: dict):
         ws.append([cell_value(p, c) for c in CAMPOS])
         r = ws.max_row
         url_col = CAMPOS.index("fonte_url") + 1
-        if p.get("fonte_url") and p.get("link_status") in LINK_OK:
+        if p.get("fonte_url") and p.get("status_link") in LINK_OK:
             ws.cell(row=r, column=url_col).hyperlink = p["fonte_url"]
             ws.cell(row=r, column=url_col).font = Font(color="0563C1", underline="single")
         for c in range(1, len(CAMPOS) + 1):
@@ -124,13 +126,13 @@ def write_version_sheet(wb, ver: str, codename: str, data: dict):
         ws.column_dimensions[get_column_letter(i)].width = WIDTHS.get(campo, 16)
     ws.freeze_panes = "B2"
     ws.auto_filter.ref = f"A1:{get_column_letter(len(CAMPOS))}{max(last, 1)}"
-    L = {c: get_column_letter(CAMPOS.index(c) + 1) for c in ("decisao", "status_auditoria", "link_status")}
+    L = {c: get_column_letter(CAMPOS.index(c) + 1) for c in ("decisao", "status_auditoria", "status_link")}
     add_label_formatting(ws, L["decisao"], 2, last, DECISOES)
     add_label_formatting(ws, L["status_auditoria"], 2, last, STATUS_AUDITORIA)
-    add_label_formatting(ws, L["link_status"], 2, last, LINK_STATUS)
+    add_label_formatting(ws, L["status_link"], 2, last, LINK_STATUS)
     add_list_validation(ws, L["decisao"], 2, last, DECISOES)
     add_list_validation(ws, L["status_auditoria"], 2, last, STATUS_AUDITORIA)
-    add_list_validation(ws, L["link_status"], 2, last, LINK_STATUS)
+    add_list_validation(ws, L["status_link"], 2, last, LINK_STATUS)
     if not pacotes:
         ws.cell(row=2, column=1, value=f"{ver} {codename}: catálogo ainda não modelado "
                                        f"(catalog/{ver}_{codename.lower()}.yaml)")
@@ -139,7 +141,7 @@ def write_version_sheet(wb, ver: str, codename: str, data: dict):
 
 def write_summary(ws, catalogs: dict, problems: list):
     ws.title = "Resumo"
-    ws["A1"] = "Planilha Master — Mac OS X 10.0 a 10.5 (Client PPC / Universal)"
+    ws["A1"] = "Planilha de auditoria dos YAMLs — Mac OS X 10.0 a 10.5 (Client PPC / Universal)"
     ws["A1"].font = TITLE_FONT
     ws["A2"] = f"Gerado em {datetime.now():%Y-%m-%d %H:%M} a partir de catalog/*.yaml"
     ws["A2"].font = Font(italic=True, color="606060")
@@ -159,7 +161,7 @@ def write_summary(ws, catalogs: dict, problems: list):
         row += [sum(1 for p in pk if p["status_auditoria"] == s) for s in STATUS_AUDITORIA]
         row += [sum(1 for p in pk if p["decisao"] == d and not p.get("arquivo_local"))
                 for d in ("INSTALAR", "CONDICIONAL")]
-        row += [sum(1 for p in pk if p.get("link_status") in LINK_OK)]
+        row += [sum(1 for p in pk if p.get("status_link") in LINK_OK)]
         row += [sum(1 for x in problems if x["versao"] == ver and x["nivel"] == n) for n in ("ERRO", "AVISO")]
         for i, v in enumerate(row, start=1):
             c = ws.cell(row=r, column=i, value=v)
@@ -214,7 +216,7 @@ def write_summary(ws, catalogs: dict, problems: list):
 def write_missing(wb, catalogs: dict):
     ws = wb.create_sheet("Faltantes_e_Links")
     cols = ["prioridade", "versao", "id", "nome_oficial", "arquivo_esperado", "decisao",
-            "fonte_url", "link_status", "link_verificado_em", "status_auditoria", "notas"]
+            "fonte_url", "status_link", "status_auditoria", "notas"]
     ws.append(cols)
     style_header(ws, 1, len(cols))
     prio = {"INSTALAR": 1, "CONDICIONAL": 2}
@@ -227,17 +229,17 @@ def write_missing(wb, catalogs: dict):
     rows.sort(key=lambda t: (t[0], t[1], sort_key(t[2])))
     for pr, ver, p in rows:
         ws.append([pr, ver, p["id"], p["nome_oficial"], p.get("arquivo_esperado"), p["decisao"],
-                   p.get("fonte_url"), cell_value(p, "link_status"), p.get("link_verificado_em"),
+                   p.get("fonte_url"), cell_value(p, "status_link"),
                    p["status_auditoria"], p.get("notas")])
         r = ws.max_row
-        if p.get("fonte_url") and p.get("link_status") in LINK_OK:
+        if p.get("fonte_url") and p.get("status_link") in LINK_OK:
             ws.cell(row=r, column=7).hyperlink = p["fonte_url"]
             ws.cell(row=r, column=7).font = Font(color="0563C1", underline="single")
         for c in range(1, len(cols) + 1):
             ws.cell(row=r, column=c).alignment = WRAP
             ws.cell(row=r, column=c).border = BORDER
     last = ws.max_row
-    for i, w in enumerate([10, 8, 26, 38, 32, 21, 40, 20, 12, 20, 60], 1):
+    for i, w in enumerate([10, 8, 26, 38, 32, 21, 40, 20, 20, 60], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "D2"
     ws.auto_filter.ref = f"A1:{get_column_letter(len(cols))}{max(last, 1)}"

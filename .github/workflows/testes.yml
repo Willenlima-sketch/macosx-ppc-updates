@@ -48,3 +48,33 @@ jobs:
           /usr/bin/python3 -m unittest discover -s tests -v
           -k TestLancador -k TestCertificados -k TestCatalogo -k TestDownload -k TestCompartilhar
           -k TestPassos -k TestScript -k TestRelatorioECompartilhamento
+
+  # O catálogo gravado tem de ser o que o build gera a partir das fontes, e os scripts de
+  # scripts/ têm de pelo menos abrir.
+  catalogo:
+    name: catálogo e scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Dependências dos scripts (só aqui; o app não precisa)
+        run: python -m pip install pyyaml openpyxl requests
+
+      - name: O catálogo gravado é o que o build gera
+        run: |
+          python scripts/build_unified_catalog.py
+          git diff --exit-code -- output/catalogo_unificado.json output/catalogo_unificado.csv
+
+      - name: Os scripts compilam e mostram a ajuda
+        run: |
+          python -m py_compile scripts/*.py scripts/maclib/*.py
+          # Só os que têm argparse: os outros fazem o trabalho em vez de mostrar a ajuda.
+          for s in $(grep -l argparse scripts/*.py); do
+            echo "== $s"
+            python "$s" --help > /dev/null
+          done

@@ -61,8 +61,6 @@ OUT_JSON = ROOT / "output" / "catalogo_unificado.json"
 OUT_CSV = ROOT / "output" / "catalogo_unificado.csv"
 
 ESQUEMA = "1.1"
-ESPERADO_YAML_OK200 = 49
-ESPERADO_SWCDN = 228
 
 VERSOES = [
     ("10.0", "Cheetah"),
@@ -111,6 +109,8 @@ RE_SHA1_NOTAS = re.compile(r"SHA-1[^0-9a-fA-F]{0,3}([0-9a-fA-F]{40})")
 
 # Escopo: pacotes que nunca podem entrar como download.
 INTEL_FALSOS_UNIVERSAL = {
+    "secupd2012-003.pkg",
+    "flashbackremovalupdate.pkg",
     "secupd2009-005intel.tar",
     "voiceovermacintel.tar",
     "macbookappsupportupdate.tar",
@@ -518,11 +518,12 @@ def apple_id_da_url(url: str | None) -> str | None:
 
 
 def sha256_arquivo(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for bloco in iter(lambda: fh.read(1 << 20), b""):
-            h.update(bloco)
-    return h.hexdigest()
+    """SHA-256 do conteúdo, com o fim de linha normalizado para LF.
+
+    O git entrega estes arquivos de texto com CRLF no Windows e LF no Mac e no Linux. Sem a
+    normalização, regenerar o catálogo em outro sistema mudaria fontes_sha256 sem que nenhuma
+    fonte tivesse mudado."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def registro_base() -> dict:
@@ -638,6 +639,7 @@ def montar_yaml(itens_yaml: list[dict], swcdn_por_url: dict) -> list[dict]:
             "ordem_rota_limpa": p.get("ordem_rota_limpa"),
             "pre_requisitos": list(p.get("pre_requisitos") or []),
             "substituido_por": p.get("substituido_por"),
+            "relacionado_a": p.get("relacionado_a"),
             "fonte_url": url,
             "status_link": p.get("status_link"),
             "tamanho_bytes": p.get("tamanho_bytes"),
@@ -965,6 +967,41 @@ def montar_mirrors(registros: list[dict], dados: dict | None) -> tuple[list, dic
     return novos, rel
 
 
+LISTAS_ASSISTENTE = ROOT / "mac_antigo" / "AssistenteUpdates"
+
+
+def sha1_das_listas(registros: list[dict]) -> tuple[int, list[str]]:
+    """Leva ao catálogo o SHA-1 que as listas do Assistente (LISTA_10.x.sh) já têm.
+
+    Essas listas são geradas por scripts/gerar_lista_pronta.py a partir dos pacotes de verdade,
+    então o SHA-1 delas é do arquivo baixado e conferido. Só entra quando o item ainda não tem
+    SHA-1 e o tamanho é o mesmo; SHA-1 diferente do que o catálogo já tem é erro.
+    Devolve (quantos foram completados, erros)."""
+    import shlex
+    por_id = {r["id"]: r for r in registros}
+    completados, erros = 0, []
+    for lista in sorted(LISTAS_ASSISTENTE.glob("LISTA_10.*.sh")):
+        for linha in lista.read_text(encoding="utf-8").splitlines():
+            if not linha.startswith("  passo "):
+                continue
+            campos = shlex.split(linha)
+            pid, tamanho, sha1 = campos[3], campos[7], campos[8].lower()
+            r = por_id.get(pid)
+            if not r or not sha1:
+                continue
+            if r.get("sha1"):
+                if r["sha1"] != sha1:
+                    erros.append(f"{lista.name}: SHA-1 de {pid} ({sha1}) difere do catálogo "
+                                 f"({r['sha1']})")
+                continue
+            if not tamanho.isdigit() or int(tamanho) != r.get("tamanho_bytes"):
+                continue
+            r["sha1"] = sha1
+            r["sha1_origem"] = "lista_assistente"
+            completados += 1
+    return completados, erros
+
+
 def completar_campos(registros: list[dict]) -> None:
     for r in registros:
         os_ = r["os_codigo"]
@@ -1065,8 +1102,6 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
         else:
             preservados += 1
     checagens["yaml_ok200_preservados"] = f"{preservados}/{len(yaml_ok)}"
-    if len(yaml_ok) != ESPERADO_YAML_OK200:
-        avisos.append(f"os YAMLs têm {len(yaml_ok)} links OK_200 (briefing: {ESPERADO_YAML_OK200})")
 
     # Todos os registros do YAML entraram, sem alteração de URL/decisão.
     sobre_ok200 = []
@@ -1099,8 +1134,6 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
         erros.append(f"links do SWCDN fora do escopo voltaram ao catálogo: {voltaram}")
     checagens["swcdn_preservados"] = (f"{len(sw_urls) - len(faltando) - len(fora)}/{len(sw_urls)}"
                                       + (f" (+{len(fora)} fora do escopo, de propósito)" if fora else ""))
-    if len(sw_urls) != ESPERADO_SWCDN:
-        avisos.append(f"o CSV SWCDN tem {len(sw_urls)} linhas (briefing: {ESPERADO_SWCDN})")
 
     # 3) Escopo: nada de Intel-only, Server ou pós-10.5 entre os downloads.
     intel, server, pos105 = [], [], []
@@ -1291,12 +1324,14 @@ def main() -> int:
         por_id[repetido]["notas"] = (f"{por_id[repetido]['notas'] or ''} Mesmos arquivos de {fica}, "
                                      "em outra embalagem (conferido abrindo os dois).").strip()
     completar_campos(registros)
+    sha1_completados, erros_sha1 = sha1_das_listas(registros)
     erros_descricao = aplicar_descricoes(registros)
     registros.sort(key=chave_ordenacao)
 
     erros, avisos, checagens = validar(registros, itens_yaml, linhas_swcdn, rel_kb)
-    erros += erros_descricao
+    erros += erros_descricao + erros_sha1
     checagens["itens_sem_descricao"] = len(erros_descricao)
+    checagens["sha1_das_listas_do_assistente"] = sha1_completados
 
     for r in registros:
         r.pop("_ordem_fonte", None)

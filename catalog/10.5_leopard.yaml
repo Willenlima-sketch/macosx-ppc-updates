@@ -59,12 +59,12 @@
 - id: 10.5-sec-2009-005-a-2011-003
   os_version: 10.5 Leopard
   categoria: Security Update
-  nome_oficial: Security Updates 2009-005 a 2011-003 (10.5.8)
-  arquivo_esperado: SecUpd2009-005_a_2011-003Leo.dmg
+  nome_oficial: Security Updates 2009-005 a 2011-002 (10.5.8)
+  arquivo_esperado: SecUpd2009-005_a_2011-002Leo.dmg
   arquivo_local: null
   sha256: null
   tamanho_bytes: null
-  build_ou_versao: 2009-005..2011-003
+  build_ou_versao: 2009-005..2011-002
   pre_requisitos:
   - Mac OS X 10.5.8 Client
   substituido_por: 10.5-sec-2011-004
@@ -93,26 +93,6 @@
   status_auditoria: CONFIRMADO_DOC
   notas: Último Security Update geral oficial do Leopard PPC (23/06/2011); cumulativo.
     Link oficial Apple HTTP 200 direto (swcdn.apple.com, .pkg, 258.977.784 bytes).
-- id: 10.5-sec-2012-003
-  os_version: 10.5 Leopard
-  categoria: Security Update
-  nome_oficial: Leopard Security Update 2012-003 (Flash Player)
-  arquivo_esperado: LeopardSecUpd2012-003.dmg
-  arquivo_local: null
-  sha256: null
-  tamanho_bytes: 878862
-  build_ou_versao: 2012-003
-  pre_requisitos:
-  - Mac OS X 10.5.8
-  substituido_por: null
-  decisao: CONDICIONAL
-  ordem_rota_limpa: 4
-  fonte_url: http://swcdn.apple.com/content/downloads/37/18/041-87915-A_1DCV64D7EF/xuws4wouhi06pyw04ehz8v1wx6fc0ls7j9/SecUpd2012-003.pkg
-  status_link: OK_200
-  status_auditoria: PENDENTE
-  notas: Apenas desativa plug-in Flash antigo (14/05/2012); relatos de incompatibilidade/foco
-    em Intel — validar no pacote real. Link oficial Apple HTTP 200 direto (swcdn.apple.com,
-    .pkg, 878.862 bytes).
 - id: 10.5-app-qt-7.7
   os_version: 10.5 Leopard
   categoria: Aplicativo
@@ -284,25 +264,6 @@
   status_auditoria: CONFIRMADO_DOC
   notas: Compatibilidade oficial com câmeras RAW no Leopard. Link oficial Apple HTTP
     200 direto (swcdn.apple.com. 7.280.640 bytes).
-- id: 10.5-sec-flashback-1.0
-  os_version: 10.5 Leopard
-  categoria: Segurança
-  nome_oficial: Flashback Malware Removal Tool 1.0
-  arquivo_esperado: FlashbackRemovalUpdate.pkg
-  arquivo_local: null
-  sha256: null
-  tamanho_bytes: 1001303
-  build_ou_versao: '1.0'
-  pre_requisitos:
-  - Mac OS X 10.5.8
-  substituido_por: null
-  decisao: CONDICIONAL
-  ordem_rota_limpa: null
-  fonte_url: http://swcdn.apple.com/content/downloads/44/54/041-87912-A_RIG43N4AOC/6uzsr6wpongii6jn5pjzpiv2eib7vi6oyr/FlashbackRemovalUpdate.pkg
-  status_link: OK_200
-  status_auditoria: CONFIRMADO_DOC
-  notas: Ferramenta oficial da Apple de remoção de malware Flashback. Link oficial
-    Apple HTTP 200 direto (swcdn.apple.com. 1.001.303 bytes).
 - id: 10.5-drv-alkybd-2.0
   os_version: 10.5 Leopard
   categoria: Driver
@@ -1848,19 +1809,19 @@
   nome_oficial: HP Printer Drivers 1.1 (Leopard)
   arquivo_esperado: HewlettPackardPrinterDrivers.dmg
   arquivo_local: null
-  sha256: 6bd0d03a6b35ed663c682f8314f13d23fff43c86fe3d9d15b5b060a1900233ec
-  tamanho_bytes: 424776401
+  sha256: 93d33cd2e3e1257d6cc09c002738cfcef5cc00e55ac4cf7c8af219354eac3919
+  tamanho_bytes: 424727249
   build_ou_versao: '1.1'
   pre_requisitos:
-  - Mac OS X 10.5.3
+  - Mac OS X 10.5.3 a 10.5.8
   - impressora HP
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: null
-  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5260.20080911.vgt76/HewlettPackardPrinterDrivers.dmg
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4626.20080714.t65rf/HewlettPackardPrinterDrivers.dmg
   status_link: OK_200
   status_auditoria: CONFIRMADO_DOC
-  notas: Arquivo oficial da Apple baixado por inteiro e conferido em 25/12/2026; SHA-1 f22422db0e7228fd83a4ed9368bc5ce99111537f.
+  notas: Edição 1.1 de julho. O arquivo de setembro é 1.1.1, agora em entrada separada.
 - id: 10.5-app-garageband-5.0.1
   os_version: 10.5 Leopard
   categoria: Aplicativo
@@ -2012,3 +1973,414 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. O programa é Universal (tem código PowerPC). Ficha da Apple: https://support.apple.com/en-us/106755.'
+- id: 10.5-sys-time-machine-airport-1.0
+  os_version: 10.5 Leopard
+  categoria: Sistema
+  nome_oficial: Time Machine and AirPort Updates 1.0
+  arquivo_esperado: Time-Machine-Update.dmg
+  arquivo_local: null
+  sha256: 3d0545db21b538296e4457bab5622f6b8ec4cdfba1989272a4eacafcc375f4d3
+  tamanho_bytes: 10926303
+  build_ou_versao: 1.0 (março de 2008)
+  pre_requisitos:
+  - Mac OS X 10.5.2 Client, exatamente
+  - PowerPC ou Intel
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4421.20080318.4Rty7/Time-Machine-Update.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple; SHA-1 confere com CDX. Distribution verifica literalmente 10.5.2 e arch i386,ppc.
+- id: 10.5-rt-prokit-5.1
+  os_version: 10.5 Leopard
+  categoria: Runtime
+  nome_oficial: ProKit Update 5.1
+  arquivo_esperado: ProKitUpdate5.1.dmg
+  arquivo_local: null
+  sha256: c318a3d67f7a653243e93ea378d5cdf71471b972a6d4cf347ebfc331b3b5e2c2
+  tamanho_bytes: 33961076
+  build_ou_versao: '5.1'
+  pre_requisitos:
+  - Mac OS X 10.5.8 (para Leopard)
+  - PowerPC ou Intel
+  - ProKit instalado, da versão 2.5 até antes de 5.1.1 conforme a distribuição
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-7209.20100302.Aswqr/ProKitUpdate5.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple DL1008. MPKG Universal PPC/i386 na variante Leopard. SHA-1 2d848693454aab513f244e2cab4f84a6dfd0db32.
+- id: 10.5-rt-prokit-5.0
+  os_version: 10.5 Leopard
+  categoria: Runtime
+  nome_oficial: ProKit Update 5.0
+  arquivo_esperado: ProRuntime.dmg
+  arquivo_local: null
+  sha256: 8621245eab9e1972651bbb05ba3899648fb0eb723e9f06b0f8fa753fcfce93c9
+  tamanho_bytes: 18927854
+  build_ou_versao: 5.0 (6A101)
+  pre_requisitos:
+  - Mac OS X 10.5 ou posterior (para Leopard)
+  - PowerPC ou Intel
+  - Aplicativo profissional compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4116.20090723.Prkt5/ProRuntime.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple DL861, 23/07/2009. ProRuntime.pkg 5.0 build 6A101; binário contém PPC, PPC64, i386 e x86_64. SHA-1 e58dbd209fc4ce64b5d21fa1cb3645fef3438235.
+- id: 10.5-app-frontrow-2.1.2
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Front Row Update 2.1.2
+  arquivo_esperado: FrontRowUpdate2.1.2.dmg
+  arquivo_local: null
+  sha256: eb105f3ab596557cfd618ba407f655834454813911b8c2d32186447984f2703a
+  tamanho_bytes: 17488480
+  build_ou_versao: 2.1.2 (2B1)
+  pre_requisitos:
+  - Mac OS X 10.5 Leopard Client
+  - Front Row instalado
+  substituido_por: 10.5-swcdn-061-5990-frontrowupdate2.1.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4397.20080227.gOg5S/FrontRowUpdate2.1.2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG oficial verificado por inteiro; Front Row.app contém código PowerPC e
+    Intel. Front Row instalado, anterior a 2.1.3; não se aplica ao Server nem a instalação
+    localizada com marcador de idioma Tier3. SHA-1 d0c64b655600bb750e3ed49e4de4b0cb8b324b93.
+- id: 10.5-app-frontrow-2.1.6
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: Front Row Update 2.1.6
+  arquivo_esperado: FrontRowUpdate2.1.6.dmg
+  arquivo_local: null
+  sha256: f8d58260926eade80ee4136e77a64293125787a39c218c1009f83aea00173043
+  tamanho_bytes: 13136201
+  build_ou_versao: 2.1.6 (2E2)
+  pre_requisitos:
+  - Mac OS X 10.5 Leopard Client
+  - Front Row instalado
+  substituido_por: 10.5-swcdn-061-5990-frontrowupdate2.1.7
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5571.20081014.QsWE6/FrontRowUpdate2.1.6.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG oficial verificado por inteiro; Front Row.app contém código PowerPC e
+    Intel. O leia-me lista QuickTime 7.5.5+, iTunes 6.0.4+ e iPhoto 6.0.2+. SHA-1
+    e4a27e98087bbf89343cb62e7142e2c570343ec4.
+- id: 10.5-rt-java-u2
+  os_version: 10.5 Leopard
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.5 Update 2
+  arquivo_esperado: JavaForMacOSX10.5Update2.dmg
+  arquivo_local: null
+  sha256: 7f076bbc4e4c41367071f913f6f3feb696131d55d35d2f04d257968a4d7ce486
+  tamanho_bytes: 143024579
+  build_ou_versao: Update 2
+  pre_requisitos:
+  - Mac OS X 10.5.4 ou posterior
+  substituido_por: 10.5-rt-java-u10
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4651.20080919.9d67c/JavaForMacOSX10.5Update2.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download integral Apple; SHA-1 5b2a8de347fe68d0638bcf0ede8a71ba35adbab9 confere com manifesto histórico. Documentação Apple https://support.apple.com/en-us/104116.
+- id: 10.5-rt-java-u3
+  os_version: 10.5 Leopard
+  categoria: Runtime
+  nome_oficial: Java for Mac OS X 10.5 Update 3
+  arquivo_esperado: JavaForMacOSX10.5Update3.dmg
+  arquivo_local: null
+  sha256: 81fc888e83736434755a547e5321b9eb1e3053c1be14592da286383047b79ea6
+  tamanho_bytes: 3267513
+  build_ou_versao: Update 3
+  pre_requisitos:
+  - Mac OS X 10.5.6 ou posterior
+  - Java for Mac OS X 10.5 Update 2 instalado
+  substituido_por: 10.5-rt-java-u10
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5852.20090212.Ccder/JavaForMacOSX10.5Update3.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download integral Apple; SHA-1 c4b2a1ed7a6629a0dee6498758c69d5b473ed6dc confere com manifesto histórico. Documentação Apple https://support.apple.com/en-us/104125.
+- id: 10.5-sec-2009-005
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2009-005 (10.5.8 Client)
+  arquivo_esperado: SecUpd2009-005.dmg
+  arquivo_local: null
+  sha256: 05d2419e439aaea493f90658016d7dcca96bd46c3114a46025d0efe046ad3fb8
+  tamanho_bytes: 97668825
+  build_ou_versao: 2009-005
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-7096.20090910.Nm78T/SecUpd2009-005.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 d43cff3c40a0917757f6b1ec59286146ee62dfde. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2009-006
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2009-006 (10.5.8 Client)
+  arquivo_esperado: SecUpd2009-006.dmg
+  arquivo_local: null
+  sha256: fb1f0d0f1b729db1d53bd8ba2af9e1db2d38af8e12324b44d39c8911759a9eb2
+  tamanho_bytes: 150351253
+  build_ou_versao: 2009-006
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-7313.20091109.KyhuJ/SecUpd2009-006.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 8eb0c42c84cf8eebe025d64114dbc861a99a67b0. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2010-001
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2010-001 (10.5.8 Client)
+  arquivo_esperado: SecUpd2010-001.dmg
+  arquivo_local: null
+  sha256: bdabdb37beefedf03a226127105eb4a72c0c7d8eeed671e79a11ae28022ef6ad
+  tamanho_bytes: 167708005
+  build_ou_versao: 2010-001
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://updates.cdn-apple.com/2019/cert/041-87745-20191017-023476d5-05fa-4d30-9112-2a4a223cc5da/SecUpd2010-001.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 8f2b4c9369f913da5dba2214011e1187f0e892ff. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2010-002
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2010-002 (10.5.8 Client)
+  arquivo_esperado: SecUpd2010-002Leo.dmg
+  arquivo_local: null
+  sha256: 6ef9823d67db9090e9847642809fcfbc8fb2a037dc7c33ec390d9d866e274bd4
+  tamanho_bytes: 218340524
+  build_ou_versao: 2010-002
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://updates.cdn-apple.com/2019/cert/041-94862-20191017-8b481acf-fcac-4326-9f4b-3d34bc43f417/SecUpd2010-002Leo.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 d00f140213b77f8d42c498374f845aa7124ea844. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2010-003
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2010-003 (10.5.8 Client)
+  arquivo_esperado: SecUpd2010-003.dmg
+  arquivo_local: null
+  sha256: aa47b447997f4d6da64145221ddd0ecf13be9eef21314661701068d68f749967
+  tamanho_bytes: 218839531
+  build_ou_versao: 2010-003
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://updates.cdn-apple.com/2019/cert/041-87728-20191017-84381ae4-f291-419a-874c-e7bdc727bf79/SecUpd2010-003.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 34fc957f42ab1c802bfe21423290db5b9db0b0a3. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2010-004
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2010-004 (10.5.8 Client)
+  arquivo_esperado: SecUpd2010-004.dmg
+  arquivo_local: null
+  sha256: bb5add5fb8f0c1943252b4c0c3439e232ee91f39c2f751f1c3e4a460b17251ac
+  tamanho_bytes: 233041110
+  build_ou_versao: 2010-004
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://updates.cdn-apple.com/2019/cert/041-87767-20191017-31327655-4651-427e-b3a4-7f743d891b99/SecUpd2010-004.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 ec018957273c822d853eaedbf83fa0e81f1bb9f5. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2010-005
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2010-005 (10.5.8 Client)
+  arquivo_esperado: SecUpd2010-005.dmg
+  arquivo_local: null
+  sha256: 9ce585385cbfd86cf3ddda614d61e6a9ed0d42275c8fccdd1f6532a0d1c303ed
+  tamanho_bytes: 222409863
+  build_ou_versao: 2010-005
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://updates.cdn-apple.com/2019/cert/041-87746-20191017-5e8c8f85-422e-42cb-9845-555203e28ee2/SecUpd2010-005.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 e1ac908eebcb49a3c0b98c9d847fcaeb22883d83. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2010-007
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2010-007 (10.5.8 Client)
+  arquivo_esperado: SecUpd2010-007.dmg
+  arquivo_local: null
+  sha256: 94bcab1b5c3b7577167d749f129489f1f9a6270800543ba74aacda504227b7dd
+  tamanho_bytes: 252817966
+  build_ou_versao: 2010-007
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://updates.cdn-apple.com/2019/cert/041-87811-20191017-3fe61146-41c8-47bc-a7ab-2177e301a5d3/SecUpd2010-007.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 bcd34168a71b8de56d40a8ae756679d71ba65692. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2011-001
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2011-001 (10.5.8 Client)
+  arquivo_esperado: SecUpd2011-001.dmg
+  arquivo_local: null
+  sha256: b2ffd25388a07c3960b339be6fb63d1307a3f312eb2556b66531296d1e527209
+  tamanho_bytes: 253378855
+  build_ou_versao: 2011-001
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://updates.cdn-apple.com/2019/cert/041-87827-20191017-ace9306f-9e44-4301-aa87-a51f508dee39/SecUpd2011-001.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 5af50919e1aa5dc368dcbd5eb84467428c879d90. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-sec-2011-002
+  os_version: 10.5 Leopard
+  categoria: Security Update
+  nome_oficial: Security Update 2011-002 (10.5.8 Client)
+  arquivo_esperado: SecUpd2011-002.dmg
+  arquivo_local: null
+  sha256: e2b20ca138ca2b355a4fbbd375873e0be50f4beccb2c298c0f53a19118f76e74
+  tamanho_bytes: 253427738
+  build_ou_versao: 2011-002
+  pre_requisitos:
+  - Mac OS X 10.5.8 Client (PowerPC ou Intel)
+  substituido_por: 10.5-sec-2011-004
+  decisao: PULAR — SUBSTITUÍDO
+  ordem_rota_limpa: null
+  fonte_url: https://updates.cdn-apple.com/2019/cert/041-87769-20191017-4266bb2b-3ed3-44e1-9f95-25708fae2090/SecUpd2011-002.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG avulso histórico. SHA-1 3a7eb39ca7822be840acabe3cf784cd16bc11574. O Security Update 2011-004 permanece na rota limpa.'
+- id: 10.5-app-airport-utility-5.5-cd
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: AirPort Utility 5.5 (CD Time Capsule)
+  arquivo_esperado: Time Capsule Dual-Band 802.11n Wi-Fi (Disc Version 2.0)(2009)(Apple).iso
+  arquivo_local: null
+  sha256: 45979e54cd3c7e17c3e37bbcf9e80ccd13f3e74aee73874184bcd08d3e170f04
+  tamanho_bytes: 70187008
+  build_ou_versao: 5.5 / 550.29
+  pre_requisitos:
+  - Mac OS X 10.5.7 ou posterior, PowerPC ou Intel.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/Time_Capsule_Dual-Band_802.11n_Wi-Fi_Disc_Version_2.0_2009_Apple/Time%20Capsule%20Dual-Band%20802.11n%20Wi-Fi%20%28Disc%20Version%202.0%29%282009%29%28Apple%29.iso
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Imagem do CD Apple preservada, não instalador avulso. Time Capsule/AirPortUtility.mpkg, pacote 5.5.0.1650000.290. O instalador não aceita Tiger.
+- id: 10.5-app-airport-utility-5.5.1-cd
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: AirPort Utility 5.5.1 (CD Time Capsule)
+  arquivo_esperado: Time Capsule.bin
+  arquivo_local: null
+  sha256: b0fd72519f685439caaa249496d36fd88086fcb3d1a5d8e444322d62b4ad587d
+  tamanho_bytes: 74264400
+  build_ou_versao: 5.5.1 / 551.19
+  pre_requisitos:
+  - Mac OS X 10.5.7 ou posterior, PowerPC ou Intel.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/time-capsule_202510/Time%20Capsule.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CD Apple 2Z691-6596-A preservado. Abrir face Mac HFS+, Time Capsule/AirPortUtility.mpkg. Pacote 5.5.1.1720000.349.
+- id: 10.5-prn-hp-1.1.1
+  os_version: 10.5 Leopard
+  categoria: Driver
+  nome_oficial: HP Printer Drivers 1.1.1 (Leopard)
+  arquivo_esperado: HPPrintDrivers1.1.1.dmg
+  arquivo_local: null
+  sha256: 6bd0d03a6b35ed663c682f8314f13d23fff43c86fe3d9d15b5b060a1900233ec
+  tamanho_bytes: 424776401
+  build_ou_versao: 1.1.1
+  pre_requisitos:
+  - Mac OS X 10.5.3 a 10.5.8, PowerPC ou Intel.
+  - Impressora HP compatível.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-5260.20080911.Fv6Eg/HPPrintDrivers1.1.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Edição de setembro; mesmo DMG do URL de setembro antes rotulado 1.1. Ficha Apple 106680.
+- id: 10.5-app-airport-utility-5.3.1
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: AirPort Utility 5.3.1 para Leopard
+  arquivo_esperado: AirPortUtility_Leopard.dmg
+  arquivo_local: null
+  sha256: 0709da8028fee763ed8164ed4e873e063149554736a21c05407f5e068e405ec6
+  tamanho_bytes: 9215196
+  build_ou_versao: 5.3.1 (53A55)
+  pre_requisitos:
+  - Mac OS X 10.5.x
+  - PowerPC ou Intel
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4503.20080311.RjfRw/AirPortUtility_Leopard.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Download direto da Apple, HFS+, executável FAT PPC/i386. O VolumeCheck bloqueia uma versão posterior já instalada.
+- id: 10.5-app-iphone-config-web-1.0
+  os_version: 10.5 Leopard
+  categoria: Aplicativo
+  nome_oficial: iPhone Configuration Web Utility 1.0
+  arquivo_esperado: iPhoneConfigWebUtil.dmg
+  arquivo_local: null
+  sha256: 96b414d82bdb05ff8ffee3a65ee5d852bba5a530ace8baf0b7553dd13d73ef3e
+  tamanho_bytes: 2406299
+  build_ou_versao: 1.0 (pacote 1.0.1.1215292721)
+  pre_requisitos:
+  - Mac OS X 10.5.2 ou posterior
+  - PowerPC ou Intel
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-4713.20080710.Vgt6U/iPhoneConfigWebUtil.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple; Distribution autoriza PPC/i386 e bloqueia .AppleTier3Language. Nome e versão pública conferidos no pacote.

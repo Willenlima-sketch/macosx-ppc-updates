@@ -14,6 +14,7 @@ import os
 import queue
 import random
 import re
+import shutil
 import socket
 import ssl
 import subprocess
@@ -62,6 +63,37 @@ class TestLancador(unittest.TestCase):
         if r.returncode or not r.stdout:
             self.skipTest("fora de um repositório git")
         self.assertTrue(r.stdout.startswith("100755"), r.stdout)
+
+    @unittest.skipUnless(sys.platform.startswith("linux") and shutil.which("bash"),
+                         "simula o Mac com um python3 falso: só no Linux")
+    def test_so_aceita_tk_novo(self):
+        # Um python3 cujo Tk é 8.5 (como o da Apple) não serve; com Tk 8.6 ele abre o app.
+        with tempfile.TemporaryDirectory() as tmp:
+            pasta, bin_ = Path(tmp) / "projeto", Path(tmp) / "bin"
+            (pasta / "app").mkdir(parents=True)
+            bin_.mkdir()
+            lancador = pasta / LANCADOR.name
+            shutil.copy2(LANCADOR, lancador)
+            (pasta / "app" / "baixador_macosx_ppc.py").write_text("", encoding="utf-8")
+            falso = bin_ / "python3"
+            falso.write_text('#!/bin/sh\n'
+                             'if [ "$1" = -c ]; then\n'
+                             '  case "$2" in *TkVersion*) exit $TK_FALSO ;; esac; exit 0\n'
+                             'fi\n'
+                             'if [ "$1" = --version ]; then echo Python 3.99; exit 0; fi\n'
+                             'echo "ABRIU $*"\n', encoding="utf-8")
+            falso.chmod(0o755)
+            amb = dict(os.environ, PATH=f"{bin_}:/usr/bin:/bin")
+            for rc_tk, esperado in (("1", 1), ("0", 0)):
+                with self.subTest(tk_novo=rc_tk == "0"):
+                    r = subprocess.run(["bash", str(lancador), "--dry-run"], cwd="/",
+                                       capture_output=True, text=True, timeout=60,
+                                       env=dict(amb, TK_FALSO=rc_tk))
+                    self.assertEqual(r.returncode, esperado, r.stdout + r.stderr)
+                    if esperado == 0:
+                        self.assertIn("ABRIU app/baixador_macosx_ppc.py --dry-run", r.stdout)
+                    else:
+                        self.assertIn("Não encontrei um Python 3", r.stdout)
 
     @unittest.skipUnless(MAC, "só no macOS")
     def test_abre_no_mac(self):
@@ -200,6 +232,55 @@ class TestCatalogo(unittest.TestCase):
                 self.assertTrue(it["descricao"], it["id"])
                 self.assertNotIn("fora da rota limpa", it["descricao"], it["id"])
 
+    def test_catalogo_gerado_das_fontes_atuais(self):
+        # fontes_sha256 guarda o SHA-256 de cada fonte com fim de linha LF. Se não bater, alguém
+        # mudou um YAML (ou outra fonte) e não rodou scripts/build_unified_catalog.py.
+        import hashlib
+        import json
+        meta = json.loads((RAIZ / "output" / "catalogo_unificado.json")
+                          .read_text(encoding="utf-8"))["meta"]
+        lugares = {"catalog_yaml": RAIZ / "catalog", "links_oficiais_json": RAIZ / "catalog",
+                   "mirrors_json": RAIZ / "catalog", "swcdn_csv": RAIZ / "output"}
+        for grupo, arquivos in meta["fontes_sha256"].items():
+            for nome, esperado in arquivos.items():
+                caminho = lugares.get(grupo, RAIZ / "catalog") / nome
+                if grupo == "kb_json":
+                    caminho = next((RAIZ / "docs" / "referencias_base").rglob(nome))
+                dados = caminho.read_bytes().replace(b"\r\n", b"\n")
+                self.assertEqual(hashlib.sha256(dados).hexdigest(), esperado,
+                                 f"{nome} mudou: rode python scripts/build_unified_catalog.py")
+    def test_sha1_das_listas_do_assistente_no_catalogo(self):
+        # O SHA-1 que as listas do Assistente têm (tirado dos pacotes de verdade) vai para o
+        # catálogo, e o app confere o download com ele.
+        import shlex
+        itens = {i["id"]: i for i in itens_do_catalogo()}
+        vistos = 0
+        for lista in (RAIZ / "mac_antigo" / "AssistenteUpdates").glob("LISTA_10.*.sh"):
+            for linha in lista.read_text(encoding="utf-8").splitlines():
+                if not linha.startswith("  passo "):
+                    continue
+                c = shlex.split(linha)
+                it = itens.get(c[3])
+                if c[8] and it and str(it.get("tamanho_bytes")) == c[7]:
+                    self.assertEqual(it.get("sha1"), c[8].lower(), c[3])
+                    vistos += 1
+        self.assertGreater(vistos, 200)
+        baixaveis = [i for i in itens.values() if i.get("url_download") and not i.get("repetido_de")]
+        com_hash = [i for i in baixaveis if i.get("sha1") or i.get("sha256")]
+        self.assertGreater(len(com_hash) / len(baixaveis), 0.85)
+    def test_pasta_padrao_fora_do_projeto(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, casa = Path(tmp) / "projeto", Path(tmp) / "casa"
+            (repo / "raw_downloads").mkdir(parents=True)
+            with mock.patch.object(app, "REPO_DIR", repo), \
+                    mock.patch.object(app.Path, "home", return_value=casa):
+                self.assertEqual(app.destino_padrao(), casa / "Downloads" / "Mac_OS_X_PPC_Updates")
+                antigo = repo / "raw_downloads" / "organizado"
+                antigo.mkdir()
+                self.assertEqual(app.destino_padrao(), casa / "Downloads" / "Mac_OS_X_PPC_Updates")
+                (antigo / "01_10.0_Cheetah").mkdir()  # quem já baixou lá continua lá
+                self.assertEqual(app.destino_padrao(), antigo)
+
     def test_destino_nunca_sai_da_pasta(self):
         with self.assertRaises(ValueError):
             app.destino_do_item(Path("pasta"), {"caminho_relativo": "../fora.dmg"})
@@ -211,6 +292,7 @@ CONTEUDO = random.Random(1).randbytes(700_000)
 class ServidorDeTeste(BaseHTTPRequestHandler):
     """Faz o papel da Apple: /ok aceita retomada; os outros caminhos simulam defeitos."""
     quedas = 0
+    pedidos = 0
 
     def log_message(self, *args):
         pass
@@ -218,6 +300,17 @@ class ServidorDeTeste(BaseHTTPRequestHandler):
     def do_GET(self):
         dados, ini, tipo = CONTEUDO, 0, "application/octet-stream"
         faixa = self.headers.get("Range")
+        cls = type(self)
+        cls.pedidos += 1
+        # Defeitos antes da resposta: o urllib não os embrulha em URLError.
+        if self.path == "/fecha-antes" and cls.pedidos == 1:
+            self.close_connection = True  # fecha sem responder nada
+            return
+        if self.path == "/resposta-ruim" or (self.path == "/resposta-ruim-uma-vez"
+                                              and cls.pedidos == 1):
+            self.wfile.write(b"LIXO\r\n\r\n")
+            self.close_connection = True
+            return
         if self.path == "/sumiu":
             self.send_error(404)
             return
@@ -237,6 +330,10 @@ class ServidorDeTeste(BaseHTTPRequestHandler):
             type(self).quedas += 1
             self.wfile.write(dados[:300_000])  # desliga no meio
             return
+        if self.path == "/cai-sempre" and ini + 100_000 < len(dados):
+            type(self).quedas += 1
+            self.wfile.write(dados[ini:ini + 100_000])  # avança um pouco e desliga de novo
+            return
         self.wfile.write(dados[ini:])
 
 
@@ -244,6 +341,7 @@ class TestDownload(PastaTemporaria):
     def setUp(self):
         super().setUp()
         ServidorDeTeste.quedas = 0
+        ServidorDeTeste.pedidos = 0
         srv = ThreadingHTTPServer(("127.0.0.1", 0), ServidorDeTeste)
         srv.daemon_threads = True
         threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -277,6 +375,48 @@ class TestDownload(PastaTemporaria):
         self.assertEqual(self.baixar("/cai"), "BAIXADO")
         self.assertEqual(ServidorDeTeste.quedas, 1)
         self.assertEqual(self.destino.read_bytes(), CONTEUDO)
+
+    def test_tenta_de_novo_quando_cai_antes_da_resposta(self):
+        # Conexão fechada sem resposta e resposta malformada são passageiras: nova tentativa.
+        for caminho in ("/fecha-antes", "/resposta-ruim-uma-vez"):
+            with self.subTest(caminho):
+                ServidorDeTeste.pedidos = 0
+                self.destino.unlink() if self.destino.exists() else None
+                self.assertEqual(self.baixar(caminho), "BAIXADO")
+                self.assertEqual(ServidorDeTeste.pedidos, 2)
+                self.assertEqual(self.destino.read_bytes(), CONTEUDO)
+
+    def test_continua_enquanto_avanca(self):
+        # 7 quedas seguidas, mas cada tentativa traz mais um pedaço: não pode desistir.
+        self.assertGreater(len(CONTEUDO) // 100_000, app.TENTATIVAS)
+        self.assertEqual(self.baixar("/cai-sempre"), "BAIXADO")
+        self.assertEqual(self.destino.read_bytes(), CONTEUDO)
+
+    def test_desiste_quando_nao_avanca(self):
+        with self.assertRaises(app.ErroDownload):
+            self.baixar("/resposta-ruim")
+        self.assertEqual(ServidorDeTeste.pedidos, app.TENTATIVAS)
+
+    def test_um_item_com_defeito_nao_para_a_fila(self):
+        def item(n, caminho):
+            return {"id": f"t-{n}", "os_nome": "Teste", "categoria": "Teste", "decisao": "INSTALAR",
+                    "arquivo_destino": f"a{n}.dmg", "caminho_relativo": f"x/y/a{n}.dmg",
+                    "tamanho_bytes": len(CONTEUDO), "url_download": self.url + caminho,
+                    "_fonte": app.TIPO_APPLE, "_baixavel": True}
+        fila = queue.Queue()
+        controle = app.Controle()
+        controle.dormir = lambda seg: None
+        with mock.patch.object(app, "baixar_arquivo",
+                               side_effect=[http.client.BadStatusLine("LIXO"), "BAIXADO"]), \
+                mock.patch.object(app.Relatorio, "hashes", return_value=("0" * 64, "0" * 40)):
+            (self.pasta / "x" / "y").mkdir(parents=True)
+            (self.pasta / "x" / "y" / "a2.dmg").write_bytes(CONTEUDO)
+            app.Trabalhador([item(1, "/ok"), item(2, "/ok")], self.pasta, fila, controle).run()
+        msgs = list(fila.queue)
+        resumo = [m for m in msgs if m[0] == "fim"][0][1]
+        self.assertEqual((resumo["baixados"], resumo["falhas"]), (1, 1), msgs)
+        fins = {m[1]: m[2] for m in msgs if m[0] == "item_fim"}
+        self.assertEqual(fins, {"t-1": "FALHOU", "t-2": "BAIXADO"})
 
     def test_recusa_o_que_nao_e_o_arquivo(self):
         for caminho, esperado in (("/html", None), ("/html-disfarcado", None), ("/sumiu", None),

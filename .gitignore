@@ -38,3 +38,7 @@ desktop.ini
 
 # Assistente compilado no Mac antigo (nunca vai para o git)
 Assistente de Updates.app/
+output/Planilha_Auditoria_YAML_10.0_a_10.5.xlsx
+
+# Relatórios dos scripts de auditoria (scan_local, crosscheck, audit_bom)
+inventory/
