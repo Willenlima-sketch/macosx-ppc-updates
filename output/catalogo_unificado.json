@@ -9,7 +9,7 @@
         "10.1_puma.yaml": "8dd96de02f32455d35e3bf1366af1e7974cae94b1c63ddb1f0611ca7ce980062",
         "10.2_jaguar.yaml": "008b500a7199c29c456c3f673cb93b9891868cab5dd1bf84256c91992a5c4a4a",
         "10.3_panther.yaml": "5cbc5e074049f9aced0d36c69f4d6369f09b8e2b774c56207694c4aedef3e934",
-        "10.4_tiger.yaml": "e32b22179bdba064334d76e9ea3646568c2f725cb4b6a20a386252482dde943e",
+        "10.4_tiger.yaml": "4783727272cfb57bf4d2846e58b23bbf4bbb5d671f671ea774054b40cf7fc411",
         "10.5_leopard.yaml": "18fb1604ad1ce1e0875174261529f5b872bd82bb338956d71c00044f07863c55"
       },
       "swcdn_csv": {
@@ -30476,8 +30476,8 @@
       ],
       "referencias_kb": [],
       "status_auditoria": "CONFIRMADO_DOC",
-      "notas": "Programa que configura as bases AirPort (jun/2008; URL Apple 061-4606; ficha support.apple.com/106877). Universal (PowerPC e Intel). A 5.4.2 (10.4-drv-airport-5.4.2) é mais nova, mas ainda está sem link: até achá-la, esta é a mais nova que dá para baixar para o Tiger. Achado em docs/acervo_rodada_2026-12-24.md.",
-      "descricao": "Programa que configura as bases Wi-Fi AirPort, versão 5.3.2. A 5.4.2 é mais nova, mas ainda não tem link."
+      "notas": "Programa que configura as bases AirPort (jun/2008; URL Apple 061-4606; ficha support.apple.com/106877). Universal (PowerPC e Intel). A 5.4.2 (10.4-drv-airport-5.4.2), a última para o Tiger, é mais nova e tem link oficial em catalog/links_oficiais_verificados.json. Achado em docs/acervo_rodada_2026-12-24.md.",
+      "descricao": "Programa que configura as bases Wi-Fi AirPort, versão 5.3.2. A 5.4.2, a última para o Tiger, é mais nova."
     },
     {
       "id": "10.4-app-keyboard-1.1",

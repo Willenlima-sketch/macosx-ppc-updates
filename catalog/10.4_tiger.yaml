@@ -520,9 +520,9 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'Programa que configura as bases AirPort (jun/2008; URL Apple 061-4606; ficha
-    support.apple.com/106877). Universal (PowerPC e Intel). A 5.4.2 (10.4-drv-airport-5.4.2)
-    é mais nova, mas ainda está sem link: até achá-la, esta é a mais nova que dá para baixar
-    para o Tiger. Achado em docs/acervo_rodada_2026-12-24.md.'
+    support.apple.com/106877). Universal (PowerPC e Intel). A 5.4.2 (10.4-drv-airport-5.4.2),
+    a última para o Tiger, é mais nova e tem link oficial em catalog/links_oficiais_verificados.json.
+    Achado em docs/acervo_rodada_2026-12-24.md.'
 - id: 10.4-app-qt-7.6
   os_version: 10.4 Tiger
   categoria: Aplicativo
