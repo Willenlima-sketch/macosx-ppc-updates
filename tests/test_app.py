@@ -224,6 +224,7 @@ CONTEUDO = random.Random(1).randbytes(700_000)
 class ServidorDeTeste(BaseHTTPRequestHandler):
     """Faz o papel da Apple: /ok aceita retomada; os outros caminhos simulam defeitos."""
     quedas = 0
+    pedidos = 0
 
     def log_message(self, *args):
         pass
@@ -231,6 +232,17 @@ class ServidorDeTeste(BaseHTTPRequestHandler):
     def do_GET(self):
         dados, ini, tipo = CONTEUDO, 0, "application/octet-stream"
         faixa = self.headers.get("Range")
+        cls = type(self)
+        cls.pedidos += 1
+        # Defeitos antes da resposta: o urllib não os embrulha em URLError.
+        if self.path == "/fecha-antes" and cls.pedidos == 1:
+            self.close_connection = True  # fecha sem responder nada
+            return
+        if self.path == "/resposta-ruim" or (self.path == "/resposta-ruim-uma-vez"
+                                              and cls.pedidos == 1):
+            self.wfile.write(b"LIXO\r\n\r\n")
+            self.close_connection = True
+            return
         if self.path == "/sumiu":
             self.send_error(404)
             return
@@ -250,6 +262,10 @@ class ServidorDeTeste(BaseHTTPRequestHandler):
             type(self).quedas += 1
             self.wfile.write(dados[:300_000])  # desliga no meio
             return
+        if self.path == "/cai-sempre" and ini + 100_000 < len(dados):
+            type(self).quedas += 1
+            self.wfile.write(dados[ini:ini + 100_000])  # avança um pouco e desliga de novo
+            return
         self.wfile.write(dados[ini:])
 
 
@@ -257,6 +273,7 @@ class TestDownload(PastaTemporaria):
     def setUp(self):
         super().setUp()
         ServidorDeTeste.quedas = 0
+        ServidorDeTeste.pedidos = 0
         srv = ThreadingHTTPServer(("127.0.0.1", 0), ServidorDeTeste)
         srv.daemon_threads = True
         threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -290,6 +307,48 @@ class TestDownload(PastaTemporaria):
         self.assertEqual(self.baixar("/cai"), "BAIXADO")
         self.assertEqual(ServidorDeTeste.quedas, 1)
         self.assertEqual(self.destino.read_bytes(), CONTEUDO)
+
+    def test_tenta_de_novo_quando_cai_antes_da_resposta(self):
+        # Conexão fechada sem resposta e resposta malformada são passageiras: nova tentativa.
+        for caminho in ("/fecha-antes", "/resposta-ruim-uma-vez"):
+            with self.subTest(caminho):
+                ServidorDeTeste.pedidos = 0
+                self.destino.unlink() if self.destino.exists() else None
+                self.assertEqual(self.baixar(caminho), "BAIXADO")
+                self.assertEqual(ServidorDeTeste.pedidos, 2)
+                self.assertEqual(self.destino.read_bytes(), CONTEUDO)
+
+    def test_continua_enquanto_avanca(self):
+        # 7 quedas seguidas, mas cada tentativa traz mais um pedaço: não pode desistir.
+        self.assertGreater(len(CONTEUDO) // 100_000, app.TENTATIVAS)
+        self.assertEqual(self.baixar("/cai-sempre"), "BAIXADO")
+        self.assertEqual(self.destino.read_bytes(), CONTEUDO)
+
+    def test_desiste_quando_nao_avanca(self):
+        with self.assertRaises(app.ErroDownload):
+            self.baixar("/resposta-ruim")
+        self.assertEqual(ServidorDeTeste.pedidos, app.TENTATIVAS)
+
+    def test_um_item_com_defeito_nao_para_a_fila(self):
+        def item(n, caminho):
+            return {"id": f"t-{n}", "os_nome": "Teste", "categoria": "Teste", "decisao": "INSTALAR",
+                    "arquivo_destino": f"a{n}.dmg", "caminho_relativo": f"x/y/a{n}.dmg",
+                    "tamanho_bytes": len(CONTEUDO), "url_download": self.url + caminho,
+                    "_fonte": app.TIPO_APPLE, "_baixavel": True}
+        fila = queue.Queue()
+        controle = app.Controle()
+        controle.dormir = lambda seg: None
+        with mock.patch.object(app, "baixar_arquivo",
+                               side_effect=[http.client.BadStatusLine("LIXO"), "BAIXADO"]), \
+                mock.patch.object(app.Relatorio, "hashes", return_value=("0" * 64, "0" * 40)):
+            (self.pasta / "x" / "y").mkdir(parents=True)
+            (self.pasta / "x" / "y" / "a2.dmg").write_bytes(CONTEUDO)
+            app.Trabalhador([item(1, "/ok"), item(2, "/ok")], self.pasta, fila, controle).run()
+        msgs = list(fila.queue)
+        resumo = [m for m in msgs if m[0] == "fim"][0][1]
+        self.assertEqual((resumo["baixados"], resumo["falhas"]), (1, 1), msgs)
+        fins = {m[1]: m[2] for m in msgs if m[0] == "item_fim"}
+        self.assertEqual(fins, {"t-1": "FALHOU", "t-2": "BAIXADO"})
 
     def test_recusa_o_que_nao_e_o_arquivo(self):
         for caminho, esperado in (("/html", None), ("/html-disfarcado", None), ("/sumiu", None),
