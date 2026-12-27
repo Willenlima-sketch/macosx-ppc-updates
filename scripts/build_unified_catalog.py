@@ -964,6 +964,41 @@ def montar_mirrors(registros: list[dict], dados: dict | None) -> tuple[list, dic
     return novos, rel
 
 
+LISTAS_ASSISTENTE = ROOT / "mac_antigo" / "AssistenteUpdates"
+
+
+def sha1_das_listas(registros: list[dict]) -> tuple[int, list[str]]:
+    """Leva ao catálogo o SHA-1 que as listas do Assistente (LISTA_10.x.sh) já têm.
+
+    Essas listas são geradas por scripts/gerar_lista_pronta.py a partir dos pacotes de verdade,
+    então o SHA-1 delas é do arquivo baixado e conferido. Só entra quando o item ainda não tem
+    SHA-1 e o tamanho é o mesmo; SHA-1 diferente do que o catálogo já tem é erro.
+    Devolve (quantos foram completados, erros)."""
+    import shlex
+    por_id = {r["id"]: r for r in registros}
+    completados, erros = 0, []
+    for lista in sorted(LISTAS_ASSISTENTE.glob("LISTA_10.*.sh")):
+        for linha in lista.read_text(encoding="utf-8").splitlines():
+            if not linha.startswith("  passo "):
+                continue
+            campos = shlex.split(linha)
+            pid, tamanho, sha1 = campos[3], campos[7], campos[8].lower()
+            r = por_id.get(pid)
+            if not r or not sha1:
+                continue
+            if r.get("sha1"):
+                if r["sha1"] != sha1:
+                    erros.append(f"{lista.name}: SHA-1 de {pid} ({sha1}) difere do catálogo "
+                                 f"({r['sha1']})")
+                continue
+            if not tamanho.isdigit() or int(tamanho) != r.get("tamanho_bytes"):
+                continue
+            r["sha1"] = sha1
+            r["sha1_origem"] = "lista_assistente"
+            completados += 1
+    return completados, erros
+
+
 def completar_campos(registros: list[dict]) -> None:
     for r in registros:
         os_ = r["os_codigo"]
@@ -1286,12 +1321,14 @@ def main() -> int:
         por_id[repetido]["notas"] = (f"{por_id[repetido]['notas'] or ''} Mesmos arquivos de {fica}, "
                                      "em outra embalagem (conferido abrindo os dois).").strip()
     completar_campos(registros)
+    sha1_completados, erros_sha1 = sha1_das_listas(registros)
     erros_descricao = aplicar_descricoes(registros)
     registros.sort(key=chave_ordenacao)
 
     erros, avisos, checagens = validar(registros, itens_yaml, linhas_swcdn, rel_kb)
-    erros += erros_descricao
+    erros += erros_descricao + erros_sha1
     checagens["itens_sem_descricao"] = len(erros_descricao)
+    checagens["sha1_das_listas_do_assistente"] = sha1_completados
 
     for r in registros:
         r.pop("_ordem_fonte", None)
