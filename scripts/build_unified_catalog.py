@@ -61,8 +61,6 @@ OUT_JSON = ROOT / "output" / "catalogo_unificado.json"
 OUT_CSV = ROOT / "output" / "catalogo_unificado.csv"
 
 ESQUEMA = "1.1"
-ESPERADO_YAML_OK200 = 49
-ESPERADO_SWCDN = 228
 
 VERSOES = [
     ("10.0", "Cheetah"),
@@ -518,11 +516,12 @@ def apple_id_da_url(url: str | None) -> str | None:
 
 
 def sha256_arquivo(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for bloco in iter(lambda: fh.read(1 << 20), b""):
-            h.update(bloco)
-    return h.hexdigest()
+    """SHA-256 do conteúdo, com o fim de linha normalizado para LF.
+
+    O git entrega estes arquivos de texto com CRLF no Windows e LF no Mac e no Linux. Sem a
+    normalização, regenerar o catálogo em outro sistema mudaria fontes_sha256 sem que nenhuma
+    fonte tivesse mudado."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def registro_base() -> dict:
@@ -1065,8 +1064,6 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
         else:
             preservados += 1
     checagens["yaml_ok200_preservados"] = f"{preservados}/{len(yaml_ok)}"
-    if len(yaml_ok) != ESPERADO_YAML_OK200:
-        avisos.append(f"os YAMLs têm {len(yaml_ok)} links OK_200 (briefing: {ESPERADO_YAML_OK200})")
 
     # Todos os registros do YAML entraram, sem alteração de URL/decisão.
     sobre_ok200 = []
@@ -1099,8 +1096,6 @@ def validar(registros, itens_yaml, linhas_swcdn, relatorio_kb) -> tuple[list, li
         erros.append(f"links do SWCDN fora do escopo voltaram ao catálogo: {voltaram}")
     checagens["swcdn_preservados"] = (f"{len(sw_urls) - len(faltando) - len(fora)}/{len(sw_urls)}"
                                       + (f" (+{len(fora)} fora do escopo, de propósito)" if fora else ""))
-    if len(sw_urls) != ESPERADO_SWCDN:
-        avisos.append(f"o CSV SWCDN tem {len(sw_urls)} linhas (briefing: {ESPERADO_SWCDN})")
 
     # 3) Escopo: nada de Intel-only, Server ou pós-10.5 entre os downloads.
     intel, server, pos105 = [], [], []

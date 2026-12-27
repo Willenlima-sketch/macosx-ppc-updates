@@ -6,3 +6,7 @@
 *.bat     text eol=crlf
 *.m       text eol=lf
 *.plist   text eol=lf
+# Fontes do catálogo: sempre LF, para o catálogo gerado sair igual em qualquer sistema.
+*.yaml    text eol=lf
+*.json    text eol=lf
+*.csv     text eol=lf
