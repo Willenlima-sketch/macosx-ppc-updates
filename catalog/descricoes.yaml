@@ -194,7 +194,7 @@
 "10.3-swcdn-061-2139-*": "Atualiza o WaveBurner 1.1 (gravação de CDs de áudio) para 1.1.2. Precisa do WaveBurner 1.1 já instalado."
 
 # --- 10.4 Tiger
-"10.4-drv-airport-5.3.2": "Programa que configura as bases Wi-Fi AirPort, versão 5.3.2. A 5.4.2 é mais nova, mas ainda não tem link."
+"10.4-drv-airport-5.3.2": "Programa que configura as bases Wi-Fi AirPort, versão 5.3.2. A 5.4.2, a última para o Tiger, é mais nova."
 "10.4-sys-base": "O sistema Mac OS X 10.4 completo, no disco de instalação. É o ponto de partida: não é um update."
 "10.4-app-x11-base": "O X11 roda programas gráficos feitos para Unix. Vem no disco do Tiger. Instale antes do 10.4.11 Combo."
 "10.4-sys-combo-10.4.11": "Leva qualquer Mac OS X 10.4 direto para o 10.4.11, a versão final do Tiger. Inclui o Safari 3."
