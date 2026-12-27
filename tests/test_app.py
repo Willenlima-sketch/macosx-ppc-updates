@@ -14,6 +14,7 @@ import os
 import queue
 import random
 import re
+import shutil
 import socket
 import ssl
 import subprocess
@@ -62,6 +63,37 @@ class TestLancador(unittest.TestCase):
         if r.returncode or not r.stdout:
             self.skipTest("fora de um repositório git")
         self.assertTrue(r.stdout.startswith("100755"), r.stdout)
+
+    @unittest.skipUnless(sys.platform.startswith("linux") and shutil.which("bash"),
+                         "simula o Mac com um python3 falso: só no Linux")
+    def test_so_aceita_tk_novo(self):
+        # Um python3 cujo Tk é 8.5 (como o da Apple) não serve; com Tk 8.6 ele abre o app.
+        with tempfile.TemporaryDirectory() as tmp:
+            pasta, bin_ = Path(tmp) / "projeto", Path(tmp) / "bin"
+            (pasta / "app").mkdir(parents=True)
+            bin_.mkdir()
+            lancador = pasta / LANCADOR.name
+            shutil.copy2(LANCADOR, lancador)
+            (pasta / "app" / "baixador_macosx_ppc.py").write_text("", encoding="utf-8")
+            falso = bin_ / "python3"
+            falso.write_text('#!/bin/sh\n'
+                             'if [ "$1" = -c ]; then\n'
+                             '  case "$2" in *TkVersion*) exit $TK_FALSO ;; esac; exit 0\n'
+                             'fi\n'
+                             'if [ "$1" = --version ]; then echo Python 3.99; exit 0; fi\n'
+                             'echo "ABRIU $*"\n', encoding="utf-8")
+            falso.chmod(0o755)
+            amb = dict(os.environ, PATH=f"{bin_}:/usr/bin:/bin")
+            for rc_tk, esperado in (("1", 1), ("0", 0)):
+                with self.subTest(tk_novo=rc_tk == "0"):
+                    r = subprocess.run(["bash", str(lancador), "--dry-run"], cwd="/",
+                                       capture_output=True, text=True, timeout=60,
+                                       env=dict(amb, TK_FALSO=rc_tk))
+                    self.assertEqual(r.returncode, esperado, r.stdout + r.stderr)
+                    if esperado == 0:
+                        self.assertIn("ABRIU app/baixador_macosx_ppc.py --dry-run", r.stdout)
+                    else:
+                        self.assertIn("Não encontrei um Python 3", r.stdout)
 
     @unittest.skipUnless(MAC, "só no macOS")
     def test_abre_no_mac(self):
