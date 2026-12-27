@@ -6,7 +6,8 @@
     "Só itens sem link oficial Apple OK_200 recebem mirror.",
     "HTTP 200 no HEAD, Content-Length igual aos metadados/tamanho informado/catálogo, conteúdo não-HTML e redirecionamento só dentro do mesmo domínio.",
     "SHA-1 do Archive.org tem de bater com o SHA-1 documentado quando ele existe.",
-    "Nenhum arquivo foi baixado por inteiro: só HEAD e dois trechos de 512 bytes."
+    "Nenhum arquivo foi baixado por inteiro: só HEAD e dois trechos de 512 bytes.",
+    "Exceção de 26/12/2026: Mac OS X 10.0.1 verificado por dois downloads completos; SHA-1 confere com CDX do Wayback."
   ],
   "fontes": {
     "archive.org": {
@@ -210,30 +211,6 @@
       "sha1_confere_referencia": null,
       "verificado_em": "2026-12-25",
       "notas": "Este arquivo cobre só o 2003-12-19 do item agregado (2003-12-19, 2004-01-26, 2004-04-05), que é PULAR — SUBSTITUÍDO pelo 2004-05-03."
-    },
-    {
-      "arquivo": "EthernetUpdateJag.dmg",
-      "url": "https://archive.org/download/osx-jaguar-updates/EthernetUpdateJag.dmg",
-      "host": "archive.org",
-      "fonte": "archive.org",
-      "colecao": "osx-jaguar-updates",
-      "tipo_fonte": "mirror_verificado",
-      "alvo_id": "10.2-mirror-drv-ethernet-10.2.8",
-      "novo_item": null,
-      "http_status": 200,
-      "content_type": "application/x-apple-diskimage",
-      "host_final": "dn721605.ca.archive.org",
-      "tamanho_bytes": 124059,
-      "aceita_range": true,
-      "assinatura": "UDIF (koly)",
-      "sha1": "34e6f1f97a13e747fb141d4ec2d41eb2ebb4b3bc",
-      "sha1_origem": "archive.org_metadados",
-      "md5": "640c9cc9136ff6e7721bdf75ea5be40c",
-      "sha1_referencia": "34e6f1f97a13e747fb141d4ec2d41eb2ebb4b3bc",
-      "sha1_referencia_fonte": "notas do YAML",
-      "sha1_confere_referencia": true,
-      "verificado_em": "2026-12-25",
-      "notas": null
     },
     {
       "arquivo": "iSync1.5.dmg",
@@ -1314,6 +1291,72 @@
       "sha1_confere_referencia": null,
       "verificado_em": "2026-12-25",
       "notas": null
+    },
+    {
+      "arquivo": "MacOSXUpdate10.0.1.dmg.bin",
+      "url": "https://web.archive.org/web/20061111143637id_/http://ftp.iinet.net.au:80/pub/apple/Mac_OS_X/MacOSXUpdate10.0.1.dmg.bin",
+      "host": "web.archive.org",
+      "fonte": "web.archive.org",
+      "colecao": "iiNet Apple FTP",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.0-sys-update-10.0.1",
+      "novo_item": null,
+      "http_status": 200,
+      "host_final": "web.archive.org",
+      "tamanho_bytes": 3971456,
+      "assinatura": "MacBinary / DMG antigo com partição UFS",
+      "sha1": "59a934ddbe62a3071e693db95611e0598e68b7c6",
+      "sha1_origem": "wayback_cdx",
+      "verificado_em": "2026-12-26",
+      "notas": "Dois downloads completos; build final 4L13 confirmado em 10.0.1Update.pkg. Não executado."
+    },
+    {
+      "arquivo": "iSightUpdater102.dmg",
+      "url": "https://web.archive.org/web/20050526153716id_/http://a1408.g.akamai.net:80/7/1408/1388/20040213/akamai.info.apple.com/iSight/061-0709.20040218.Sgh4t/iSightUpdater102.dmg",
+      "host": "web.archive.org",
+      "fonte": "Wayback Machine (CDN histórico da Apple)",
+      "colecao": "061-0709.20040218.Sgh4t",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.2-fw-isight-1.0.2",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "web.archive.org",
+      "tamanho_bytes": 523961,
+      "aceita_range": null,
+      "assinatura": "Imagem Apple com volume HFS, formato antigo",
+      "sha1": "e33b3bcd70dedeae21c1c95cada52de4eb11049a",
+      "sha1_origem": "download_integral",
+      "md5": null,
+      "sha1_referencia": null,
+      "sha1_referencia_fonte": null,
+      "sha1_confere_referencia": null,
+      "verificado_em": "2026-12-26",
+      "notas": "Dois downloads integrais coincidem; iSightUpdater102.pkg e VolumeCheck conferidos estaticamente."
+    },
+    {
+      "arquivo": "SafariUpdate1.0.3.dmg",
+      "url": "https://web.archive.org/web/20050206063129id_/http://a1408.g.akamai.net/7/1408/1388/20040812/akamai.info.apple.com/Safari/SBML/061-1120.20040812.s103g/SafariUpdate1.0.3.dmg",
+      "host": "web.archive.org",
+      "fonte": "Wayback Machine (CDN histórico da Apple)",
+      "colecao": "061-1120.20040812.s103g",
+      "tipo_fonte": "mirror_verificado",
+      "alvo_id": "10.2-app-safari-update-1.0.3",
+      "novo_item": null,
+      "http_status": 200,
+      "content_type": "application/x-apple-diskimage",
+      "host_final": "web.archive.org",
+      "tamanho_bytes": 3685737,
+      "aceita_range": null,
+      "assinatura": "UDIF (koly)",
+      "sha1": "5fce0697be71e64a03b21ca1df007fc1e0418e12",
+      "sha1_origem": "download_integral",
+      "md5": null,
+      "sha1_referencia": "5fce0697be71e64a03b21ca1df007fc1e0418e12",
+      "sha1_referencia_fonte": "duas capturas independentes do CDN da Apple via Wayback",
+      "sha1_confere_referencia": true,
+      "verificado_em": "2026-12-26",
+      "notas": "DMG baixado inteiro; SafariUpdate1.0.3.pkg e requisitos internos confirmados."
     }
   ],
   "recusados": [
@@ -1442,6 +1485,12 @@
       "alvo_id": "10.1-mirror-drv-airport-3.0.4",
       "url": "http://sdfox7.com/macppc/10.1.5/AirPort30410.1.5.dmg.bin.dmg",
       "motivo": "tamanho HTTP 5236444 difere do catálogo (5236608)"
+    },
+    {
+      "arquivo": "EthernetUpdateJag.dmg",
+      "alvo_id": "10.2-mirror-drv-ethernet-10.2.8",
+      "url": "https://archive.org/download/osx-jaguar-updates/EthernetUpdateJag.dmg",
+      "motivo": "Substituído pelo DMG Apple com SHA-256 idêntico ao espelho."
     }
   ],
   "ignorados": [

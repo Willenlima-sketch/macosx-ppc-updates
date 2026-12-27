@@ -218,21 +218,21 @@
 - id: 10.2-sec-2004-09-16
   os_version: 10.2 Jaguar
   categoria: Security Update
-  nome_oficial: Security Update 2004-09-16 (iChat)
+  nome_oficial: Security Update 2004-09-16 (iChat 1.0.1)
   arquivo_esperado: SecUpd2004-09-16.dmg
   arquivo_local: null
   sha256: null
   tamanho_bytes: null
   build_ou_versao: '2004-09-16'
   pre_requisitos:
-  - iChat AV 2.0 / iChat 1.0.1
+  - Mac OS X 10.2.8 com iChat 1.0.1 (InstantMessage.framework até build 60.99).
   substituido_por: null
   decisao: CONDICIONAL
   ordem_rota_limpa: 10
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: Apenas se utilizar iChat.
+  notas: Pacote Jaguar sem AV. Não aplicar ao iChat AV 2.0, que tem instalador separado.
 - id: 10.2-sec-2004-09-30
   os_version: 10.2 Jaguar
   categoria: Security Update
@@ -322,11 +322,12 @@
   fonte_url: null
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
-  notas: 'O arquivo que existe (sdfox7, "Safari 1.0 (latest for 10.2 Jaguar).dmg") é o Safari 1.0
-    build 85, de junho de 2003 (mínimo 10.2 segundo a Apple; 10.2.8 é a referência da rota): o Info.plist de dentro do pacote diz 1.0 / 85. O Combo 10.2.8 já traz
-    um Safari, mas não todos os arquivos deste, por isso ele continua opcional; o Assistente não o
-    instala por cima de um Safari mais novo. O Safari 1.0.3 (o último do Jaguar, ago/2004) segue sem
-    link. O id ficou o mesmo para não mudar caminhos.'
+  notas: 'O arquivo que existe (sdfox7, "Safari 1.0 (latest for 10.2 Jaguar).dmg") é o Safari 1.0 build
+    85, de junho de 2003 (mínimo 10.2 segundo a Apple; 10.2.8 é a referência da rota): o Info.plist de
+    dentro do pacote diz 1.0 / 85. O Combo 10.2.8 já traz um Safari, mas não todos os arquivos deste,
+    por isso ele continua opcional; o Assistente não o instala por cima de um Safari mais novo. O Safari
+    1.0.3 (o último do Jaguar, ago/2004) tem uma entrada separada. O id antigo foi preservado para manter
+    os caminhos.'
 - id: 10.2-rt-java-1.4.1-u1
   os_version: 10.2 Jaguar
   categoria: Runtime
@@ -1211,3 +1212,621 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. SHA-1 668d53a8ca8126a852a470e4b9f7b13c0ecd3db3, igual ao da cópia do sdfox7 que o catálogo usava.'
+- id: 10.2-app-isync-1.0-public-beta
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iSync 1.0 Public Beta
+  arquivo_esperado: iSyncBeta.dmg.bin
+  arquivo_local: null
+  sha256: ff19bdfbf944d5959d910df1283e4e3c29c6022ee11e320d7d1e1e3f0b134a6c
+  tamanho_bytes: 7260544
+  build_ou_versao: 1.0 Public Beta (pkg 0.8)
+  pre_requisitos:
+  - Mac OS X 10.2.1 ou posterior
+  - iCal instalado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20050208032051id_/http://a1408.g.akamai.net/7/1408/1388/20020927/akamai.info.apple.com/iSync/SBML/2Z/061-0041.20020928.Pt89Z/iSyncBeta.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Captura do CDN Apple; SHA-1 do wrapper confere CDX. DMG interno 7260400 B SHA-256 757a34f6a4fc2728e63949e050822b50fb3c2b09183f2513eb1c85e730d8f10c. iSync.pkg e iSync_Palm.pkg, PPC.
+- id: 10.2-app-ical-1.0-1.0.2
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iCal 1.0 e 1.0.2 (coleção preservada)
+  arquivo_esperado: iCal.zip
+  arquivo_local: null
+  sha256: 030c59e93077d93e06b21ec982eb6219909e06b2d83a6223688f61efcf21dd76
+  tamanho_bytes: 38927270
+  build_ou_versao: 1.0 / 1.0.2
+  pre_requisitos:
+  - Mac OS X 10.2 (iCal 1.0) ou 10.2.2+ (iCal 1.0.2)
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ia800400.us.archive.org/view_archive.php?archive=/2/items/ftp.iinet.net.au_2018-11/ftp.iinet.net.au.zip&file=ftp.iinet.net.au%2Fpub%2Fapple%2FiCal.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: ZIP da pasta iiNet, não o instalador avulso. Extraia iCal-1.0.dmg.bin ou iCal-1.0.2.dmg.bin; iCal.dmg.bin é duplicata do 1.0.2. O 1.5.5 no ZIP já consta separadamente no catálogo.
+- id: 10.2-app-isync-1.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iSync 1.1
+  arquivo_esperado: iSync1.1.dmg
+  arquivo_local: null
+  sha256: 76b875b805cceae1c34f51a90f6b14d7c4cd59e3d33b72827c55a9f8e4927f8c
+  tamanho_bytes: 5515737
+  build_ou_versao: 1.1 (160)
+  pre_requisitos:
+  - Mac OS X 10.2.5 ou posterior
+  - iCal 1.0.2 para a sincronização de calendários
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20061111102741id_/http://ftp.iinet.net.au/pub/apple/iSync/iSync1.1.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG avulso iiNet preservado no Wayback; coincide byte por byte com ZIP de 2018. iSync.pkg 1.1.
+- id: 10.2-app-isync-palm-conduit-1.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iSync 1.1 Palm Conduit
+  arquivo_esperado: iSync_Palm.dmg
+  arquivo_local: null
+  sha256: 90c20a45ef50b4edea05f1acc9b8540fce03dcfea01376f9ff2b3f523ad018b0
+  tamanho_bytes: 771765
+  build_ou_versao: 1.1 (160)
+  pre_requisitos:
+  - Mac OS X 10.2.5 ou posterior
+  - iSync 1.1
+  - Palm Desktop 4.0 ou posterior instalado
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030623141708id_/http://a1408.g.akamai.net/7/1408/1388/20030603/akamai.info.apple.com/iSync/SBML/2Z/061-0533.20030603.fknAw/iSync_Palm.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: DMG Apple original preservado no Wayback, não disponível no host atual. iSync_Palm.pkg 1.1, distinto do Conduit 1.2. SHA-1 882507ecf2b6c1ea1871f2023849ed8a585328c4.
+- id: 10.2-drv-bluetooth-colecao-iinet
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: 'Bluetooth: software 1.2.1 e firmwares 1.1 (coleção preservada)'
+  arquivo_esperado: Bluetooth.zip
+  arquivo_local: null
+  sha256: 440df5e389045db94d3c7528e91ae05e157f6a049a892d1990a7e557b9546111
+  tamanho_bytes: 10810877
+  build_ou_versao: 1.2.1 / 1.1
+  pre_requisitos:
+  - 'Software 1.2.1: Jaguar 10.2.5–10.2.8 (versões públicas)'
+  - 'Firmware teclado/mouse 1.1: Mac OS X 10.2.8 ou posterior e periférico Apple sem fio compatível'
+  - 'Firmware módulo 1.1: Mac OS X 10.2.8 ou Panther 10.3.3 ou posterior com Bluetooth 1.3.3; módulo compatível'
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ia800400.us.archive.org/view_archive.php?archive=/2/items/ftp.iinet.net.au_2018-11/ftp.iinet.net.au.zip&file=ftp.iinet.net.au%2Fpub%2Fapple%2FBluetooth.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'ZIP de preservação iiNet. Extraia o DMG específico em Bluetooth/: Bluetooth1.2.1.dmg (software Jaguar, não o firmware 1.2.1 do Tiger); WirelessKBMouseUpdate.dmg (firmware dos periféricos, não o CD Software 1.1); BluetoothFWUpdate1.1.dmg (firmware do módulo). BluetoothUpdate1.5.dmg já consta no catálogo. Não instale a coleção inteira.'
+- id: 10.2-app-dvd-studio-pro-2.0.5
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: DVD Studio Pro 2.0.5 Update
+  arquivo_esperado: DVDStudioPro2.0.5Update.dmg
+  arquivo_local: null
+  sha256: 51f4f8bb524d8e107d6dc277f235719e470c608a4a2de5d1144653fd67a12be1
+  tamanho_bytes: 47026784
+  build_ou_versao: 2.0.5
+  pre_requisitos:
+  - Mac OS X 10.2.6 ou posterior
+  - DVD Studio Pro 2 licenciado
+  - QuickTime 6.4 ou posterior
+  - PowerPC G4 733 MHz com AGP
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://secure-appldnld.apple.com/ProApps/061-1064.20040312.vd76y/DVDStudioPro2.0.5Update.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple DL600; DVDStudioPro2.0.5Update.pkg. DVD Studio Pro não é iDVD. Download completo da Apple e inspeção estática; não instalado.
+- id: 10.2-drv-airport-3.1.1
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: AirPort 3.1.1
+  arquivo_esperado: AirPort_3.1.1.dmg
+  arquivo_local: null
+  sha256: 1e77ccbaffbf90a81943d607cd7f4c4da59c92167163e8fb5e1e53a57eb88d98
+  tamanho_bytes: 7618977
+  build_ou_versao: 3.1.1
+  pre_requisitos:
+  - Mac OS X 10.2.6 ou posterior (para Jaguar)
+  - Hardware AirPort ou AirPort Extreme compatível
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0682.20030806.dmhed/AirPort_3.1.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB70176; AirPortSW.pkg versão 3.1.1, requer reinício. SHA-1 dc2c8f534251371564cc4eb473c66723c34e3c2b.
+- id: 10.2-fw-isight-1.0.2
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: iSight Firmware Updater 1.0.2
+  arquivo_esperado: iSightUpdater102.dmg
+  arquivo_local: null
+  sha256: b55c23b98d5e4f6b04a1036e953d1ce2b418d4b018ace1593d43bc34811a3ce9
+  tamanho_bytes: 523961
+  build_ou_versao: '1.0.2'
+  pre_requisitos:
+  - Mac OS X 10.2.8 ou 10.3.2 ou posterior na família Panther
+  - Câmera iSight externa FireWire
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'DMG original da Apple preservado no Wayback Machine; SHA-1 e33b3bcd70dedeae21c1c95cada52de4eb11049a. O 1.0.3 não serve para Jaguar.'
+- id: 10.2-drv-airport-3.0
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: AirPort Software 3.0 para Jaguar
+  arquivo_esperado: AirPort3.0_10.2.dmg.bin
+  arquivo_local: null
+  sha256: 0b4f1403e631382dc31ee00746eb9631ab1532d11d9f277f93a159d313d1246b
+  tamanho_bytes: 5494144
+  build_ou_versao: '3.0'
+  pre_requisitos:
+  - Mac OS X 10.2.x
+  - 10.2.3 ou posterior para impressão
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20070106152409id_/http://ftp.iinet.net.au/pub/apple/Airport/AirPort3.0_10.2.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho iiNet preservado. Hash do MacBinary externo. DMG interno 5493969 bytes, SHA-256 d7ef964a220f9d3ffabf54600b5aa9cd414d3570ad7b2b3ef44dddb71b700cca. AirPortSW.pkg 3.0, nove executáveis PPC.
+- id: 10.2-app-dotmac-slides-publisher-1.0
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: Apple .Mac Slides Publisher 1.0
+  arquivo_esperado: Mac_Slides_Publisher.dmg
+  arquivo_local: null
+  sha256: 7ce113da045afe007045c1e6b0c24a38fb8977a987f168edfbc792ff880b8614
+  tamanho_bytes: 185955
+  build_ou_versao: 1.0 (1G4)
+  pre_requisitos:
+  - Mac OS X 10.2 ou posterior
+  - Conta .Mac para publicar no iDisk
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20020903010314id_/http://www.mac.com:80/1/Mac_Slides_Publisher.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Captura do original hospedado pela Apple, idêntica ao DMG no espelho iiNet. MacSlidesPublisher.pkg e executável PowerPC verificados. Serviço .Mac descontinuado.
+- id: 10.2-app-ical-1.5.2
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iCal 1.5.2
+  arquivo_esperado: iCal1.5.2.dmg
+  arquivo_local: null
+  sha256: 199ad2e4dd67e438346ef598ffc4ce3e051c795315ac49684566825d6dfd277b
+  tamanho_bytes: 6586587
+  build_ou_versao: 1.5.2
+  pre_requisitos:
+  - Mac OS X 10.2.3 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20040322185903id_/http://a1408.g.akamai.net:80/7/1408/1388/20040112/akamai.info.apple.com/iCal/SBML/osx/061-0922.20040119.cCal5/iCal1.5.2.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Captura do CDN original Apple no Wayback, conferida em dois downloads. iCal.pkg 1.5.2, Mach-O PowerPC; iSync 1.2+ só para sincronização.
+- id: 10.2-app-dotmac-backup-1.2-2.0.1-preservacao
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: Apple .Mac Backup 1.2 e 2.0.1 (coleção histórica)
+  arquivo_esperado: Backup.zip
+  arquivo_local: null
+  sha256: 5c685b3b223e9f16e25bba11ae946db0d152e23b21d73d66bd388d0bb760884a
+  tamanho_bytes: 3725023
+  build_ou_versao: 1.2 / 2.0.1
+  pre_requisitos:
+  - Mac OS X 10.2 (1.2) ou 10.2.6 (2.0.1)
+  - O serviço histórico exigia assinatura .Mac
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ia800400.us.archive.org/view_archive.php?archive=/2/items/ftp.iinet.net.au_2018-11/ftp.iinet.net.au.zip&file=ftp.iinet.net.au%2Fpub%2Fapple%2FBackup.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Arquivo iiNet preservado no Internet Archive. ZIP contém as duas distribuições StuffIt; os DMGs internos trazem Backup.pkg com executáveis PPC. Serviço original descontinuado.
+- id: 10.2-fw-slot-combo-drive-1.0
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: Slot Combo Drive Update 1.0
+  arquivo_esperado: ComboDriveUpdate1.0.dmg.bin
+  arquivo_local: null
+  sha256: 1d28686f88eb9a6baba0c1561ef0533bad0bd935e8a950c4f0751198efa1fa50
+  tamanho_bytes: 702592
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - PowerBook G4 de 12 polegadas PowerBook6,1 com Combo Drive compatível
+  - Versão mínima no instalador 10.1.5; o PowerBook6,1 foi lançado com Jaguar
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0558.20030527.pdj3r/0Z/ComboDriveUpdate1.0.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Resolve falhas intermitentes de ejeção. MacBinary com DMG interno de 702.430 bytes, cujo SHA-1 f1232006329b8dde4a06545dd569884ecdc2935b coincide com a ficha Apple. O SHA-256 do catálogo é do invólucro.'
+- id: 10.2-fw-battery-1.1-2003
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: Battery Update 1.1 (dezembro de 2003)
+  arquivo_esperado: BatteryUpdate.dmg
+  arquivo_local: null
+  sha256: 4a5454d8d13e03336ff467394feb422ba62d723405e7af8ab8f3a88a79dfd9a2
+  tamanho_bytes: 207801
+  build_ou_versao: '1.1 (2003)'
+  pre_requisitos:
+  - Mac OS X 10.2 ou posterior
+  - iBook ou PowerBook G4 com identificador aceito pelo instalador
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0998.20031217.ttr2B/2Z/BatteryUpdate.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Pacote de 2003, distinto de Battery Update 1.1 de 2006. O instalador aceita PowerBook4,1–4,3, PowerBook5,1–5,3 e PowerBook6,1–6,3.'
+- id: 10.2-drv-powermac-g5-fan-control-1.0
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: G5 Fan Control Update 1.0
+  arquivo_esperado: FanControlUpdate.dmg
+  arquivo_local: null
+  sha256: 0771cdc05da64d1d4d376029bf67a4877c5804a680a6a6a46660f10932e7ac91
+  tamanho_bytes: 285284
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Power Mac G5 PowerMac7,2
+  - Mac OS X 10.2.7 ou 10.2.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1079.20040315.FCUdt/2Z/FanControlUpdate.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Atualiza o controle das ventoinhas no Jaguar; o pacote limita o modelo e a versão do sistema. Não é atualização de firmware do G5 nem se aplica ao Panther.'
+- id: 10.2-app-safari-update-1.0.3
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: Safari 1.0.3 Update (Jaguar)
+  arquivo_esperado: SafariUpdate1.0.3.dmg
+  arquivo_local: null
+  sha256: b5cb980a6d22537a51a0ef89d66c74c5d7a73843b7b75a387f1ede06ca0b86a1
+  tamanho_bytes: 3685737
+  build_ou_versao: 1.0.3
+  pre_requisitos:
+  - Mac OS X 10.2.8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: null
+  status_link: PENDENTE_BUSCA
+  status_auditoria: CONFIRMADO_DOC
+  notas: Atualizador de agosto de 2004, distinto da versão 1.0 (85). O DMG preservado
+    pelo Wayback traz com.apple.pkg.SafariUpdate1.0.3 e o script exige 10.2.8. SHA-1
+    5fce0697be71e64a03b21ca1df007fc1e0418e12.
+- id: 10.2-app-ichat-av-2.0-public-beta-106
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: iChat AV 2.0 Public Beta (106)
+  arquivo_esperado: iChat.zip
+  arquivo_local: null
+  sha256: e25e1a28709ee44fb8cd3100cc0d0a6fdb2cfe517276800267b2bc2341cd260c
+  tamanho_bytes: 3733304
+  build_ou_versao: 2.0 Public Beta / 106
+  pre_requisitos:
+  - Mac OS X 10.2.5 a 10.2.8, PowerPC; instalador expirado desde dezembro de 2003.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ia800400.us.archive.org/view_archive.php?archive=/2/items/ftp.iinet.net.au_2018-11/ftp.iinet.net.au.zip&file=ftp.iinet.net.au%2Fpub%2Fapple%2FiChat.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: ZIP iiNet preservado no Internet Archive; a DMG interna tem SHA-256 b0fe0a47ac94b1e07a14b31b68cc78d75a8c6e59bcf3a8eb16542be0970bd54c. Mach-O PPC32. Não é iChat AV 2.0 final.
+- id: 10.2-app-x11-beta1-beta3-sdk
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: X11 for Mac OS X (Jaguar, betas 1 e 3 e SDK beta 3)
+  arquivo_esperado: X11.zip
+  arquivo_local: null
+  sha256: 03272fb55d7f0fda3507531976068232063eaaa859470971774ad9daeb2f2b99
+  tamanho_bytes: 90865039
+  build_ou_versao: Cliente 0.1 / 0.3; SDK beta 3
+  pre_requisitos:
+  - Mac OS X 10.2 Jaguar, PowerPC; beta histórica.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ia800400.us.archive.org/view_archive.php?archive=/2/items/ftp.iinet.net.au_2018-11/ftp.iinet.net.au.zip&file=ftp.iinet.net.au%2Fpub%2Fapple%2FX11.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: ZIP iiNet preservado no Internet Archive; Xquartz PPC32 nos dois clientes. O SDK tem versão de pacote 1.1 e só aceita 10.2.x. Não inclui beta 2.
+- id: 10.2-drv-airport-3.1
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: AirPort 3.1
+  arquivo_esperado: AirPort3.1.dmg.bin
+  arquivo_local: null
+  sha256: d2c21bc61b92d78a26d355673b70f684ada37ddb4bd66869214589d0d4a822a8
+  tamanho_bytes: 7520640
+  build_ou_versao: '3.1'
+  pre_requisitos:
+  - Mac OS X 10.2.6 a 10.2.8, PowerPC e hardware AirPort compatível.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0478.20030619.8uyva/2Z/AirPort3.1.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple direta; DMG interno 7520400 B SHA-256 c4df12637c9aa7c81d954bd6c7ad37aabf3336035ac5a6e89a81a3b425fd700e. Não é 3.1.1 nem a edição Puma do CD.
+- id: 10.2-rt-quicktime-6.1.1
+  os_version: 10.2 Jaguar
+  categoria: Runtime
+  nome_oficial: QuickTime 6.1.1 (Jaguar)
+  arquivo_esperado: QuickTimeInstallerjX.dmg.bin
+  arquivo_local: null
+  sha256: 808b9e353bbfb181333260526c833f02691d7e994752f881480cc1c6fbe73394
+  tamanho_bytes: 19090944
+  build_ou_versao: 6.1.1
+  pre_requisitos:
+  - Mac OS X 10.2 Jaguar, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030415005737id_/http://qtinstall.info.apple.com:80/drakken/us/jag/QuickTimeInstallerjX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback; com.apple.pkg.QuickTime. DMG interno SHA-256 c8ad33e145a34901c9dc5616cff0ccd46f99ab42406d92cdf24ea34887631033.
+- id: 10.2-rt-quicktime-6.3
+  os_version: 10.2 Jaguar
+  categoria: Runtime
+  nome_oficial: QuickTime 6.3 (Jaguar)
+  arquivo_esperado: QuickTimeInstallerjX.dmg.bin
+  arquivo_local: null
+  sha256: 04ea6c882e2e65be910e10f3838acbe9d0df4524ae3fbadaab5d3559cc0b877c
+  tamanho_bytes: 19742336
+  build_ou_versao: '6.3'
+  pre_requisitos:
+  - Mac OS X 10.2.3 ou posterior na série 10.2; G3 400 MHz e 128 MB de RAM.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030804165722id_/http://qtinstall.info.apple.com:80/bonnie/us/jag/QuickTimeInstallerjX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback. DMG interno SHA-256 c0e2ac226fc5a92049f3668010ba448054bb14777f838ce2a96c22cada2fd036. Não é Reinstaller.
+- id: 10.2-rt-quicktime-3gpp-6.3
+  os_version: 10.2 Jaguar
+  categoria: Runtime
+  nome_oficial: QuickTime 6.3 3GPP (Jaguar)
+  arquivo_esperado: QT3GPPInstaller.dmg
+  arquivo_local: null
+  sha256: 9bf494d0509ac8fef8898ddcec5c2a591fddf0a288562d51ff20e07b37c7b231
+  tamanho_bytes: 699354
+  build_ou_versao: '6.3'
+  pre_requisitos:
+  - Mac OS X 10.2.3 ou posterior na série 10.2 com QuickTime 6.3.0 ou posterior.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030614202723id_/http://a1540.g.akamai.net:80/7/1540/52/20030530/qtinstall.info.apple.com/bonnie/us/jag/QT3GPPInstaller.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback. O add-on aceita 10.2+, mas o Player correspondente requer 10.2.3.
+- id: 10.2-sec-2004-09-16-ichat-av
+  os_version: 10.2 Jaguar
+  categoria: Security Update
+  nome_oficial: Security Update 2004-09-16 (iChat AV 2.0)
+  arquivo_esperado: SecUpd2004-09-16JagAV.dmg
+  arquivo_local: null
+  sha256: 00c2a18c1e6e2a27dc922cdc284ecab7e67f4a0a301a1c6aa5b5a36b3a8aa985
+  tamanho_bytes: 815086
+  build_ou_versao: 2004-09-16 / 1D3
+  pre_requisitos:
+  - Mac OS X 10.2.8 exato, iChat AV 2.0, InstantMessage.framework build 152 ou posterior.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1460.2004.0916.ChVJA/SecUpd2004-09-16JagAV.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple direta. Distribuição Jaguar AV leva o framework a 2.0.1 build 154. Reinício requerido; não serve para iChat 1.0.1 nem para a beta 106.
+- id: 10.2-fw-bluetooth-module-1.0.2
+  os_version: 10.2 Jaguar
+  categoria: Firmware
+  nome_oficial: Bluetooth Firmware Updater 1.0.2
+  arquivo_esperado: BluetoothFWUpdater.dmg
+  arquivo_local: null
+  sha256: 37ae84a092c1d738670a1ea3c7702b04d1bde21e99f52bc6b7e572232a5e12fd
+  tamanho_bytes: 1458177
+  build_ou_versao: 1.0.2f1
+  pre_requisitos:
+  - Mac OS X 10.2.6 ou posterior; adaptador D-Link rev. B2+ ou módulo interno Apple compatível.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0825.20031503.BTt34/2Z/BluetoothFWUpdater.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple direta; atualização do módulo, não do teclado/mouse. A Apple avisa que pode deixar de funcionar em Windows.
+- id: 10.2-rt-quicktime-6.0.2v2
+  os_version: 10.2 Jaguar
+  categoria: Runtime
+  nome_oficial: QuickTime 6.0.2v2 (Jaguar)
+  arquivo_esperado: QuickTimeInstallerjX.dmg.bin
+  arquivo_local: null
+  sha256: 46f5121565bd477d8c51d95c8e3d1fab3174a50621cc48f69d15dfe6202d6d9a
+  tamanho_bytes: 18728576
+  build_ou_versao: 6.0.2v2
+  pre_requisitos:
+  - Mac OS X 10.2 Jaguar, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030214095335id_/http://qtinstall.info.apple.com:80/borris/us/jag/QuickTimeInstallerjX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback; identificador do volume HFS e VolumeCheck corroboram o alvo Jaguar.
+- id: 10.2-rt-quicktime-6.2
+  os_version: 10.2 Jaguar
+  categoria: Runtime
+  nome_oficial: QuickTime 6.2 (Jaguar, avulso)
+  arquivo_esperado: QuickTimeInstallerjX.dmg.bin
+  arquivo_local: null
+  sha256: 904614b4fc88864ee38c7889c5f37813af815ab7474634a8727924ce63ac210b
+  tamanho_bytes: 19270912
+  build_ou_versao: '6.2'
+  pre_requisitos:
+  - Mac OS X 10.2 Jaguar, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030604081849id_/http://a1540.g.akamai.net:80/7/1540/52/20030305/qtinstall.info.apple.com/kim/us/jag/QuickTimeInstallerjX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback. Payload idêntico ao do CD de iPod; não é nova versão.
+- id: 10.2-drv-bluetooth-software-1.2.1
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: Bluetooth Software 1.2.1 (Jaguar)
+  arquivo_esperado: Bluetooth1.2.1.dmg
+  arquivo_local: null
+  sha256: 3628067acb396ce91796ddf695e788707893a7855cf7824f8b46b64d1ed06b3b
+  tamanho_bytes: 3764998
+  build_ou_versao: 1.2.1
+  pre_requisitos:
+  - Mac OS X 10.2.5 a 10.2.8, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0597.20030603.sJ4WT/2Z/Bluetooth1.2.1.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple direta. DMG idêntica à de Bluetooth.zip do espelho iiNet. SHA-1 04e59c8e63c92b812c3983a5a7e15216ca3d8c1b. Não é atualização de firmware.
+- id: 10.2-drv-emagic-audiowerk-1.0.1
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: Emagic Audiowerk Driver 1.0.1
+  arquivo_esperado: audiowerk.dmg.sit
+  arquivo_local: null
+  sha256: 889bfdbac3e35b30fef76b4843c15ad57c1bee78460cbe12deb27f90fbbdbf5b
+  tamanho_bytes: 491957
+  build_ou_versao: 1.0.1
+  pre_requisitos:
+  - Mac OS X 10.2 ou posterior
+  - Audiowerk2 ou Audiowerk8 PCI
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/emagic/audiowerk.dmg.sit
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho do FTP Apple; mpkg 1.0.1, kext 1.0.1b1 Mach-O PPC32.
+- id: 10.2-drv-emagic-usb-midi-1.5
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: Emagic USB MIDI Driver 1.5
+  arquivo_esperado: mididrvmacosx.sit
+  arquivo_local: null
+  sha256: bf448a9032816b7c338b48b3906d16e0c6ec899031824aa7d7161e5f69fd1dde
+  tamanho_bytes: 327265
+  build_ou_versao: '1.5'
+  pre_requisitos:
+  - Mac OS X 10.2 ou posterior
+  - Interfaces compatíveis, como AMT8 ou Unitor8
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/emagic/mididrvmacosx.sit
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho do FTP Apple; pacote e plug-in dão versão 1.5; PPC32.
+- id: 10.2-sys-afp-client-1.0
+  os_version: 10.2 Jaguar
+  categoria: Sistema
+  nome_oficial: AFP Client Update 1.0
+  arquivo_esperado: AFPUpdate.dmg
+  arquivo_local: null
+  sha256: 695974173b907892a3e79b14ed1c810f6468448c1bc77ee91b293e0c2721137d
+  tamanho_bytes: 428105
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.2.6 a 10.2.8 Client
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-1056.20040209.AfAwf/AFPUpdate.dmg
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple, binário idêntico ao preservado pelo iiNet. VolumeCheck rejeita Server. Requer reiniciar.
+- id: 10.2-drv-wireless-keyboard-mouse-1.2-cd
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: Apple Wireless Keyboard and Mouse Software 1.2 (CD 2Z691-5042-A)
+  arquivo_esperado: keyboard mouse.iso
+  arquivo_local: null
+  sha256: 64d35d5664b5998ae48f83e088a2a502c126fcb42602d3b1a0b5801f2e0f46b4
+  tamanho_bytes: 104855552
+  build_ou_versao: CD 1.2 (2004)
+  pre_requisitos:
+  - Bluetooth Software 1.3.3 exige Jaguar 10.2.8
+  - 'Firmware 1.1: 10.2.8 ou 10.3.3 ou posterior, e Bluetooth Software 1.3.3'
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://archive.org/download/wireless-keyboard-and-mouse-software-version-1.2/keyboard%20mouse.iso
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Mídia Apple preservada. Inclui Bluetooth Software 1.3.3 e Firmware Update 1.1, executáveis PPC32. O 1.2 é do rótulo da mídia, não dos pacotes.
+- id: 10.2-app-emagic-unitor8-control-3.1
+  os_version: 10.2 Jaguar
+  categoria: Aplicativo
+  nome_oficial: Emagic Unitor8 Control 3.1.0
+  arquivo_esperado: Unitor8_Control.dmg.gz
+  arquivo_local: null
+  sha256: 84d4060259779c74c2233f065dce9cdeba84563dc70c36c504d54c090cc5963a
+  tamanho_bytes: 1474803
+  build_ou_versao: 3.1.0
+  pre_requisitos:
+  - Mac OS X 10.2 ou posterior
+  - Unitor8 ou AMT8; não MT4
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/emagic/Unitor8_Control.dmg.gz
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho Your.Org de ftp.apple.com/emagic, não Apple ao vivo. DMG interno 1488149 B SHA-256 c25a5f67009846ab463e44c0380954687a2632c0b5ece7c218db0b7842454fef, PPC.
+- id: 10.2-drv-emagic-a26-a62m-2.2
+  os_version: 10.2 Jaguar
+  categoria: Driver
+  nome_oficial: Emagic A26/A62m Driver 2.2
+  arquivo_esperado: A26_A62m.dmg
+  arquivo_local: null
+  sha256: f7752036281c28d71b43563c2f31602f025fe989feb2a4c09deff38c3aee900a
+  tamanho_bytes: 731549
+  build_ou_versao: 2.2 (IFMinorVersion 25)
+  pre_requisitos:
+  - Mac OS X 10.2.3 ou posterior
+  - Interface Emagic A26 ou A62m
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ftpmirror.your.org/pub/misc/apple/ftp.apple.com/emagic/A26_A62m.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho Your.Org de ftp.apple.com/emagic, não Apple ao vivo. Preferência e carregador PowerPC. Variante anterior IFMinorVersion 23 mantém 2.2.

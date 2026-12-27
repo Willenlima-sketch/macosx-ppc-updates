@@ -992,3 +992,480 @@
   status_link: PENDENTE_BUSCA
   status_auditoria: CONFIRMADO_DOC
   notas: 'Baixado por inteiro do servidor da Apple e aberto em 25/12/2026. O Leia-me do pacote pede o Mac OS X 10.1.5 ou posterior. É o mesmo arquivo da cópia que o catálogo usava, dentro da embalagem MacBinary (.bin).'
+- id: 10.1-app-ipod-mini-1.0-preservacao
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iPod mini Software 1.0
+  arquivo_esperado: iPodmini.zip
+  arquivo_local: null
+  sha256: 5e31ed0054a02e7dc74430d6b82699099dd3124cfb576342bb9bcd2a224be377
+  tamanho_bytes: 36798575
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.1.5 ou posterior
+  - iPod mini original, FireWire integrado, iTunes 4 ou posterior
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ia800400.us.archive.org/view_archive.php?archive=/2/items/ftp.iinet.net.au_2018-11/ftp.iinet.net.au.zip&file=ftp.iinet.net.au%2Fpub%2Fapple%2FiPodmini.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho iiNet preservado. iPodmini/iPodminiWeb10.dmg 36891963 B SHA-256 520c8a7ee8f28c420811e19cace64179d4584cab59d861845229e59418620233; UpdaterLibrary PPC 32.
+- id: 10.1-app-ipod-classic-early-preservacao
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: iPod Software 1.2.6, 1.3, 2.0.1 e 2.1 (coleção histórica)
+  arquivo_esperado: iPod.zip
+  arquivo_local: null
+  sha256: 3cd4ef9d845e9f3134d4fd3ea40c87fcf15b474cb1d12d9e463086265bd432bd
+  tamanho_bytes: 259183337
+  build_ou_versao: 1.2.6 / 1.3 / 2.0.1 / 2.1
+  pre_requisitos:
+  - Mac OS X 10.1.2 ou posterior para 1.2.6/1.3
+  - Mac OS X 10.1.5 ou posterior e FireWire para 2.0.1/2.1
+  - iPod compatível conforme a geração
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://ia800400.us.archive.org/view_archive.php?archive=/2/items/ftp.iinet.net.au_2018-11/ftp.iinet.net.au.zip&file=ftp.iinet.net.au%2Fpub%2Fapple%2FiPod.zip
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho iiNet preservado, um ZIP. Inspecionados quatro UpdaterLibrary PowerPC. 1.3 para scroll/touch wheel sem dock; 2.0.1/2.1 para modelos com dock. Excluir outras plataformas e vídeos.
+- id: 10.1-app-font-tools-1.0
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: Apple Font Tools Release 1.0.0
+  arquivo_esperado: FontToolsv1.0.dmg
+  arquivo_local: null
+  sha256: b036d144bd7962601ee687611b4f63f3cfdf7b749d3d488d2c914353f1e5cca0
+  tamanho_bytes: 5064568
+  build_ou_versao: 1.0.0
+  pre_requisitos:
+  - Mac OS X 10.1 ou posterior
+  - 128 MB de RAM
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20021125084800id_/http://developer.apple.com/fonts/FontToolsv1.0.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Original Apple preservado; HFS+, FontTools.pkg, ftxanalyzer PPC.
+- id: 10.1-app-idisk-utility-1.0.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: Apple iDisk Utility 1.0.1
+  arquivo_esperado: iDisk_Utility.dmg
+  arquivo_local: null
+  sha256: 0368d25763f7836728f0ba4f493024793198692ef1d57f0447393c914db81651
+  tamanho_bytes: 323837
+  build_ou_versao: 1.0.1 GM (app)
+  pre_requisitos:
+  - Mac OS X 10.1.2 ou posterior
+  - PowerPC G3 400 MHz, 128 MB de RAM
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030608161051id_/http://www.mac.com/1/iDisk_Utility.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Original Apple preservado, duas capturas idênticas; PowerPC. App 1.0.1 GM; empacotador 1.1.0 (2A4).
+- id: 10.1-drv-airport-3.0
+  os_version: 10.1 Puma
+  categoria: Driver
+  nome_oficial: AirPort Software 3.0 para Puma
+  arquivo_esperado: AirPort3.0_10.1.5.dmg.bin
+  arquivo_local: null
+  sha256: 3b8de88eca60f76dc40661a248fbe8311c606f8332d9da42f6532d7a4c57ee3e
+  tamanho_bytes: 5243008
+  build_ou_versao: '3.0'
+  pre_requisitos:
+  - Mac OS X 10.1.5
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20070106153458id_/http://ftp.iinet.net.au:80/pub/apple/Airport/AirPort3.0_10.1.5.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Espelho iiNet preservado, não servidor Apple. Hash do MacBinary externo. DMG interno 5242836 bytes, SHA-256 a00264d10c6153c1f76336f2541a25711d2e8ed7678ba950bd5126015349270f. Executáveis PPC.
+- id: 10.1-app-idisk-utility-1.0
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: Apple iDisk Utility 1.0
+  arquivo_esperado: iDisk_Utility.dmg
+  arquivo_local: null
+  sha256: 801e8babcdeb2d0f929ad44590ddc552ee15d57102ed8a8a5b9aa9231cd35cc9
+  tamanho_bytes: 297794
+  build_ou_versao: 1.0 (1G7)
+  pre_requisitos:
+  - Mac OS X 10.1 ou posterior
+  - Conta .Mac para recursos vinculados ao iDisk
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20020730021926id_/http://www.mac.com:80/1/iDisk_Utility.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Captura da distribuição original Apple. Digest CDX coincide com SHA-1; HFS, versão do pacote e executável PowerPC conferidos. Serviço original descontinuado.
+- id: 10.1-drv-disc-recording-1.3.5
+  os_version: 10.1 Puma
+  categoria: Driver
+  nome_oficial: Disc Recording Update 1.3.5
+  arquivo_esperado: DiscRecording1.3.5.dmg.bin
+  arquivo_local: null
+  sha256: e7bbaef4e570af835b7607504a7520bc01a574774ae744b9ce175b88b8b6f4e0
+  tamanho_bytes: 576384
+  build_ou_versao: 1.3.5
+  pre_requisitos:
+  - Mac OS X 10.1.5 (exatamente)
+  - Gravador de CD-R LaCie, EZquest ou Iomega compatível
+  - iTunes conforme os requisitos da Apple
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0122.20020806.sk86g/2z/DiscRecording1.3.5.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Driver de gravação, não atualização do iTunes. MacBinary com DMG de 576.222 bytes. O pacote rejeita versões diferentes de 10.1.5.'
+- id: 10.1-app-repair-privileges-1.1
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: Repair Privileges Utility 1.1
+  arquivo_esperado: RepairPrivileges1.1.dmg.bin
+  arquivo_local: null
+  sha256: ffe131d27e2505a119627df03eb2649a51e5884a5a3d95e5ef2a315d00e927d2
+  tamanho_bytes: 73344
+  build_ou_versao: '1.1'
+  pre_requisitos:
+  - Mac OS X 10.1.5 Client
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/061-0073.20020717/RepairPrivileges1.1.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: 'Aplicativo avulso em DMG dentro de MacBinary. SHA-256 do DMG interno: 2914c85bbe05db86f012ac20581a31b351b5b7ea3c1e11e9623db3799f3f6386.'
+- id: 10.1-sis-applescript-1.8.3
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: AppleScript 1.8.3
+  arquivo_esperado: AppleScriptUpdate1.8.3.dmg.bin
+  arquivo_local: null
+  sha256: 9673894c4e8df791284216a41378d99e8c5ef6793ef8c0277a7321bae46d6a60
+  tamanho_bytes: 2386944
+  build_ou_versao: 1.8.3
+  pre_requisitos:
+  - Mac OS X 10.1 a 10.1.5; Installation.framework superior a 1.1.1.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0375.20020624/2z/AppleScriptUpdate1.8.3.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120129; MacBinary II, DMG interno 2386737 B SHA-256 057fd694b74e77120149ea8068e937668a3eed336b2610ed2460bb8082e9f21b. Distinto do pacote Mac OS 9.
+- id: 10.1-app-script-menu-1.0.0d8
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: Script Menu for Mac OS X 10.1
+  arquivo_esperado: ScriptMenu.sit
+  arquivo_local: null
+  sha256: 69e0d1ef4596f2a87e327765a70c4ec0b5ec123a5241242d03f08ea45dba05ce
+  tamanho_bytes: 284928
+  build_ou_versao: 1.0.0d8
+  pre_requisitos:
+  - Mac OS X 10.1, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20011127015206id_/http://a784.g.akamai.net/7/784/51/8ffd31b32bd0d8/www.apple.com/applescript/macosx/script_menu/ScriptMenu.sit
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback; formato MacBinary II com StuffIt 5. CFBundleVersion 1.0.0d8; não é versão final 1.0.
+- id: 10.1-rt-quicktime-6.3
+  os_version: 10.1 Puma
+  categoria: Runtime
+  nome_oficial: QuickTime 6.3 (Puma)
+  arquivo_esperado: QuickTimeInstallerX.dmg.bin
+  arquivo_local: null
+  sha256: 3704e467d61dd0a8651f2b30b3d38dc6eb2f79a14f04400d641d49bc3ace1d73
+  tamanho_bytes: 18242176
+  build_ou_versao: 6.3 / 1G23
+  pre_requisitos:
+  - Mac OS X 10.1.5; G3 400 MHz e 128 MB de RAM.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030604072959id_/http://a1540.g.akamai.net:80/7/1540/52/20030530/qtinstall.info.apple.com/bonnie/us/osx/QuickTimeInstallerX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback. DMG interno SHA-256 0b4f8c9b3d45b10263adbd0cf9613679dcafc47370d892de65bcb831424152ac. Não é Reinstaller.
+- id: 10.1-rt-quicktime-3gpp-6.3
+  os_version: 10.1 Puma
+  categoria: Runtime
+  nome_oficial: QuickTime 6.3 3GPP (Puma)
+  arquivo_esperado: QT3GPPInstaller.dmg
+  arquivo_local: null
+  sha256: 00b1d6b9e877c658e994524cef63627beeff6718c28ecb6e761599cbbfde2d68
+  tamanho_bytes: 621075
+  build_ou_versao: 6.3 / 1G21
+  pre_requisitos:
+  - Mac OS X 10.1.5 com QuickTime 6.3.0 ou posterior.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030621110636id_/http://a1540.g.akamai.net:80/7/1540/52/20030530/qtinstall.info.apple.com/bonnie/us/osx/QT3GPPInstaller.dmg
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback. Não instala o Player.
+- id: 10.1-rt-quicktime-6.0
+  os_version: 10.1 Puma
+  categoria: Runtime
+  nome_oficial: QuickTime 6.0 final (Puma)
+  arquivo_esperado: QuickTimeInstallerX.dmg.bin
+  arquivo_local: null
+  sha256: 94e5f7ad507a295bcca9ddda8022ff76ebcd1d77ed13ee3ec9469c1632a3f84d
+  tamanho_bytes: 20153088
+  build_ou_versao: 6.0 / 1F43
+  pre_requisitos:
+  - Mac OS X 10.1.3 a 10.1.5, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20020809222443id_/http://qtinstall.info.apple.com:80/samantha/us/osx/QuickTimeInstallerX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback; VolumeCheck rejeita 10.2+.
+- id: 10.1-rt-quicktime-6.0.2
+  os_version: 10.1 Puma
+  categoria: Runtime
+  nome_oficial: QuickTime 6.0.2 (Puma)
+  arquivo_esperado: QuickTimeInstallerX.dmg.bin
+  arquivo_local: null
+  sha256: bd8d3f582802b440e98f1aa7f3668d7a8389cdce6af32acc2c2404ba51df64cf
+  tamanho_bytes: 17521024
+  build_ou_versao: 6.0.2 / 1B15
+  pre_requisitos:
+  - Mac OS X 10.1.3 a 10.1.5, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20021104061519id_/http://a1540.g.akamai.net:80/7/1540/52/20021017/qtinstall.info.apple.com/borris/us/osx/QuickTimeInstallerX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback; versão do Player/framework confirmada.
+- id: 10.1-rt-quicktime-6.1.1
+  os_version: 10.1 Puma
+  categoria: Runtime
+  nome_oficial: QuickTime 6.1.1 (Puma)
+  arquivo_esperado: QuickTimeInstallerX.dmg.bin
+  arquivo_local: null
+  sha256: 41fa4ba9e46f5efe63c3375c10f40fb6f0a76fcfe7ea0b80d5b7558bbae32535
+  tamanho_bytes: 17632128
+  build_ou_versao: 6.1.1 / 1E5
+  pre_requisitos:
+  - Mac OS X 10.1.5 exato, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030413190004id_/http://a1540.g.akamai.net:80/7/1540/52/20021205/qtinstall.info.apple.com/drakken/us/osx/QuickTimeInstallerX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback; distinto da edição Jaguar.
+- id: 10.1-rt-quicktime-6.2
+  os_version: 10.1 Puma
+  categoria: Runtime
+  nome_oficial: QuickTime 6.2 (Puma, avulso)
+  arquivo_esperado: QuickTimeInstallerX.dmg.bin
+  arquivo_local: null
+  sha256: 33c7896dda457343d7da086e70e3514eb005a13a2bcb0777de6d5250c213edb2
+  tamanho_bytes: 17821696
+  build_ou_versao: 6.2 / 1F13
+  pre_requisitos:
+  - Mac OS X 10.1.5 exato, PowerPC.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20030522031606id_/http://a1540.g.akamai.net:80/7/1540/52/20021205/qtinstall.info.apple.com/kim/us/osx/QuickTimeInstallerX.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: CDN Apple preservado pelo Wayback; mesma versão do CD de iPod, não comparada byte a byte com ele.
+- id: 10.1-sis-installer-update-1.0
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: Installer Update 1.0
+  arquivo_esperado: InstallerUpdate1.0.dmg.bin
+  arquivo_local: null
+  sha256: 6ae93bc0f334cb5109205f73101fb2834e4035652d40a90a71607e0444ca8e01
+  tamanho_bytes: 306048
+  build_ou_versao: '1.0'
+  pre_requisitos:
+  - Mac OS X 10.1 Puma; pré-requisito histórico para atualizadores específicos.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/062-8976.20011107/2z/InstallerUpdate1.0.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Link da Apple KB120072; SHA-1 601d92bab680c255aac0a6f6043e20825efae6a8 coincide com o espelho documentado; DMG interno 305808 B, SHA-256 71a959eaddf9d9ecf9b6776862b4d616700a266cc34a15cf79a7dd1dd0b77022.
+- id: 10.1-lang-brazilianportuguese
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: 'Mac OS X 10.1.5: suporte a Português brasileiro'
+  arquivo_esperado: BrazilianPortugueseSU.dmg.bin
+  arquivo_local: null
+  sha256: 2513d5aac84384ec06a35d7e3cfe4aaec382546567286796372f6a13468aa6da
+  tamanho_bytes: 5178240
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.5; suporte a este idioma ainda não instalado.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0117.20020604/BrazilianPortugueseSU.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120063. Alternativas agregadas documentadas à parte.
+- id: 10.1-lang-danish
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: 'Mac OS X 10.1.5: suporte a Dinamarquês'
+  arquivo_esperado: DanishSU.dmg.bin
+  arquivo_local: null
+  sha256: 1e1029e31bfc66f57afe06948c41d0a4f44c8ccfba9860a888ef767818dd1033
+  tamanho_bytes: 5311616
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.5; suporte a este idioma ainda não instalado.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0119.20020604/DanishSU.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120063. Alternativas agregadas documentadas à parte.
+- id: 10.1-lang-finnish
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: 'Mac OS X 10.1.5: suporte a Finlandês'
+  arquivo_esperado: FinnishSU.dmg.bin
+  arquivo_local: null
+  sha256: c73245cbe70d27d4ba089eecc861980fdf6e20e1807aed1b5d2431fe199b8d8f
+  tamanho_bytes: 4967808
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.5; suporte a este idioma ainda não instalado.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0121.20020604/FinnishSU.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120063. Alternativas agregadas documentadas à parte.
+- id: 10.1-lang-korean
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: 'Mac OS X 10.1.5: suporte a Coreano'
+  arquivo_esperado: KoreanSU.dmg.bin
+  arquivo_local: null
+  sha256: ab1e999908c063c4f2b99b71533935890ef0f5d92d725d2c9a4d29f46365a110
+  tamanho_bytes: 40650240
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.5; suporte a este idioma ainda não instalado.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0123.20020604/KoreanSU.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120063. Alternativas agregadas documentadas à parte.
+- id: 10.1-lang-norwegian
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: 'Mac OS X 10.1.5: suporte a Norueguês'
+  arquivo_esperado: NorwegianSU.dmg.bin
+  arquivo_local: null
+  sha256: 3049e0472f889cb22576e034562d4ba1028a55a62311899cc8b162dd7f6011dc
+  tamanho_bytes: 4897664
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.5; suporte a este idioma ainda não instalado.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0125.20020604/NorwegianSU.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120063. Alternativas agregadas documentadas à parte.
+- id: 10.1-lang-simplifiedchinese
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: 'Mac OS X 10.1.5: suporte a Chinês simplificado'
+  arquivo_esperado: SimplifiedChineseSU.dmg.bin
+  arquivo_local: null
+  sha256: 796a77a9631613cfe83749a305cf49dc27038bd02d519a83cf0fce40f5e84118
+  tamanho_bytes: 37574528
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.5; suporte a este idioma ainda não instalado.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0127.20020604/SimplifiedChineseSU.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120063. Alternativas agregadas documentadas à parte.
+- id: 10.1-lang-swedish
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: 'Mac OS X 10.1.5: suporte a Sueco'
+  arquivo_esperado: SwedishSU.dmg.bin
+  arquivo_local: null
+  sha256: 716377c09efbcd01633aa9e978bc7cef51b07cf61770e99e4e7a7e6027988d07
+  tamanho_bytes: 4930176
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.5; suporte a este idioma ainda não instalado.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0129.20020604/SwedishSU.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120063. Alternativas agregadas documentadas à parte.
+- id: 10.1-lang-traditionalchinese
+  os_version: 10.1 Puma
+  categoria: Sistema
+  nome_oficial: 'Mac OS X 10.1.5: suporte a Chinês tradicional'
+  arquivo_esperado: TraditionalChineseSU.dmg.bin
+  arquivo_local: null
+  sha256: 081de049908a9fb759ea053b7f09de1d9cd4c1a337dbd4e5217cdfa4f8b4e31d
+  tamanho_bytes: 39086080
+  build_ou_versao: 10.1.5
+  pre_requisitos:
+  - Mac OS X 10.1.5; suporte a este idioma ainda não instalado.
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://download.info.apple.com/Mac_OS_X/082-0131.20020604/TraditionalChineseSU.dmg.bin
+  status_link: OK_200
+  status_auditoria: CONFIRMADO_DOC
+  notas: Apple KB120063. Alternativas agregadas documentadas à parte.
+- id: 10.1-app-qt-broadcaster-1.0
+  os_version: 10.1 Puma
+  categoria: Aplicativo
+  nome_oficial: QuickTime Broadcaster 1.0 GM
+  arquivo_esperado: QuickTimeBroadcaster.dmg.bin
+  arquivo_local: null
+  sha256: 0094de60e7715af8bdca271f4b03286e6fb90c3acfb7bea17b7843fe814e79c8
+  tamanho_bytes: 992000
+  build_ou_versao: 1.0 GM (6)
+  pre_requisitos:
+  - Mac OS X 10.1.3 ou posterior
+  - QuickTime 6 ou posterior, G3 ou posterior, 128 MB
+  substituido_por: null
+  decisao: CONDICIONAL
+  ordem_rota_limpa: null
+  fonte_url: https://web.archive.org/web/20021105111036id_/http://a1540.g.akamai.net:80/7/1540/52/20020713/qtinstall.info.apple.com/samantha/us/osx/QuickTimeBroadcaster.dmg.bin
+  status_link: ARQUIVO_PRESERVACAO
+  status_auditoria: CONFIRMADO_DOC
+  notas: Original Apple preservado no Wayback; SHA-1 confere CDX. DMG interno 991772 B SHA-256 335d002a948327fa4b6ca63468b9daf042de4aaa8eb4f04e6beac3c0049c0e0d, QuickTimeBroadcaster.pkg e app PPC.

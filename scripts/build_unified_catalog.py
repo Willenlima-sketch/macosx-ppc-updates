@@ -111,6 +111,8 @@ RE_SHA1_NOTAS = re.compile(r"SHA-1[^0-9a-fA-F]{0,3}([0-9a-fA-F]{40})")
 
 # Escopo: pacotes que nunca podem entrar como download.
 INTEL_FALSOS_UNIVERSAL = {
+    "secupd2012-003.pkg",
+    "flashbackremovalupdate.pkg",
     "secupd2009-005intel.tar",
     "voiceovermacintel.tar",
     "macbookappsupportupdate.tar",
@@ -638,6 +640,7 @@ def montar_yaml(itens_yaml: list[dict], swcdn_por_url: dict) -> list[dict]:
             "ordem_rota_limpa": p.get("ordem_rota_limpa"),
             "pre_requisitos": list(p.get("pre_requisitos") or []),
             "substituido_por": p.get("substituido_por"),
+            "relacionado_a": p.get("relacionado_a"),
             "fonte_url": url,
             "status_link": p.get("status_link"),
             "tamanho_bytes": p.get("tamanho_bytes"),
