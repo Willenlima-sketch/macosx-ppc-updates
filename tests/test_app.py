@@ -200,6 +200,26 @@ class TestCatalogo(unittest.TestCase):
                 self.assertTrue(it["descricao"], it["id"])
                 self.assertNotIn("fora da rota limpa", it["descricao"], it["id"])
 
+    def test_sha1_das_listas_do_assistente_no_catalogo(self):
+        # O SHA-1 que as listas do Assistente têm (tirado dos pacotes de verdade) vai para o
+        # catálogo, e o app confere o download com ele.
+        import shlex
+        itens = {i["id"]: i for i in itens_do_catalogo()}
+        vistos = 0
+        for lista in (RAIZ / "mac_antigo" / "AssistenteUpdates").glob("LISTA_10.*.sh"):
+            for linha in lista.read_text(encoding="utf-8").splitlines():
+                if not linha.startswith("  passo "):
+                    continue
+                c = shlex.split(linha)
+                it = itens.get(c[3])
+                if c[8] and it and str(it.get("tamanho_bytes")) == c[7]:
+                    self.assertEqual(it.get("sha1"), c[8].lower(), c[3])
+                    vistos += 1
+        self.assertGreater(vistos, 200)
+        baixaveis = [i for i in itens.values() if i.get("url_download") and not i.get("repetido_de")]
+        com_hash = [i for i in baixaveis if i.get("sha1") or i.get("sha256")]
+        self.assertGreater(len(com_hash) / len(baixaveis), 0.85)
+
     def test_destino_nunca_sai_da_pasta(self):
         with self.assertRaises(ValueError):
             app.destino_do_item(Path("pasta"), {"caminho_relativo": "../fora.dmg"})
