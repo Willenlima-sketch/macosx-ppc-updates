@@ -8037,7 +8037,7 @@
       ],
       "status_auditoria": "CONFIRMADO_DOC",
       "notas": "O arquivo que existe (sdfox7, \"Safari 1.0 (latest for 10.2 Jaguar).dmg\") é o Safari 1.0 build 85, de junho de 2003 (mínimo 10.2 segundo a Apple; 10.2.8 é a referência da rota): o Info.plist de dentro do pacote diz 1.0 / 85. O Combo 10.2.8 já traz um Safari, mas não todos os arquivos deste, por isso ele continua opcional; o Assistente não o instala por cima de um Safari mais novo. O Safari 1.0.3 (o último do Jaguar, ago/2004) tem uma entrada separada. O id antigo foi preservado para manter os caminhos.",
-      "descricao": "O navegador Safari 1.0, de junho de 2003. O Safari 1.0.3, o último do Jaguar, ainda não tem link."
+      "descricao": "O navegador Safari 1.0, de junho de 2003. O Safari 1.0.3, o último do Jaguar, está no Safari 1.0.3 Update, uma cópia preservada pelo Archive.org."
     },
     {
       "id": "10.2-rt-java-1.4.1-u1",
