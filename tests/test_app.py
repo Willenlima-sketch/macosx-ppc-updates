@@ -200,6 +200,19 @@ class TestCatalogo(unittest.TestCase):
                 self.assertTrue(it["descricao"], it["id"])
                 self.assertNotIn("fora da rota limpa", it["descricao"], it["id"])
 
+    def test_pasta_padrao_fora_do_projeto(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, casa = Path(tmp) / "projeto", Path(tmp) / "casa"
+            (repo / "raw_downloads").mkdir(parents=True)
+            with mock.patch.object(app, "REPO_DIR", repo), \
+                    mock.patch.object(app.Path, "home", return_value=casa):
+                self.assertEqual(app.destino_padrao(), casa / "Downloads" / "Mac_OS_X_PPC_Updates")
+                antigo = repo / "raw_downloads" / "organizado"
+                antigo.mkdir()
+                self.assertEqual(app.destino_padrao(), casa / "Downloads" / "Mac_OS_X_PPC_Updates")
+                (antigo / "01_10.0_Cheetah").mkdir()  # quem já baixou lá continua lá
+                self.assertEqual(app.destino_padrao(), antigo)
+
     def test_destino_nunca_sai_da_pasta(self):
         with self.assertRaises(ValueError):
             app.destino_do_item(Path("pasta"), {"caminho_relativo": "../fora.dmg"})
