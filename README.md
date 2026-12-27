@@ -16,15 +16,15 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
    - Se aparecer `env: bash\r: No such file or directory`: a cópia veio de um Windows com o fim de linha errado. Baixe o ZIP do GitHub de novo ou, no Terminal, na pasta do projeto, rode `perl -pi -e 's/\r$//' Baixar_Updates_MacOSX.command`.
 4. **Na janela do app:**
    1. Confira a **pasta de destino** (padrão: `~/Downloads/Mac_OS_X_PPC_Updates`) ou clique em **Escolher pasta…**.
-   2. Clique num **perfil** de seleção rápida ou marque as versões e categorias que quiser:
+   2. Clique num **perfil** de seleção rápida ou marque as versões e categorias que quiser (os tamanhos são em GB de 1.000.000.000 bytes, como no Finder):
 
       | Perfil | O que baixa | Arquivos (Apple + mirrors) | Tamanho |
       | :--- | :--- | ---: | ---: |
-      | Só o Essencial | Combos finais e Security Updates obrigatórios | 30 (30 + 0) | 1,71 GB |
-      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos: essenciais e opcionais | 118 (102 + 16) | 6,03 GB |
-      | Tudo Disponível | Todo o acervo com download direto, inclusive o que não precisa ser instalado | 649 (607 + 42) | 30,66 GB |
+      | Só o Essencial | Combos finais e Security Updates obrigatórios | 30 (30 + 0) | 1,84 GB |
+      | Sistema + Segurança + Apps Principais | Sistema, segurança, Java e aplicativos: essenciais e opcionais | 160 (143 + 17) | 6,91 GB |
+      | Tudo Disponível | Todo o acervo com download direto, inclusive o que não precisa ser instalado | 745 (700 + 45) | 37,07 GB |
 
-      A caixa **Incluir cópias conferidas (Archive.org / sdfox7) do que a Apple tirou do ar** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (607 arquivos, 27,74 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem. **Pare o mouse em cima de um item** para ver o que ele é e se você precisa dele (textos em `catalog/descricoes.yaml`).
+      A caixa **Incluir cópias conferidas (Archive.org / sdfox7) do que a Apple tirou do ar** vem marcada. Desmarcada, o app usa só os links oficiais da Apple (700 arquivos, 33,93 GB). A coluna **Fonte** da lista mostra de onde cada arquivo vem. **Pare o mouse em cima de um item** para ver o que ele é e se você precisa dele (textos em `catalog/descricoes.yaml`).
 
       A lista não mostra o que não tem arquivo e não faz falta (por exemplo, o Java que já vem no sistema) nem o que é repetido. Esses registros continuam na planilha e no catálogo.
 
@@ -32,7 +32,7 @@ O aplicativo `app/baixador_macosx_ppc.py` baixa os instaladores listados em `out
 
    3. Confira o **resumo** (arquivos disponíveis, tamanho total e quantos itens ainda estão sem link de download) e clique em **Iniciar Download**.
    4. **Pausar** e **Cancelar** guardam o arquivo pela metade (`.part`); ao clicar de novo em **Iniciar Download** ele continua de onde parou. Arquivos que já estão na pasta com o tamanho certo são pulados.
-5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece a soma do arquivo (SHA-1 ou SHA-256, em 367 dos 649 downloads), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
+5. **Ao terminar**, a pasta de destino terá `RELATORIO_DOWNLOADS.csv` (situação, fonte e hashes de cada arquivo) e `CHECKSUMS.sha256`. Quando o catálogo conhece a soma do arquivo (SHA-1 ou SHA-256, em 466 dos 745 downloads), o app o confere depois de baixar; se não bater, o arquivo é separado com a extensão `.hash_divergente` e marcado como falha. Para conferir a integridade depois: `cd ~/Downloads/Mac_OS_X_PPC_Updates && shasum -a 256 -c CHECKSUMS.sha256`.
 
 ### Ver o que instalar (e o que pular)
 
@@ -93,8 +93,8 @@ Quem preferir uma janela em vez do Terminal pode usar o **Assistente de Updates*
 | :--- | ---: | ---: | ---: |
 | 10.2 Jaguar | 32 | 11 (151 MB) | 17 (249 MB) |
 | 10.3 Panther | 69 | 14 (396 MB) | 32 (525 MB) |
-| 10.4 Tiger | 130 | 16 (772 MB) | 88 (3,9 GB) |
-| 10.5 Leopard | 51 | 8 (1,4 GB) | 37 (2,5 GB) |
+| 10.4 Tiger | 130 | 9 (755 MB) | 95 (3,9 GB) |
+| 10.5 Leopard | 49 | 6 (1,4 GB) | 37 (2,5 GB) |
 
 As listas (`mac_antigo/AssistenteUpdates/LISTA_10.x.sh`) são geradas por `scripts/gerar_lista_pronta.py` a partir dos pacotes de verdade. No 10.0 e no 10.1 não há instalação automática (o comando `installer` só chegou no 10.2): use o `INSTALAR_….command` no Terminal, que abre cada pacote na ordem.
 
@@ -142,7 +142,7 @@ Cada pacote vai para a pasta da **primeira versão** do Mac OS X compatível (a 
 
 ```bash
 python3 app/baixador_macosx_ppc.py --dry-run                    # valida tudo sem abrir janela e sem baixar
-python3 app/baixador_macosx_ppc.py --dry-run --perfil rota --detalhado
+python3 app/baixador_macosx_ppc.py --dry-run --perfil rota --detalhado   # perfis: rota = Só o Essencial, principal = Sistema + Segurança + Apps, tudo = Tudo Disponível
 python3 app/baixador_macosx_ppc.py --dry-run --versoes tiger,leopard --categorias sistema,seguranca
 python3 app/baixador_macosx_ppc.py --dry-run --sem-mirrors      # só links oficiais da Apple
 python3 app/baixador_macosx_ppc.py --compartilhar               # serve a pasta baixada na rede local, sem janela (--porta N, --destino PASTA)
@@ -158,41 +158,43 @@ Gerado por `scripts/build_unified_catalog.py` a partir das fontes, sem alterá-l
 
 Cada registro informa `tipo_fonte`: `apple_oficial` ou `mirror_verificado`. O link usado para baixar fica em `url_download`. O campo `fonte_url` vem exatamente como estava na fonte, com uma exceção. Quando o YAML não tinha link oficial e um link da Apple foi encontrado e verificado, `fonte_url` passa a ser esse link, e o valor antigo do YAML fica guardado em `fonte_url_original` e `status_link_original`.
 
-`catalog/links_oficiais_verificados.json` é gerado por `scripts/verify_apple_links.py`. Ele contém 90 URLs originais da Apple (principalmente Security Updates de 10.1 a 10.3 da [The Apple Wiki](https://theapplewiki.com/wiki/Mac_Security_Updates), `ARDClient124Update.dmg` do 10.2 e 10 firmwares de Macs PowerPC: 3 do Power Mac G5 e 7 que rodam no Mac OS 9 antes de instalar o Mac OS X) para itens que os YAMLs davam como sem link. Cada URL foi conferida ao vivo: HTTP 200, conteúdo binário, servidor final da Apple e tamanho. Os 343 links OK_200 dos YAMLs nunca são alterados.
+`catalog/links_oficiais_verificados.json` é gerado por `scripts/verify_apple_links.py`. Ele contém 90 URLs originais da Apple (principalmente Security Updates de 10.1 a 10.3 da [The Apple Wiki](https://theapplewiki.com/wiki/Mac_Security_Updates), `ARDClient124Update.dmg` do 10.2 e 10 firmwares de Macs PowerPC: 3 do Power Mac G5 e 7 que rodam no Mac OS 9 antes de instalar o Mac OS X) para itens que os YAMLs davam como sem link. Cada URL foi conferida ao vivo: HTTP 200, conteúdo binário, servidor final da Apple e tamanho. Os 436 links OK_200 dos YAMLs nunca são alterados.
 
 `catalog/mirrors_verificados.json` é gerado por `scripts/verify_mirrors.py`, que só aceita o mirror se:
 - responder HTTP 200 sem devolver HTML;
 - tiver o mesmo tamanho dos metadados do Archive.org, do tamanho informado e do catálogo;
 - tiver o mesmo SHA-1 documentado nos YAMLs ou em referência verificada, quando houver.
 
-Nenhum arquivo é baixado por inteiro nessa verificação. Na rodada de 25/12/2026 foram 52 mirrors aprovados e 21 recusados; dos aprovados, o catálogo usa 42. Os outros foram dispensados porque os itens passaram a ter link oficial da Apple (`OK_200`).
+Nenhum arquivo é baixado por inteiro nessa verificação. O arquivo tem 54 mirrors aprovados, e o catálogo usa 45. Os outros foram dispensados porque os itens passaram a ter link oficial da Apple (`OK_200`).
 
 | Origem | Registros | Download Apple oficial | Download por mirror |
 | :--- | ---: | ---: | ---: |
-| `yaml_core` (catálogos YAML) | 506 | 430 (343 dos YAMLs + 87 links oficiais extras) | 41 |
+| `yaml_core` (catálogos YAML) | 655 | 523 (436 dos YAMLs + 87 links oficiais extras) | 44 |
 | `swcdn_verificado` (extras SWCDN, sem repetir os 35 já nos YAMLs, sem o iDVD 7.1.2, que exige o 10.6.7, e sem os 3 pacotes do 10.5.8 Server) | 189 | 189 | 0 |
 | `kb_10_0_10_3` (itens documentais faltantes) | 7 | 3 (links oficiais extras) | 1 |
-| **Total** | **702** | **622 (28,52 GB)** | **42 (2,92 GB)** |
+| **Total** | **851** | **715 (34,76 GB)** | **45 (3,14 GB)** |
 
-O app oferece 649 desses 664 downloads: os outros 15 são repetidos (os mesmos arquivos em outra embalagem, campo `repetido_de`).
+O app oferece 745 desses 760 downloads: os outros 15 são repetidos (os mesmos arquivos em outra embalagem, campo `repetido_de`).
 
 ---
 
 ## Estrutura do Projeto
 
 ```text
-E:\MAC\
-├── app\               # Aplicativo baixador com interface gráfica (baixador_macosx_ppc.py)
-├── docs\              # Guias de rota limpa em Markdown (10.0_Cheetah.md a 10.5_Leopard.md)
-├── catalog\           # YAML por versão (fonte da verdade) + mirrors_verificados.json
-├── scripts\           # Scripts Python: auditoria local, Excel e build_unified_catalog.py
-├── inventory\         # Relatórios JSON gerados pelo scanner local (hashes SHA-256 e metadados)
-├── output\            # Planilha Master, CSV SWCDN verificado e catalogo_unificado.json/.csv
+macosx-ppc-updates/
+├── app/               # Aplicativo baixador com interface gráfica (baixador_macosx_ppc.py) e a análise do que instalar
+├── catalog/           # YAML por versão (fonte da verdade), descrições, links oficiais e mirrors verificados
+├── docs/              # Guias de rota limpa em Markdown (10.0_Cheetah.md a 10.5_Leopard.md) e notas de pesquisa
+├── mac_antigo/        # Assistente de Updates (código para compilar no Mac antigo) e as listas prontas
+├── output/            # Planilha Master, CSV SWCDN verificado e catalogo_unificado.json/.csv
+├── scripts/           # Geração do catálogo e da planilha, verificação de links e auditoria local
+├── tests/             # Testes (python3 -m unittest discover -s tests)
 ├── Baixar_Updates_MacOSX.command  # Lançador de duplo-clique do baixador no macOS
 ├── Baixar_Updates_MacOSX.bat      # Lançador de duplo-clique do baixador no Windows
-├── raw_downloads\     # Acervo local de instaladores originais (ignorado pelo Git — somente leitura)
-└── work\              # Área temporária de extração durante auditorias (ignorado pelo Git)
+└── raw_downloads/     # Acervo local de instaladores originais (ignorado pelo Git — somente leitura)
 ```
+
+As pastas `inventory/` (relatórios do `scan_local.py`) e `work/` (extração temporária) aparecem quando os scripts de auditoria rodam; o Git as ignora.
 
 ---
 
@@ -208,13 +210,13 @@ E:\MAC\
    - Evitar builds retirados por regressão (`10.2.8` build `6R50` → usar `6R73`; `Security Update 2007-004` no Panther → usar `v1.1`).
    - No Tiger (`10.4.11`), a cadeia `Java for Mac OS X 10.4` é **incremental** (`Release 5 → 6 → 7 → 8 → 9`).
 5. **Nunca inventar links de download:** todo link deve ser validado (`OK_200`) ou permanecer como `PENDENTE_BUSCA` indicando fontes de preservação (Macintosh Garden, Macintosh Repository, Internet Archive e catálogos `.sucatalog` para 10.4+).
-6. **Somente leitura no acervo original:** nunca renomear, mover ou modificar os arquivos colocados em `raw_downloads\`.
+6. **Somente leitura no acervo original:** nunca renomear, mover ou modificar os arquivos colocados em `raw_downloads/`.
 
 ---
 
 ## Rótulos Fechados da Coluna `decisao`
 
-Todos os arquivos em `catalog\*.yaml` e na Planilha Master usam exclusivamente estes 6 rótulos:
+Todos os arquivos em `catalog/*.yaml` e na Planilha Master usam exclusivamente estes 6 rótulos:
 
 | Rótulo | Significado |
 | :--- | :--- |
@@ -229,15 +231,15 @@ Todos os arquivos em `catalog\*.yaml` e na Planilha Master usam exclusivamente e
 
 ## Como Contribuir
 
-1. **Revisar ou ajustar rotas limpas:** edite o guia correspondente em `docs\10.x_*.md` e reflita a alteração no catálogo estruturado em `catalog\10.x_*.yaml`.
+1. **Revisar ou ajustar rotas limpas:** edite o guia correspondente em `docs/10.x_*.md` e reflita a alteração no catálogo estruturado em `catalog/10.x_*.yaml`.
 2. **Adicionar links validados:** ao confirmar um link funcional (`HTTP 200`), preencha `fonte_url` e mude `status_link` para `OK_200` (ou `ARQUIVO_PRESERVACAO` para espelhos de preservação) no `.yaml` correspondente.
-3. **Auditar instaladores reais localmente:** copie os `.dmg`, `.pkg` ou `.iso` para `raw_downloads\` (pasta ignorada pelo Git) e execute os scripts em `scripts\` para extrair `SHA-256`, `Info.plist`, `InstallationCheck`, `VolumeCheck`, `ReadMe` e `Archive.bom`.
+3. **Auditar instaladores reais localmente:** copie os `.dmg`, `.pkg` ou `.iso` para `raw_downloads/` (pasta ignorada pelo Git) e execute os scripts em `scripts/` para extrair `SHA-256`, `Info.plist`, `InstallationCheck`, `VolumeCheck`, `ReadMe` e `Archive.bom`.
 
 ---
 
 ## Pontos em Aberto para Auditoria nos Pacotes Reais
 
-Quando os instaladores chegarem em `raw_downloads\`, validar diretamente nos metadados internos:
+Quando os instaladores chegarem em `raw_downloads/`, validar diretamente nos metadados internos:
 - **10.3 Panther:** se o `Java for Mac OS X 10.3 Update 5` precisa do `Java 1.4.2 Update 2` antes, e qual é o SHA-1 correto do `QuickTime 7.5` (o arquivo do mirror não bate com o do catálogo).
 - **10.2 Jaguar:** confirmação da sobreposição entre `Security Update 2003-12-05` e `Safari 1.0.3`.
 - **10.5 Leopard:** `Leopard Security Update 2012-003` e `Flashback Removal` são exclusivos de Intel, conforme os manifestos Apple; não fazem parte do catálogo PowerPC.
