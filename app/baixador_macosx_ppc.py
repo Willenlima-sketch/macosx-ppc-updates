@@ -28,6 +28,7 @@ import contextlib
 import csv
 import hashlib
 import html
+import http.client
 import ipaddress
 import json
 import os
@@ -550,6 +551,11 @@ def _uma_tentativa(url: str, destino: Path, esperado: int | None, controle: Cont
         if isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
             raise ErroDownload(MSG_CERTIFICADOS)
         raise ErroTemporario(f"erro de rede: {getattr(e, 'reason', e)}")
+    except (OSError, http.client.HTTPException) as e:
+        # O urllib não embrulha em URLError o que acontece enquanto espera a resposta:
+        # conexão resetada ou fechada, tempo esgotado, resposta malformada. Tudo isso é
+        # passageiro e merece nova tentativa, não falha definitiva.
+        raise ErroTemporario(f"erro de rede: {e or type(e).__name__}")
 
     with resp:
         final = resp.geturl()
@@ -582,8 +588,8 @@ def _uma_tentativa(url: str, destino: Path, esperado: int | None, controle: Cont
                 controle.checar()
                 try:
                     bloco = resp.read(TAM_BLOCO)
-                except (socket.timeout, OSError) as e:
-                    raise ErroTemporario(f"conexão interrompida: {e}")
+                except (OSError, http.client.HTTPException) as e:
+                    raise ErroTemporario(f"conexão interrompida: {e or type(e).__name__}")
                 if not bloco:
                     break
                 if primeiro and baixado == 0 and parece_html(bloco):
@@ -627,7 +633,9 @@ def baixar_arquivo(url: str, destino: Path, esperado: int | None, controle: Cont
             log(f"  arquivo na pasta com tamanho diferente ({tam} bytes); baixando de novo")
 
     falhas = 0
+    parte = _parte(destino)
     while True:
+        antes = parte.stat().st_size if parte.exists() else 0
         try:
             controle.checar()
             return _uma_tentativa(url, destino, esperado, controle, progresso)
@@ -636,7 +644,10 @@ def baixar_arquivo(url: str, destino: Path, esperado: int | None, controle: Cont
             controle.esperar_retomar()
             log("  retomando")
         except ErroTemporario as e:
-            falhas += 1
+            # Só conta como falha seguida a tentativa que não avançou: numa conexão que cai
+            # de tempos em tempos, um arquivo grande continua enquanto estiver progredindo.
+            depois = parte.stat().st_size if parte.exists() else 0
+            falhas = 1 if depois > antes else falhas + 1
             if falhas >= TENTATIVAS:
                 raise ErroDownload(f"{e} (desisti após {TENTATIVAS} tentativas; o .part foi "
                                    "mantido e será retomado na próxima vez)")
@@ -947,11 +958,14 @@ class Trabalhador(threading.Thread):
                     self._msg("item_fim", item["id"], "CANCELADO", "")
                     self._log("  cancelado — o arquivo parcial (.part) foi mantido")
                     break
-                except (ErroDownload, OSError, ValueError) as e:
+                except Exception as e:  # nenhum erro de um item pode parar a fila inteira
+                    msg = str(e) or type(e).__name__
+                    if not isinstance(e, (ErroDownload, OSError, ValueError)):
+                        msg = f"erro inesperado ({type(e).__name__}): {msg}"
                     resumo["falhas"] += 1
-                    relatorio.registrar(item, "FALHOU", str(e))
-                    self._msg("item_fim", item["id"], "FALHOU", str(e))
-                    self._log(f"  FALHOU: {e}")
+                    relatorio.registrar(item, "FALHOU", msg)
+                    self._msg("item_fim", item["id"], "FALHOU", msg)
+                    self._log(f"  FALHOU: {msg}")
                 finally:
                     try:
                         relatorio.salvar()
