@@ -343,11 +343,17 @@ def resumir(selecao: list[dict], base: Path | None) -> dict:
 
 
 def destino_padrao() -> Path:
-    if sys.platform == "darwin":
-        return Path.home() / "Downloads" / "Mac_OS_X_PPC_Updates"
-    raw = REPO_DIR / "raw_downloads"
-    if raw.is_dir():
-        return raw / "organizado"
+    """~/Downloads/Mac_OS_X_PPC_Updates em todos os sistemas.
+
+    Fora da pasta do projeto de propósito: quem apaga ou troca o ZIP por uma versão nova não
+    perde nem espalha os downloads. Só continua em raw_downloads/organizado quem já tem arquivos
+    lá (versões antigas usavam essa pasta no Windows e no Linux), para não baixar tudo de novo."""
+    antigo = REPO_DIR / "raw_downloads" / "organizado"
+    try:
+        if antigo.is_dir() and any(antigo.iterdir()):
+            return antigo
+    except OSError:
+        pass
     return Path.home() / "Downloads" / "Mac_OS_X_PPC_Updates"
 
 
@@ -2438,7 +2444,7 @@ def main(argv=None) -> int:
     ap.add_argument("--versoes", help="ex.: 10.4,10.5 ou tiger,leopard (padrão: todas)")
     ap.add_argument("--categorias", help="ex.: sistema,seguranca (padrão: as do perfil)")
     ap.add_argument("--destino", help="pasta de destino (padrão: ~/Downloads/Mac_OS_X_PPC_Updates "
-                                      "no Mac; raw_downloads/organizado no repositório)")
+                                      "; raw_downloads/organizado se já tiver arquivos de versões antigas)")
     ap.add_argument("--catalogo", help="caminho alternativo do catalogo_unificado.json")
     grupo = ap.add_mutually_exclusive_group()
     grupo.add_argument("--incluir-mirrors", dest="sem_mirrors", action="store_false",
