@@ -5,18 +5,18 @@
     "gerado_por": "scripts/build_unified_catalog.py",
     "fontes_sha256": {
       "catalog_yaml": {
-        "10.0_cheetah.yaml": "35829776cd8978c52002313acea9dd27f723c7266d7d54b5230aee4ad604ceda",
-        "10.1_puma.yaml": "a0bf3d914f1f97fea20e7c59cea6945c9c2bcad9ddd31cc09c94e044e4831d6c",
-        "10.2_jaguar.yaml": "e7d052266fa92fe512337fa0fca2470050ba339d3df592cbd5fc17ff122d13ad",
-        "10.3_panther.yaml": "c3fa190c19a7b824e50dad59bcb2c11dab4c45cf8157f2ed6b368c9088674762",
-        "10.4_tiger.yaml": "04e3addc167d5596633777cc0a68b561e1efcbe8188d36f5e42223847d84b077",
-        "10.5_leopard.yaml": "741fe83629238e4785acba0dd62cb1831e3b8168df2c538e1eca9293314ce4db"
+        "10.0_cheetah.yaml": "37060c10a7f7ee6254319e20a1d5df634ed3f29ddfdc01e24509602f90470f04",
+        "10.1_puma.yaml": "b41d94e221ed4c1d241734ec9b4483ef98a52cdc3032fc6cb91c4cafdcc267f8",
+        "10.2_jaguar.yaml": "260bacd9e891f8848d1a1dafada94d739678400dd816550713601c101e673ecc",
+        "10.3_panther.yaml": "91b6b9c1d07b0ee15886e956306554375af28a188c9560e981c25242a767073f",
+        "10.4_tiger.yaml": "bebb258cf004d7edcbcd43057df46585e00b38d55be0a8d5faa95bd802940192",
+        "10.5_leopard.yaml": "2d7a6c03971290b16918518bdb03d1866cf623be458fe5773c17da4ba911b68e"
       },
       "swcdn_csv": {
-        "catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv": "b6b766efcc6c7c00a66fbfab331c39160be7f95857183a6a11a9472e29b34dee"
+        "catalogo_swcdn_ppc_10.1_a_10.5_verificado.csv": "d2d7c2bfa5486914b5de82749a0558fc17916c68c7ca906d110f50bfe2fa1799"
       },
       "kb_json": {
-        "BASE-DE-DADOS.json": "f8014ab4692d581104bff621b43bb31f50e9483bdfcc2abf54ae81d49944761c"
+        "BASE-DE-DADOS.json": "ff6ec6c618ca41b799753f3906ed9e6b94ac8582497b4de1e2c4e4469feb45b1"
       },
       "links_oficiais_json": {
         "links_oficiais_verificados.json": "ad8daab4e381ba5322d393afc66ff805bb81b720c71e688c65e54cc258729c58"
@@ -239,9 +239,7 @@
     },
     "validacao": {
       "erros": [],
-      "avisos": [
-        "os YAMLs têm 343 links OK_200 (briefing: 49)"
-      ],
+      "avisos": [],
       "checagens": {
         "urls_download_duplicadas": 0,
         "caminhos_destino_duplicados": 0,

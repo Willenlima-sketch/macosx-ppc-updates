@@ -200,6 +200,24 @@ class TestCatalogo(unittest.TestCase):
                 self.assertTrue(it["descricao"], it["id"])
                 self.assertNotIn("fora da rota limpa", it["descricao"], it["id"])
 
+    def test_catalogo_gerado_das_fontes_atuais(self):
+        # fontes_sha256 guarda o SHA-256 de cada fonte com fim de linha LF. Se não bater, alguém
+        # mudou um YAML (ou outra fonte) e não rodou scripts/build_unified_catalog.py.
+        import hashlib
+        import json
+        meta = json.loads((RAIZ / "output" / "catalogo_unificado.json")
+                          .read_text(encoding="utf-8"))["meta"]
+        lugares = {"catalog_yaml": RAIZ / "catalog", "links_oficiais_json": RAIZ / "catalog",
+                   "mirrors_json": RAIZ / "catalog", "swcdn_csv": RAIZ / "output"}
+        for grupo, arquivos in meta["fontes_sha256"].items():
+            for nome, esperado in arquivos.items():
+                caminho = lugares.get(grupo, RAIZ / "catalog") / nome
+                if grupo == "kb_json":
+                    caminho = next((RAIZ / "docs" / "referencias_base").rglob(nome))
+                dados = caminho.read_bytes().replace(b"\r\n", b"\n")
+                self.assertEqual(hashlib.sha256(dados).hexdigest(), esperado,
+                                 f"{nome} mudou: rode python scripts/build_unified_catalog.py")
+
     def test_destino_nunca_sai_da_pasta(self):
         with self.assertRaises(ValueError):
             app.destino_do_item(Path("pasta"), {"caminho_relativo": "../fora.dmg"})
