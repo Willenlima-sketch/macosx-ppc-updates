@@ -19,6 +19,20 @@ if not defined PY_CMD (
     )
 )
 
+if defined PY_CMD if "%~1"=="" (
+    rem Sem argumentos o app abre uma janela, e sem o tkinter ele fecha na hora.
+    !PY_CMD! -c "import tkinter" >nul 2>&1
+    if !errorlevel! neq 0 (
+        echo.
+        echo [ERRO] O Python deste computador nao tem a parte da interface grafica ^(tkinter^).
+        echo Rode de novo o instalador do Python, escolha "Modify" e marque "tcl/tk and IDLE".
+        echo Ou instale o Python 3 em: https://www.python.org/downloads/windows/
+        echo.
+        pause
+        exit /b 1
+    )
+)
+
 if not defined PY_CMD (
     echo.
     echo [ERRO] Python 3 nao encontrado neste computador Windows.

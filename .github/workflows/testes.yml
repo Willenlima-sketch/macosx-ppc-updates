@@ -37,6 +37,11 @@ jobs:
       - name: Testes
         run: python -m unittest discover -s tests -v
 
+      - name: Lançador do Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: Baixar_Updates_MacOSX.bat --dry-run
+
       - name: Lançador do Mac (mostra qual Python ele escolhe)
         if: runner.os == 'macOS'
         run: ./Baixar_Updates_MacOSX.command --dry-run
