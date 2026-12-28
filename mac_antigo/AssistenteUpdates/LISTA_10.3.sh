@@ -532,6 +532,21 @@ preparar() {
 }
 
 # Instala um item. Devolve 0 se instalou, 1 se falhou.
+# Confere o SHA-1 do arquivo que vai ser instalado, quando a lista sabe qual e e o arquivo e o
+# original inteiro (mesmo tamanho). Vale tambem para o que ja estava na pasta: uma copia com um
+# byte trocado (disco, pendrive, rede) nao pode ir para o sistema com a senha de administrador.
+sha1_confere() {
+  if [ -n "$s_sha" ] && [ -f "$1" ] && [ "`tamanho_de "$1"`" = "$s_tam" ]; then
+    diga "   Conferindo o SHA-1 de `basename "$1"`..."
+    if [ "`sha1_de "$1"`" != "$s_sha" ]; then
+      diga "   `basename "$1"` esta diferente do original da Apple (o SHA-1 nao confere)."
+      diga "   Nao instalei. Apague esse arquivo e baixe de novo."
+      return 1
+    fi
+  fi
+  return 0
+}
+
 instalar() {
   i_arq=`achar_arquivo "$3"`
   if [ -z "$i_arq" ] && [ $SIMULAR = 1 ] && vai_baixar; then
@@ -546,6 +561,7 @@ instalar() {
     diga "   (simulado) abriria `basename "$i_arq"` e rodaria: installer -pkg <pacote> -target /"
     return 0
   fi
+  sha1_confere "$i_arq" || return 1
   preparar "$i_arq" || { limpar; return 1; }
   diga "   Pacote: `basename "$PACOTE"` (pode levar alguns minutos)"
   echo "----- $2: installer -pkg $PACOTE -target /" >> "$LOG"
@@ -562,6 +578,7 @@ abrir_guiado() {
     diga "   Arquivo nao encontrado nesta pasta: $3"
     return 1
   fi
+  sha1_confere "$g_arq" || return 1
   if [ $SIMULAR = 1 ]; then
     diga "   (simulado) abriria `basename "$g_arq"`"
   else

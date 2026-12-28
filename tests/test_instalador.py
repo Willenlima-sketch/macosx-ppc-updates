@@ -568,6 +568,21 @@ class TestListaPronta(unittest.TestCase):
         self.assertEqual(self.instalados(), [])
         self.assertFalse((self.base / "Seg.tar").exists())
 
+    def test_copia_estragada_na_pasta_nao_e_instalada(self):
+        # Mesmo nome e mesmo tamanho, um byte trocado: o SHA-1 da lista barra a instalação.
+        dados = bytearray((self.site / "Seg.tar").read_bytes())
+        dados[600] ^= 0xFF
+        (self.base / "Seg.tar").write_bytes(bytes(dados))
+        cod, saida = self.rodar("--automatico")
+        self.assertNotEqual(cod, 0, saida)
+        self.assertIn("o SHA-1 nao confere", saida)
+        self.assertEqual(self.instalados(), [])
+        self.assertTrue((self.base / "Seg.tar").exists(), "não apaga o arquivo da pessoa")
+        (self.base / "Seg.tar").write_bytes((self.site / "Seg.tar").read_bytes())
+        cod, saida = self.rodar("--automatico")
+        self.assertEqual(cod, 0, saida)
+        self.assertEqual(self.instalados(), ["Seg.pkg"])
+
     def test_continua_de_onde_parou_e_avisa_sem_internet(self):
         (self.base / "Seg.tar.baixando").write_bytes((self.site / "Seg.tar").read_bytes()[:3000])
         cod, saida = self.rodar("--automatico")
